@@ -1,0 +1,10 @@
+mpn: PZ254V-11-04P
+match: [PZ254V-11-04P, C492403]
+source: "Generic 1x4 2.54 mm pin header (XFCN PZ254V-11-04P, LCSC C492403); no electrical limits used by ERC"
+kind: connector
+package: PinHeader_1x04_P2.54mm_Vertical
+pins:
+  "1": {name: GND, type: passive}
+  "2": {name: SWCLK, type: passive}
+  "3": {name: SWDIO, type: passive}
+  "4": {name: NRST, type: passive}

@@ -1,0 +1,13 @@
+(footprint "R_PA0603_1mOhm"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Yageo PA0603 1 mOhm shunt: body p.4 (1.60 x 0.80), land p.9 Table 7 (A 2.20, B 0.80, C 0.70, D 0.90) of research/PA0805FRL470R001L.pdf")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -1.700 0) (layer "F.SilkS") (uuid "b231b206-c0fa-5a7b-ab33-3a151b812a77") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "R_PA0603_1mOhm" (at 0 1.700 0) (layer "F.Fab") (uuid "674ce2bc-78e1-5269-9840-9ceb9407dbb2") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -0.800 -0.400) (end 0.800 0.400) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "b69540c4-3e69-5d17-8f3d-a7db73c296ea"))
+	(fp_rect (start -1.350 -0.700) (end 1.350 0.700) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "c779253f-4244-5aa6-bb65-acd9947d255e"))
+	(pad "1" smd rect (at -0.7500 0.0000) (size 0.7000 0.9000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "b346b8ac-0e72-5c14-a999-679f27ffa992"))
+	(pad "2" smd rect (at 0.7500 0.0000) (size 0.7000 0.9000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "0fa10f28-42d8-547e-9911-8cc87e94d048"))
+)

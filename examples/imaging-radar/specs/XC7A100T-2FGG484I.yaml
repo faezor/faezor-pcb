@@ -1,0 +1,3336 @@
+# AMD DS181 Artix 7 FPGAs Data Sheet: DC and AC Switching Characteristics (v1.27.1, July 2024)
+mpn: XC7A100T-2FGG484I
+match:
+- XC7A100T-2FGG484I
+- XC7A100T-2FGG484C
+- XC7A100T-FGG484
+source:
+  file: research/artix7/ds181_Artix_7_Data_Sheet.pdf
+  sha256: 3f0cb482d645e217ae834e9370c1320300abb85a8046287250f9a48856aed070
+  url: https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content
+  title: 'AMD DS181 Artix 7 FPGAs Data Sheet: DC and AC Switching Characteristics (v1.27.1, July 2024)'
+docs:
+  ug470:
+    file: research/artix7/ug470_7Series_Config.pdf
+    sha256: 52aa1f1943cdf631b5ff3d859a8d5905dc9fd198522e0e9d63cf3f87271d615c
+    url: https://docs.amd.com/api/khub/documents/FOs3lXmlcWxBhTIFxVKyGA/content
+    title: AMD UG470 7 Series FPGAs Configuration User Guide
+  ug475:
+    file: research/artix7/ug475_7Series_Pkg_Pinout.pdf
+    sha256: 8ad92ec9cc50561a9f5f14df6337fc02f715e2ee32153d81d19f355c084397a4
+    url: https://docs.amd.com/api/khub/documents/kHyYQ6XzXnQwR2O~gaV~MQ/content
+    title: AMD UG475 7 Series FPGAs Packaging and Pinout
+  ug482:
+    file: research/artix7/ug482_7Series_GTP_Transceivers.pdf
+    sha256: 81dc7cbcdb2926cf7ea7769a933c07ac1433f02b7324ec5d4fc6f537570831ea
+    url: https://docs.amd.com/api/khub/documents/Xk_zMbXsJj92suJ4_0Akkg/content
+    title: AMD UG482 7 Series FPGAs GTP Transceivers User Guide
+  ug483:
+    file: research/artix7/ug483_7Series_PCB.pdf
+    sha256: 682d1477fe9eef88027cae34a574ecaca82bb1d871e8d7ce9c8ba24797e97690
+    url: https://docs.amd.com/api/khub/documents/6L8DUUei7ZCE78qwQafC3A/content
+    title: AMD UG483 7 Series FPGAs PCB Design Guide
+cite:
+  abs_max:
+    page: 1
+    quote: VCCINT Internal supply voltage –0.5 1.1 V
+  roc:
+    page: 2
+    quote: 'For -3, -2, -2LE (1.0V), -1, -1Q, -1M devices: internal supply voltage 0.95 1.00 1.05 V'
+  vccaux:
+    page: 2
+    quote: VCCAUX Auxiliary supply voltage 1.71 1.80 1.89 V
+  vcco:
+    page: 2
+    quote: Supply voltage for HR I/O banks 1.14 – 3.465 V
+  vcco_abs:
+    page: 1
+    quote: Output drivers supply voltage for HR I/O banks –0.5 3.6 V
+  vin_abs:
+    page: 1
+    quote: I/O input voltage –0.4 VCCO + 0.55 V
+  vin:
+    page: 2
+    quote: I/O input voltage –0.20 – VCCO + 0.20 V
+  one_supply:
+    page: 3
+    quote: If VCCINT and VCCBRAM are operating at the same voltage, VCCINT and VCCBRAM should be connected to the
+      same supply.
+  gtp:
+  - doc: ug482
+    page: 223
+    quote: MGTRXP/MGTRXN GND
+  - doc: ug482
+    page: 236
+    quote: If all of the Quads in a power supply group are not used, the associated power pins can be tied to ground.
+  tj:
+    page: 2
+    quote: Maximum junction temperature(6) – +125 °C
+kind: ic
+package: FGG484 (FBGA-484) 23 x 23 mm, 1.0 mm pitch, 22 x 22 grid
+tj_max: 100
+notes:
+- Ball table generated from AMD's package file xc7a100tfgg484pkg.txt (484 balls).
+- 'Industrial grade (I): Tj -40..100 C (DS181 p.2); the abs max Tj is 125 C.'
+- 'XADC unused: VCCADC from VCCAUX through a ferrite bead, GNDADC to GND, VREFP/VREFN to GND (on-chip reference),
+  VP/VN and DXP/DXN to GND.'
+- GTP quad 216 unused, tied off per UG482 Table 5-4 (MGTAVCC, MGTAVTT, MGTRREF and the receiver pins to GND; transmitter
+  and reference-clock pins open).
+- 'DONE: internal pull-up ~10k; the external 330 ohm of older families is not required (UG470 p.22); a DONE LED driver
+  is optional.'
+- 'VCCO per bank: 0/13/14/16/35 3.3 V, 15 2.5 V, 34 1.35 V.'
+pins:
+  G11:
+    name: DONE
+    type: io
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  V12:
+    name: TCK
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  E12:
+    name: VCCBATT
+    type: input
+    max: 1.89
+    abs_max: 2.0
+    note: 'no bitstream encryption key battery: tied to GND (DS181 p.3 note 9)'
+  M9:
+    name: VN
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule); VP/VN tie-off from the XADC guide UG480, which
+      was not at hand - unverified'
+    unverified: true
+  M10:
+    name: VREFP
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule)'
+  K9:
+    name: GNDADC_0
+    type: ground
+  K10:
+    name: VCCADC
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+    note: 'XADC unused: from VCCAUX (1.8 V) through a ferrite bead, as the 7-series boards do'
+  N10:
+    name: DXP
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule)'
+  L12:
+    name: CCLK
+    type: output
+    ref: VCCO_0
+    requires: connected
+  L10:
+    name: VP
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule); VP/VN tie-off from the XADC guide UG480, which
+      was not at hand - unverified'
+    unverified: true
+  L9:
+    name: VREFN
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule)'
+  N9:
+    name: DXN
+    type: analog
+    max: 1.0
+    abs_max: 2.0
+    note: 'XADC / temperature diode unused: tied to GND (strap rule)'
+  U13:
+    name: TDO
+    type: output
+    ref: VCCO_0
+    requires: connected
+  R13:
+    name: TDI
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  U12:
+    name: INIT_B
+    type: io
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  U10:
+    name: M1
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  U11:
+    name: M0
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  T13:
+    name: TMS
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  N12:
+    name: PROGRAM_B
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  U8:
+    name: CFGBVS
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  U9:
+    name: M2
+    type: input
+    ref: VCCO_0
+    max: VCCO_0+0.2
+    abs_max: VCCO_0+0.55
+    requires: connected
+  Y17:
+    name: IO_0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  Y16:
+    name: IO_L1P_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA16:
+    name: IO_L1N_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB16:
+    name: IO_L2P_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB17:
+    name: IO_L2N_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA13:
+    name: IO_L3P_T0_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB13:
+    name: IO_L3N_T0_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA15:
+    name: IO_L4P_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB15:
+    name: IO_L4N_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  Y13:
+    name: IO_L5P_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA14:
+    name: IO_L5N_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W14:
+    name: IO_L6P_T0_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  Y14:
+    name: IO_L6N_T0_VREF_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB11:
+    name: IO_L7P_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB12:
+    name: IO_L7N_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA9:
+    name: IO_L8P_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AB10:
+    name: IO_L8N_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA10:
+    name: IO_L9P_T1_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  AA11:
+    name: IO_L9N_T1_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  V10:
+    name: IO_L10P_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W10:
+    name: IO_L10N_T1_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  Y11:
+    name: IO_L11P_T1_SRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  Y12:
+    name: IO_L11N_T1_SRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W11:
+    name: IO_L12P_T1_MRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W12:
+    name: IO_L12N_T1_MRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  V13:
+    name: IO_L13P_T2_MRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  V14:
+    name: IO_L13N_T2_MRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  U15:
+    name: IO_L14P_T2_SRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  V15:
+    name: IO_L14N_T2_SRCC_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  T14:
+    name: IO_L15P_T2_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  T15:
+    name: IO_L15N_T2_DQS_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W15:
+    name: IO_L16P_T2_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  W16:
+    name: IO_L16N_T2_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  T16:
+    name: IO_L17P_T2_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  U16:
+    name: IO_L17N_T2_13
+    type: io
+    ref: VCCO_13
+    max: VCCO_13+0.2
+    abs_max: VCCO_13+0.55
+    nc_ok: true
+    note: bank 13 is not bonded out on the XC7A35T/50T in FGG484 (their package files)
+  P20:
+    name: IO_0_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P22:
+    name: IO_L1P_T0_D00_MOSI_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: master SPI x4 boot from the W25Q128JV (UG470 p.18 Table 2-3, bank 14)
+  R22:
+    name: IO_L1N_T0_D01_DIN_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: master SPI x4 boot from the W25Q128JV (UG470 p.18 Table 2-3, bank 14)
+  P21:
+    name: IO_L2P_T0_D02_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: master SPI x4 boot from the W25Q128JV (UG470 p.18 Table 2-3, bank 14)
+  R21:
+    name: IO_L2N_T0_D03_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: master SPI x4 boot from the W25Q128JV (UG470 p.18 Table 2-3, bank 14)
+  U22:
+    name: IO_L3P_T0_DQS_PUDC_B_14
+    type: input
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: 'PUDC_B: high = no internal pull-ups during configuration (UG470 p.22)'
+  V22:
+    name: IO_L3N_T0_DQS_EMCCLK_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  T21:
+    name: IO_L4P_T0_D04_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  U21:
+    name: IO_L4N_T0_D05_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P19:
+    name: IO_L5P_T0_D06_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  R19:
+    name: IO_L5N_T0_D07_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  T19:
+    name: IO_L6P_T0_FCS_B_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    requires: connected
+    note: master SPI x4 boot from the W25Q128JV (UG470 p.18 Table 2-3, bank 14)
+  T20:
+    name: IO_L6N_T0_D08_VREF_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  W21:
+    name: IO_L7P_T1_D09_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  W22:
+    name: IO_L7N_T1_D10_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AA20:
+    name: IO_L8P_T1_D11_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AA21:
+    name: IO_L8N_T1_D12_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  Y21:
+    name: IO_L9P_T1_DQS_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  Y22:
+    name: IO_L9N_T1_DQS_D13_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AB21:
+    name: IO_L10P_T1_D14_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AB22:
+    name: IO_L10N_T1_D15_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  U20:
+    name: IO_L11P_T1_SRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  V20:
+    name: IO_L11N_T1_SRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  W19:
+    name: IO_L12P_T1_MRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  W20:
+    name: IO_L12N_T1_MRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  Y18:
+    name: IO_L13P_T2_MRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  Y19:
+    name: IO_L13N_T2_MRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  V18:
+    name: IO_L14P_T2_SRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  V19:
+    name: IO_L14N_T2_SRCC_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AA19:
+    name: IO_L15P_T2_DQS_RDWR_B_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AB20:
+    name: IO_L15N_T2_DQS_DOUT_CSO_B_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  V17:
+    name: IO_L16P_T2_CSI_B_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  W17:
+    name: IO_L16N_T2_A15_D31_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AA18:
+    name: IO_L17P_T2_A14_D30_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  AB18:
+    name: IO_L17N_T2_A13_D29_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  U17:
+    name: IO_L18P_T2_A12_D28_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  U18:
+    name: IO_L18N_T2_A11_D27_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P14:
+    name: IO_L19P_T3_A10_D26_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  R14:
+    name: IO_L19N_T3_A09_D25_VREF_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  R18:
+    name: IO_L20P_T3_A08_D24_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  T18:
+    name: IO_L20N_T3_A07_D23_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  N17:
+    name: IO_L21P_T3_DQS_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P17:
+    name: IO_L21N_T3_DQS_A06_D22_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P15:
+    name: IO_L22P_T3_A05_D21_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  R16:
+    name: IO_L22N_T3_A04_D20_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  N13:
+    name: IO_L23P_T3_A03_D19_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  N14:
+    name: IO_L23N_T3_A02_D18_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  P16:
+    name: IO_L24P_T3_A01_D17_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  R17:
+    name: IO_L24N_T3_A00_D16_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  N15:
+    name: IO_25_14
+    type: io
+    ref: VCCO_14
+    max: VCCO_14+0.2
+    abs_max: VCCO_14+0.55
+    nc_ok: true
+  J16:
+    name: IO_0_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H13:
+    name: IO_L1P_T0_AD0P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G13:
+    name: IO_L1N_T0_AD0N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G15:
+    name: IO_L2P_T0_AD8P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G16:
+    name: IO_L2N_T0_AD8N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J14:
+    name: IO_L3P_T0_DQS_AD1P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H14:
+    name: IO_L3N_T0_DQS_AD1N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G17:
+    name: IO_L4P_T0_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G18:
+    name: IO_L4N_T0_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J15:
+    name: IO_L5P_T0_AD9P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H15:
+    name: IO_L5N_T0_AD9N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H17:
+    name: IO_L6P_T0_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H18:
+    name: IO_L6N_T0_VREF_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J22:
+    name: IO_L7P_T1_AD2P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H22:
+    name: IO_L7N_T1_AD2N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H20:
+    name: IO_L8P_T1_AD10P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  G20:
+    name: IO_L8N_T1_AD10N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K21:
+    name: IO_L9P_T1_DQS_AD3P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K22:
+    name: IO_L9N_T1_DQS_AD3N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M21:
+    name: IO_L10P_T1_AD11P_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L21:
+    name: IO_L10N_T1_AD11N_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J20:
+    name: IO_L11P_T1_SRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J21:
+    name: IO_L11N_T1_SRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J19:
+    name: IO_L12P_T1_MRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  H19:
+    name: IO_L12N_T1_MRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K18:
+    name: IO_L13P_T2_MRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K19:
+    name: IO_L13N_T2_MRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L19:
+    name: IO_L14P_T2_SRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L20:
+    name: IO_L14N_T2_SRCC_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  N22:
+    name: IO_L15P_T2_DQS_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M22:
+    name: IO_L15N_T2_DQS_ADV_B_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M18:
+    name: IO_L16P_T2_A28_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L18:
+    name: IO_L16N_T2_A27_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  N18:
+    name: IO_L17P_T2_A26_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  N19:
+    name: IO_L17N_T2_A25_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  N20:
+    name: IO_L18P_T2_A24_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M20:
+    name: IO_L18N_T2_A23_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K13:
+    name: IO_L19P_T3_A22_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K14:
+    name: IO_L19N_T3_A21_VREF_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M13:
+    name: IO_L20P_T3_A20_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L13:
+    name: IO_L20N_T3_A19_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K17:
+    name: IO_L21P_T3_DQS_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  J17:
+    name: IO_L21N_T3_DQS_A18_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L14:
+    name: IO_L22P_T3_A17_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L15:
+    name: IO_L22N_T3_A16_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  L16:
+    name: IO_L23P_T3_FOE_B_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  K16:
+    name: IO_L23N_T3_FWE_B_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M15:
+    name: IO_L24P_T3_RS1_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M16:
+    name: IO_L24N_T3_RS0_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  M17:
+    name: IO_25_15
+    type: io
+    ref: VCCO_15
+    max: VCCO_15+0.2
+    abs_max: VCCO_15+0.55
+    nc_ok: true
+  F15:
+    name: IO_0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F13:
+    name: IO_L1P_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F14:
+    name: IO_L1N_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F16:
+    name: IO_L2P_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E17:
+    name: IO_L2N_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C14:
+    name: IO_L3P_T0_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C15:
+    name: IO_L3N_T0_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E13:
+    name: IO_L4P_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E14:
+    name: IO_L4N_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E16:
+    name: IO_L5P_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D16:
+    name: IO_L5N_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D14:
+    name: IO_L6P_T0_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D15:
+    name: IO_L6N_T0_VREF_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B15:
+    name: IO_L7P_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B16:
+    name: IO_L7N_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C13:
+    name: IO_L8P_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B13:
+    name: IO_L8N_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A15:
+    name: IO_L9P_T1_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A16:
+    name: IO_L9N_T1_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A13:
+    name: IO_L10P_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A14:
+    name: IO_L10N_T1_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B17:
+    name: IO_L11P_T1_SRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B18:
+    name: IO_L11N_T1_SRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D17:
+    name: IO_L12P_T1_MRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C17:
+    name: IO_L12N_T1_MRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C18:
+    name: IO_L13P_T2_MRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C19:
+    name: IO_L13N_T2_MRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E19:
+    name: IO_L14P_T2_SRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D19:
+    name: IO_L14N_T2_SRCC_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F18:
+    name: IO_L15P_T2_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E18:
+    name: IO_L15N_T2_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B20:
+    name: IO_L16P_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A20:
+    name: IO_L16N_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A18:
+    name: IO_L17P_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A19:
+    name: IO_L17N_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F19:
+    name: IO_L18P_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F20:
+    name: IO_L18N_T2_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D20:
+    name: IO_L19P_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C20:
+    name: IO_L19N_T3_VREF_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  C22:
+    name: IO_L20P_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B22:
+    name: IO_L20N_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  B21:
+    name: IO_L21P_T3_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  A21:
+    name: IO_L21N_T3_DQS_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E22:
+    name: IO_L22P_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D22:
+    name: IO_L22N_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  E21:
+    name: IO_L23P_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  D21:
+    name: IO_L23N_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  G21:
+    name: IO_L24P_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  G22:
+    name: IO_L24N_T3_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  F21:
+    name: IO_25_16
+    type: io
+    ref: VCCO_16
+    max: VCCO_16+0.2
+    abs_max: VCCO_16+0.55
+    nc_ok: true
+  T3:
+    name: IO_0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  T1:
+    name: IO_L1P_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U1:
+    name: IO_L1N_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U2:
+    name: IO_L2P_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V2:
+    name: IO_L2N_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  R3:
+    name: IO_L3P_T0_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  R2:
+    name: IO_L3N_T0_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W2:
+    name: IO_L4P_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y2:
+    name: IO_L4N_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W1:
+    name: IO_L5P_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y1:
+    name: IO_L5N_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U3:
+    name: IO_L6P_T0_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V3:
+    name: IO_L6N_T0_VREF_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA1:
+    name: IO_L7P_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB1:
+    name: IO_L7N_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB3:
+    name: IO_L8P_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB2:
+    name: IO_L8N_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y3:
+    name: IO_L9P_T1_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA3:
+    name: IO_L9N_T1_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA5:
+    name: IO_L10P_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB5:
+    name: IO_L10N_T1_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y4:
+    name: IO_L11P_T1_SRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA4:
+    name: IO_L11N_T1_SRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V4:
+    name: IO_L12P_T1_MRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W4:
+    name: IO_L12N_T1_MRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  R4:
+    name: IO_L13P_T2_MRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  T4:
+    name: IO_L13N_T2_MRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  T5:
+    name: IO_L14P_T2_SRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U5:
+    name: IO_L14N_T2_SRCC_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W6:
+    name: IO_L15P_T2_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W5:
+    name: IO_L15N_T2_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U6:
+    name: IO_L16P_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V5:
+    name: IO_L16N_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  R6:
+    name: IO_L17P_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  T6:
+    name: IO_L17N_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y6:
+    name: IO_L18P_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA6:
+    name: IO_L18N_T2_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V7:
+    name: IO_L19P_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W7:
+    name: IO_L19N_T3_VREF_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB7:
+    name: IO_L20P_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB6:
+    name: IO_L20N_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V9:
+    name: IO_L21P_T3_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  V8:
+    name: IO_L21N_T3_DQS_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AA8:
+    name: IO_L22P_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  AB8:
+    name: IO_L22N_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y8:
+    name: IO_L23P_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y7:
+    name: IO_L23N_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  W9:
+    name: IO_L24P_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  Y9:
+    name: IO_L24N_T3_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  U7:
+    name: IO_25_34
+    type: io
+    ref: VCCO_34
+    max: VCCO_34+0.2
+    abs_max: VCCO_34+0.55
+    nc_ok: true
+  F4:
+    name: IO_0_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  B1:
+    name: IO_L1P_T0_AD4P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  A1:
+    name: IO_L1N_T0_AD4N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  C2:
+    name: IO_L2P_T0_AD12P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  B2:
+    name: IO_L2N_T0_AD12N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  E1:
+    name: IO_L3P_T0_DQS_AD5P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  D1:
+    name: IO_L3N_T0_DQS_AD5N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  E2:
+    name: IO_L4P_T0_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  D2:
+    name: IO_L4N_T0_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  G1:
+    name: IO_L5P_T0_AD13P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  F1:
+    name: IO_L5N_T0_AD13N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  F3:
+    name: IO_L6P_T0_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  E3:
+    name: IO_L6N_T0_VREF_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  K1:
+    name: IO_L7P_T1_AD6P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  J1:
+    name: IO_L7N_T1_AD6N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  H2:
+    name: IO_L8P_T1_AD14P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  G2:
+    name: IO_L8N_T1_AD14N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  K2:
+    name: IO_L9P_T1_DQS_AD7P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  J2:
+    name: IO_L9N_T1_DQS_AD7N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  J5:
+    name: IO_L10P_T1_AD15P_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  H5:
+    name: IO_L10N_T1_AD15N_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  H3:
+    name: IO_L11P_T1_SRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  G3:
+    name: IO_L11N_T1_SRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  H4:
+    name: IO_L12P_T1_MRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  G4:
+    name: IO_L12N_T1_MRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  K4:
+    name: IO_L13P_T2_MRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  J4:
+    name: IO_L13N_T2_MRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  L3:
+    name: IO_L14P_T2_SRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  K3:
+    name: IO_L14N_T2_SRCC_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  M1:
+    name: IO_L15P_T2_DQS_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  L1:
+    name: IO_L15N_T2_DQS_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  M3:
+    name: IO_L16P_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  M2:
+    name: IO_L16N_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  K6:
+    name: IO_L17P_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  J6:
+    name: IO_L17N_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  L5:
+    name: IO_L18P_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  L4:
+    name: IO_L18N_T2_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  N4:
+    name: IO_L19P_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  N3:
+    name: IO_L19N_T3_VREF_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  R1:
+    name: IO_L20P_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  P1:
+    name: IO_L20N_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  P5:
+    name: IO_L21P_T3_DQS_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  P4:
+    name: IO_L21N_T3_DQS_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  P2:
+    name: IO_L22P_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  N2:
+    name: IO_L22N_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  M6:
+    name: IO_L23P_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  M5:
+    name: IO_L23N_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  P6:
+    name: IO_L24P_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  N5:
+    name: IO_L24N_T3_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  L6:
+    name: IO_25_35
+    type: io
+    ref: VCCO_35
+    max: VCCO_35+0.2
+    abs_max: VCCO_35+0.55
+    nc_ok: true
+  B6:
+    name: MGTPTXP2_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D7:
+    name: MGTPTXP3_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B8:
+    name: MGTPRXP0_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D9:
+    name: MGTPRXP3_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B10:
+    name: MGTPRXP2_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D11:
+    name: MGTPRXP1_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  F6:
+    name: MGTREFCLK0P_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  E6:
+    name: MGTREFCLK0N_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  F8:
+    name: MGTRREF_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  A6:
+    name: MGTPTXN2_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C7:
+    name: MGTPTXN3_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  A8:
+    name: MGTPRXN0_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C9:
+    name: MGTPRXN3_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  A10:
+    name: MGTPRXN2_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C11:
+    name: MGTPRXN1_216
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  E10:
+    name: MGTREFCLK1N_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  F10:
+    name: MGTREFCLK1P_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D5:
+    name: MGTPTXP1_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C5:
+    name: MGTPTXN1_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B4:
+    name: MGTPTXP0_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  A4:
+    name: MGTPTXN0_216
+    type: nc
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D6:
+    name: MGTAVCC
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D10:
+    name: MGTAVCC
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  F7:
+    name: MGTAVCC
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  F9:
+    name: MGTAVCC
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  E8:
+    name: MGTAVCC
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B5:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B7:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B9:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  B11:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C4:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  C8:
+    name: MGTAVTT
+    type: ground
+    note: 'GTP quad 216 unused: UG482 p.223 Table 5-4 / p.236 (its supplies to GND, receivers to GND, the rest open)'
+  D8:
+    name: GND
+    type: ground
+  A2:
+    name: GND
+    type: ground
+  A3:
+    name: GND
+    type: ground
+  A5:
+    name: GND
+    type: ground
+  A7:
+    name: GND
+    type: ground
+  A9:
+    name: GND
+    type: ground
+  A11:
+    name: GND
+    type: ground
+  A12:
+    name: GND
+    type: ground
+  A22:
+    name: GND
+    type: ground
+  AA2:
+    name: GND
+    type: ground
+  AA12:
+    name: GND
+    type: ground
+  AA22:
+    name: GND
+    type: ground
+  AB9:
+    name: GND
+    type: ground
+  AB19:
+    name: GND
+    type: ground
+  B3:
+    name: GND
+    type: ground
+  B12:
+    name: GND
+    type: ground
+  B19:
+    name: GND
+    type: ground
+  C3:
+    name: GND
+    type: ground
+  C6:
+    name: GND
+    type: ground
+  C10:
+    name: GND
+    type: ground
+  C12:
+    name: GND
+    type: ground
+  C16:
+    name: GND
+    type: ground
+  D3:
+    name: GND
+    type: ground
+  D4:
+    name: GND
+    type: ground
+  D12:
+    name: GND
+    type: ground
+  D13:
+    name: GND
+    type: ground
+  E4:
+    name: GND
+    type: ground
+  E5:
+    name: GND
+    type: ground
+  E7:
+    name: GND
+    type: ground
+  E9:
+    name: GND
+    type: ground
+  E11:
+    name: GND
+    type: ground
+  E20:
+    name: GND
+    type: ground
+  F5:
+    name: GND
+    type: ground
+  F11:
+    name: GND
+    type: ground
+  F17:
+    name: GND
+    type: ground
+  G5:
+    name: GND
+    type: ground
+  G6:
+    name: GND
+    type: ground
+  G7:
+    name: GND
+    type: ground
+  G8:
+    name: GND
+    type: ground
+  G9:
+    name: GND
+    type: ground
+  G10:
+    name: GND
+    type: ground
+  G12:
+    name: GND
+    type: ground
+  G14:
+    name: GND
+    type: ground
+  H1:
+    name: GND
+    type: ground
+  H7:
+    name: GND
+    type: ground
+  H9:
+    name: GND
+    type: ground
+  H11:
+    name: GND
+    type: ground
+  H21:
+    name: GND
+    type: ground
+  J8:
+    name: GND
+    type: ground
+  J10:
+    name: GND
+    type: ground
+  J12:
+    name: GND
+    type: ground
+  J18:
+    name: GND
+    type: ground
+  K5:
+    name: GND
+    type: ground
+  K7:
+    name: GND
+    type: ground
+  K11:
+    name: GND
+    type: ground
+  K15:
+    name: GND
+    type: ground
+  L2:
+    name: GND
+    type: ground
+  L8:
+    name: GND
+    type: ground
+  L22:
+    name: GND
+    type: ground
+  M7:
+    name: GND
+    type: ground
+  M11:
+    name: GND
+    type: ground
+  M19:
+    name: GND
+    type: ground
+  N6:
+    name: GND
+    type: ground
+  N8:
+    name: GND
+    type: ground
+  N16:
+    name: GND
+    type: ground
+  P3:
+    name: GND
+    type: ground
+  P7:
+    name: GND
+    type: ground
+  P9:
+    name: GND
+    type: ground
+  P11:
+    name: GND
+    type: ground
+  P13:
+    name: GND
+    type: ground
+  R8:
+    name: GND
+    type: ground
+  R10:
+    name: GND
+    type: ground
+  R12:
+    name: GND
+    type: ground
+  R20:
+    name: GND
+    type: ground
+  T7:
+    name: GND
+    type: ground
+  T9:
+    name: GND
+    type: ground
+  T11:
+    name: GND
+    type: ground
+  T17:
+    name: GND
+    type: ground
+  U4:
+    name: GND
+    type: ground
+  U14:
+    name: GND
+    type: ground
+  V1:
+    name: GND
+    type: ground
+  V11:
+    name: GND
+    type: ground
+  V21:
+    name: GND
+    type: ground
+  W8:
+    name: GND
+    type: ground
+  W18:
+    name: GND
+    type: ground
+  Y5:
+    name: GND
+    type: ground
+  Y15:
+    name: GND
+    type: ground
+  H8:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  H10:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  J7:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  J9:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  K8:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  L7:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  M8:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  N7:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  P8:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  P10:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  R7:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  R9:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  T8:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  T10:
+    name: VCCINT
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  H12:
+    name: VCCAUX
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+  K12:
+    name: VCCAUX
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+  M12:
+    name: VCCAUX
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+  P12:
+    name: VCCAUX
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+  R11:
+    name: VCCAUX
+    type: supply
+    min: 1.71
+    max: 1.89
+    abs_max: 2.0
+  F12:
+    name: VCCO_0
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  T12:
+    name: VCCO_0
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  AA17:
+    name: VCCO_13
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  AB14:
+    name: VCCO_13
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  V16:
+    name: VCCO_13
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  W13:
+    name: VCCO_13
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  Y10:
+    name: VCCO_13
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  M14:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  P18:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  R15:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  T22:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  U19:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  Y20:
+    name: VCCO_14
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  G19:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  H16:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  J13:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  K20:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  L17:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  N21:
+    name: VCCO_15
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  A17:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  B14:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  C21:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  D18:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  E15:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  F22:
+    name: VCCO_16
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  AA7:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  AB4:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  R5:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  T2:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  V6:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  W3:
+    name: VCCO_34
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  C1:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  F2:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  H6:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  J3:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  M4:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  N1:
+    name: VCCO_35
+    type: supply
+    min: 1.14
+    max: 3.465
+    abs_max: 3.6
+  J11:
+    name: VCCBRAM
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  L11:
+    name: VCCBRAM
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+  N11:
+    name: VCCBRAM
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.1
+rules:
+- type: strap
+  pin: M0
+  level: high
+  internal: none
+  why: 'M[2:0] = 001: master SPI configuration from the flash; directly or <= 1k to VCCO_0'
+  cite:
+  - doc: ug470
+    page: 17
+    quote: Master SPI 001 x1, x2, x4 Output
+  - doc: ug470
+    page: 20
+    quote: mode pin either directly, or via a ≤ 1 kΩ resistor, to VCCO_0 or
+- type: strap
+  pin: M1
+  level: low
+  internal: none
+  why: 'M[2:0] = 001: master SPI; directly or <= 1k to GND'
+  cite:
+  - doc: ug470
+    page: 17
+    quote: Master SPI 001 x1, x2, x4 Output
+  - doc: ug470
+    page: 20
+    quote: mode pin either directly, or via a ≤ 1 kΩ resistor, to VCCO_0 or
+- type: strap
+  pin: M2
+  level: low
+  internal: none
+  why: 'M[2:0] = 001: master SPI; directly or <= 1k to GND'
+  cite:
+  - doc: ug470
+    page: 17
+    quote: Master SPI 001 x1, x2, x4 Output
+  - doc: ug470
+    page: 20
+    quote: mode pin either directly, or via a ≤ 1 kΩ resistor, to VCCO_0 or
+- type: strap
+  pin: CFGBVS
+  level: high
+  internal: none
+  why: 'bank 0 and bank 14 run at 3.3 V: CFGBVS tied to VCCO_0 (wrong level can damage)'
+  cite:
+  - doc: ug475
+    page: 22
+    quote: If the V CCO for banks 0, 14, or 15 is 2.5V or 3.3V, then this pin must be connected to V CCO_0
+- type: pull
+  pin: PROGRAM_B
+  to: up
+  max: 4.7k
+  rail: VCCO_0
+  why: PROGRAM_B needs an external pull-up of 4.7k or less
+  cite:
+    doc: ug470
+    page: 21
+    quote: Connect PROGRAM_B to an external ≤ 4.7 kΩ pull-up
+- type: pull
+  pin: INIT_B
+  to: up
+  max: 4.7k
+  rail: VCCO_0
+  why: 'INIT_B is open drain: 4.7k or less to VCCO_0'
+  cite:
+    doc: ug470
+    page: 21
+    quote: Connect INIT_B to a ≤ 4.7 kΩ pull-up resistor to VCCO_0
+- type: reach
+  pins:
+  - TCK
+  - TMS
+  - TDI
+  - TDO
+  to: connector
+  same: true
+  why: JTAG to a programming header (the only way to load a first image into the flash)
+  cite:
+    doc: ug470
+    page: 20
+    quote: cable header's TCK pin
+- type: strap
+  pin: VCCBATT
+  level: low
+  internal: none
+  why: 'no encryption key battery: VCCBATT to GND'
+  cite:
+    page: 3
+    quote: If battery is not used, connect VCCBATT to either ground or VCCAUX.
+- type: strap
+  pin: DXP
+  level: low
+  internal: none
+  why: 'temperature diode unused: to GND'
+  cite:
+  - doc: ug475
+    page: 26
+    quote: When not used, tie to GND
+- type: strap
+  pin: DXN
+  level: low
+  internal: none
+  why: 'temperature diode unused: to GND'
+  cite:
+  - doc: ug475
+    page: 26
+    quote: When not used, tie to GND
+- type: strap
+  pin: VREFP
+  level: low
+  internal: none
+  why: 'XADC on its on-chip reference: VREFP and VREFN to GNDADC (= GND here)'
+  cite:
+    page: 58
+    quote: On-Chip Reference Ground VREFP pin to AGND
+- type: strap
+  pin: VREFN
+  level: low
+  internal: none
+  why: 'XADC on its on-chip reference: VREFN to GNDADC (= GND here)'
+  cite:
+    page: 58
+    quote: On-Chip Reference Ground VREFP pin to AGND
+- type: strap
+  pin: VP
+  level: low
+  internal: none
+  why: 'XADC dedicated input unused: to GND (UG480, not at hand)'
+  cite:
+  - doc: ug475
+    page: 26
+    quote: When not used, tie to GND
+  unverified: true
+- type: strap
+  pin: VN
+  level: low
+  internal: none
+  why: 'XADC dedicated input unused: to GND (UG480, not at hand)'
+  cite:
+  - doc: ug475
+    page: 26
+    quote: When not used, tie to GND
+  unverified: true
+- type: pull
+  pin: U22
+  to: up
+  max: 1k
+  rail: VCCO_14
+  why: 'PUDC_B high: no internal pull-ups on the user I/O during configuration (the IWR straps and resets keep their
+    own pulls); 1k or less to VCCO_14'
+  cite:
+    doc: ug475
+    page: 22
+    quote: must be tied either directly or via a 1 kΩ or less resistor to V CCO_14 or GND
+- type: decoupling
+  pins:
+  - H10
+  - H8
+  - J7
+  - J9
+  - K8
+  - L7
+  - M8
+  - N7
+  - P10
+  - P8
+  - R7
+  - R9
+  - T10
+  - T8
+  caps:
+  - value: 330u
+    count: 1
+  - value: 4.7u
+    count: 6
+  - value: 470n
+    count: 8
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCINT 330 uF x1, 4.7 uF x6, 0.47 uF x8'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - J11
+  - L11
+  - N11
+  caps:
+  - value: 100u
+    count: 1
+  - value: 470n
+    count: 2
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCBRAM 100 uF x1, 0.47 uF x2 (same supply as VCCINT, DS181 p.3 note 3)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - H12
+  - K12
+  - M12
+  - P12
+  - R11
+  caps:
+  - value: 47u
+    count: 1
+  - value: 4.7u
+    count: 3
+  - value: 470n
+    count: 5
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCAUX 47 uF x1, 4.7 uF x3, 0.47 uF x5'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - F12
+  - T12
+  caps:
+  - value: 47u
+    count: 1
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 0 47 uF x1'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - AA17
+  - AB14
+  - V16
+  - W13
+  - Y10
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 13 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - M14
+  - P18
+  - R15
+  - T22
+  - U19
+  - Y20
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 14 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - G19
+  - H16
+  - J13
+  - K20
+  - L17
+  - N21
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 15 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - A17
+  - B14
+  - C21
+  - D18
+  - E15
+  - F22
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 16 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - AA7
+  - AB4
+  - R5
+  - T2
+  - V6
+  - W3
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 34 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4
+- type: decoupling
+  pins:
+  - C1
+  - F2
+  - H6
+  - J3
+  - M4
+  - N1
+  caps:
+  - value: 4.7u
+    count: 2
+  - value: 470n
+    count: 4
+  why: 'UG483 Table 2-2, FGG484 XC7A100T: VCCO bank 35 4.7 uF x2, 0.47 uF x4 (plus one 47 uF per up to four banks
+    at the same voltage, note 3: one at 3.3 V for 13/14/16/35, one each at 2.5 V and 1.35 V)'
+  cite:
+    doc: ug483
+    page: 16
+    quote: FGG484 XC7A100T 0 1 0 0 6 8 1 0 0 2 1 3 5 1 1 2 4

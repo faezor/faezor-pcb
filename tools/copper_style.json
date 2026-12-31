@@ -1,0 +1,51 @@
+{
+  "_doc": [
+    "How every board picture draws copper: the site's live preview and the MCP render_board (tools/boardq.py),",
+    "boardview / loopcheck / place_check / cpl_check (tools/boardview.py), all through tools/copperdraw.py.",
+    "A browser canvas that wants the same look reads this file. Colours are sRGB 0-255; opacity 0-1 is how much of",
+    "the colour covers what is below (alpha blending, drawn in 'order').",
+    "order: the board (background outside it, board inside, cut-outs background), then per copper layer from the",
+    "bottom up - B.Cu, the inner layers from the last to In1.Cu, F.Cu - its zones (filled polygons, holes left open),",
+    "its tracks and arcs (stroked with round caps and joins at their own width, at least min_track_px wide) and",
+    "copper graphics, its pads (real shapes; pads on both outer layers or '*.Cu' are drawn once, on F.Cu, in",
+    "pad.through); then vias (disc of their size, via.ring), every drill hole (vias and pads, hole), the outline",
+    "(edge, edge_width_px wide). Highlighted nets: their zones in highlight at highlight_zone_opacity in their layer's",
+    "place, their tracks, pads and vias in highlight on top of everything but the holes.",
+    "Inner layers are dimmer than the outer ones; F.Cu is drawn last, so it is on top. Layers past In8.Cu reuse",
+    "inner_cycle. Everything is anti-aliased: exact coverage across a pixel, 4 sub-rows down it."
+  ],
+  "background": [18, 22, 26],
+  "board": [22, 60, 40],
+  "edge": [230, 220, 120],
+  "edge_width_px": 1.6,
+  "hole": [10, 12, 14],
+  "layers": {
+    "F.Cu": [222, 64, 52],
+    "B.Cu": [64, 116, 232],
+    "In1.Cu": [214, 170, 60],
+    "In2.Cu": [60, 190, 176],
+    "In3.Cu": [176, 112, 224],
+    "In4.Cu": [232, 140, 48],
+    "In5.Cu": [150, 204, 80],
+    "In6.Cu": [224, 100, 164],
+    "In7.Cu": [90, 172, 236],
+    "In8.Cu": [196, 176, 132]
+  },
+  "inner_cycle": ["In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "In7.Cu", "In8.Cu"],
+  "opacity": {
+    "F.Cu": {"track": 0.92, "zone": 0.34},
+    "B.Cu": {"track": 0.85, "zone": 0.30},
+    "inner": {"track": 0.55, "zone": 0.13}
+  },
+  "min_track_px": 1.0,
+  "pad": {
+    "F.Cu": [250, 130, 104],
+    "B.Cu": [128, 172, 255],
+    "inner": [200, 200, 200],
+    "through": [232, 196, 92],
+    "opacity": 1.0
+  },
+  "via": {"ring": [222, 222, 222], "opacity": 1.0},
+  "highlight": [255, 230, 0],
+  "highlight_zone_opacity": 0.35
+}

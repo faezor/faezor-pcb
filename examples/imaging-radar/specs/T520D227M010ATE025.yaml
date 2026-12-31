@@ -1,0 +1,81 @@
+# KEMET KO-CAP T52x/T530 polymer electrolytic capacitors, T2076_T52X-530 4/28/2017 (37 pp): ordering p.3, dimensio...
+mpn: T520D227M010ATE025
+match:
+- T520D227M010ATE025
+- T520D227M010A
+source:
+  file: research/T520D337M006ATE015.pdf
+  sha256: d15b307e74d95ec09bea81401acf93fe49dee5dc19e6367baf617fe6207bbcfa
+  url: https://datasheet.lcsc.com/datasheet/pdf/7f51ccb8cd6347b8932a49fbb272f93b.pdf?productCode=C116743
+  title: 'KEMET KO-CAP T52x/T530 polymer electrolytic capacitors, T2076_T52X-530 4/28/2017 (37 pp): ordering p.3,
+    dimensions p.6, ratings table p.19, surge and reverse voltage p.24, construction p.28, marking p.30; LCSC C116743'
+cite:
+  rating_row:
+    page: 19
+    quote: 10 220 D/7343-31 T520D227M010A(1)E025 220 10 25 3000 3 105
+  tolerance:
+    page: 3
+    quote: Capacitance Tolerance M Tolerance (20%)
+  surge:
+    page: 24
+    quote: 10 13.0 6.7 8.7
+  polarity:
+    page: 24
+    quote: Polymer electrolytic capacitors are polar devices and may be permanently damaged or destroyed if connected
+      in the wrong polarity.
+  reverse_25c:
+    page: 24
+    quote: 25°C 15% of Rated Voltage
+  reverse_105c:
+    page: 24
+    quote: 105°C 3% of Rated Voltage
+  anode_end:
+    page: 6
+    quote: ANODE (+) END VIEW
+  stripe:
+    page: 28
+    quote: Polarity Stripe (+)
+  marking:
+    page: 30
+    quote: Polarity Indicator (+)
+kind: capacitor
+package: KEMET D / EIA 7343-31 (7.3 x 4.3 x 2.8 mm, molded case)
+c_uf: 220
+tolerance: 0.2
+v_rated: 10
+v_surge: 13.0
+esr_max_mohm: 25
+df_max_pct: 10
+leak_max_ua: 220
+ripple_ma: 3000
+t_max: 105
+msl: 3
+polarity:
+  plus: '1'
+  minus: '2'
+  rule: 'Pin 1 (+, the anode, the case''s stripe end) sits on the higher voltage and pin 2 (-) on the lower; never
+    the other way round beyond the datasheet''s transient allowance: 15 % of the rated voltage at 25 C (1.50 V of
+    10 V), 3 % at 105 C (0.30 V). On this board: pin 1 = 1V0_FPGA, pin 2 = GND (C368, back side: the footprint''s
+    silk bracket is closed on the pad-1 side, run/cpl_rotfix.yaml turns it +180 so that JLC''s pin 1 is the + pad
+    too; pin 1 at (95.12, 128.40), x east of pin 2).'
+  cite:
+    page: 24
+    quote: Polymer electrolytic capacitors are polar devices and may be permanently damaged or destroyed if connected
+      in the wrong polarity.
+notes:
+  assembly: 'The case marks the + end with a polarity stripe and bevel (p.28, p.30). JLC''s part (LCSC C116743, CASE-D_7343,
+    pads at +-3.00 mm) and ours (CP_EIA-7343-31_Kemet-D, pads at +-3.12 mm) agree on pin 1 = + (run/cpl_rotfix.yaml:
+    "pin 1 right at +180"). The silk has a bracket, no "+" text: in JLC''s preview the stripe end of the part must
+    lie on the pad-1 side (east end of C368, at x 95.12).'
+pins:
+  '1':
+    name: +
+    type: passive
+    note: 'anode (+): the stripe / bevel end; to 1V0_FPGA'
+    cite:
+      page: 28
+      quote: Polarity Stripe (+)
+  '2':
+    name: '-'
+    type: passive
+    note: 'cathode (-): to GND'

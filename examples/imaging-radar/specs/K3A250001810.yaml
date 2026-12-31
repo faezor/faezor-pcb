@@ -1,0 +1,61 @@
+# Kaiyuexiang (KYX) 3225 25.000 MHz quartz crystal K3A250001810, 18 pF / +-10 ppm (LCSC C18209076): parameters p.2
+mpn: K3A250001810
+match:
+- K3A250001810
+source:
+  file: research/k3a250001810.pdf
+  sha256: 04d6259b256daf89378f0ff5f5752b6c01e1cc4936155a75ea5fc72673449f65
+  url: https://datasheet.lcsc.com/datasheet/pdf/0413d0da835a8aa22c6cdcdbac761a4f.pdf?productCode=C18209076
+  title: 'Kaiyuexiang (KYX) 3225 25.000 MHz quartz crystal K3A250001810, 18 pF / +-10 ppm (LCSC C18209076): parameters
+    p.2'
+cite:
+  freq:
+    page: 2
+    quote: 'Frequency: 25.000 MHZ'
+  tol:
+    page: 2
+    quote: 'Frequency Tolerance: ±10ppm at 25℃±3℃'
+  esr:
+    page: 2
+    quote: 'Equivalent Series Resistance: 40ΩMax'
+  stab:
+    page: 2
+    quote: ±20ppm -40℃～+85℃
+  cl:
+    page: 2
+    quote: 'Load Capacitance (CL): 18 PF'
+  drive:
+    page: 2
+    quote: 'Drive Level: 100μW'
+  c0:
+    page: 2
+    quote: 'Shunt Capacitance: 5PF MAX'
+  aging:
+    page: 2
+    quote: 'Aging: ±3ppm/Year'
+kind: crystal
+package: SMD-3225-4P
+cl_pf: 18
+notes:
+  use: '/ 423: Y for the DP83TC812R-Q1 (XI / XO). The PHY asks 25 MHz, +-100 ppm over temperature and ageing, ESR
+    <= 100 ohm (DP83TC812 p.24 ''25 MHz CRYSTAL REQUIREMENTS''): +-10 (25 C) +-20 (-40..85 C) +-3 / year -> +-60 ppm
+    after 10 years; 40 ohm. JLC C18209076 (extended, 477 in the pool 2026-12-10) - same maker and sheet as Y1.'
+  load_caps: '2 x 27 pF C0G (the FT601 crystal''s value, no new BOM line): CL = 27 / 2 + stray = 13.5 + about 4.5
+    pF (XI''s 1 pF, p.20 CIN, the 100 ohm, the pads and traces - assumed) = 18 pF = this crystal''s CL.'
+  pins: 'k3a250001810.pdf p.2 TOP VIEW numbers the pads #1 TL, #2 TR, #3 BR, #4 BL clockwise (bottom view mirrored)
+    and connects the crystal to #2 (TR) / #4 (BL); KiCad Crystal_SMD_3225-4Pin_3.2x2.5mm numbers #1 BL counter-clockwise,
+    so vendor #2 / #4 is the same TR-BL diagonal as KiCad pads 3 / 1 (X2 / X1) and vendor #1 / #3 = KiCad pads 4 /
+    2 (lid / GND) (unverified until lid-continuity check, as specs/K3A300001810.yaml)'
+pins:
+  '1':
+    name: X1
+    type: passive
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: X2
+    type: passive
+  '4':
+    name: GND
+    type: ground

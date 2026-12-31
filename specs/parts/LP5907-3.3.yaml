@@ -1,0 +1,27 @@
+mpn: LP5907MFX-3.3/NOPB
+match: [LP5907MFX-3.3/NOPB, LP5907MFX-3.3]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba
+  url: "https://www.ti.com/lit/ds/symlink/lp5907.pdf"
+  title: "TI SNVS798Q (Apr 2012, rev. Jul 2025): Table 4-2 Pin Functions (SOT-23), 5.1 Abs Max, 5.3 Recommended Operating Conditions, 5.4 Thermal Information (DBV), 5.5 Electrical Characteristics"
+kind: ldo
+package: SOT-23-5
+in: IN
+out: OUT
+vout: 3.3
+vout_tol: 0.02          # 5.5: +/-2 % (VIN = VOUT+1 V..5.5 V, 1..250 mA); +/-3 % only applies to VOUT < 1.8 V
+iout_max: 250           # 5.3 IOUT max, mA
+iq: 0.025               # mA; 5.5 IQ max 25 uA at IOUT = 0 (425 uA max at 250 mA)
+dropout: 0.25           # V; 5.5 VDO max, SOT-23, IOUT = 250 mA
+tsd: 160                # degC; 5.5 TSD rising, typical only (no min specified)
+theta_ja: 193.4         # 5.4 RthetaJA, DBV (SOT-23-5)
+tj_max: 125             # 5.3 operating TJ max (abs max 150)
+notes:
+  tsd: "typical only (160, hysteresis 15); no guaranteed minimum"
+  vout_tol: "tolerance spec'd for VIN >= VOUT+1 V = 4.3 V; at VIN 3.6 V only dropout applies"
+pins:
+  "1": {name: IN,  type: supply, min: 2.2, max: 5.5, abs_max: 6.0, note: "5.3 VIN 2.2..5.5; 5.1 abs 6"}
+  "2": {name: GND, type: ground}
+  "3": {name: EN,  type: input, min: 0, max: 5.5, abs_max: 6.0, requires: connected, note: "5.3 VEN 0..5.5, abs 6; VIH >= 1.2 V, VIL <= 0.4 V; internal 1M pulldown"}
+  "4": {name: N/C, type: nc, note: "no internal connection"}
+  "5": {name: OUT, type: supply_out, abs_max: 6.0, note: "5.1 abs max lesser of VIN+0.3 V or 6 V"}

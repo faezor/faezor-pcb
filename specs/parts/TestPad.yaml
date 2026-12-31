@@ -1,0 +1,10 @@
+mpn: TestPoint_Pad_D1.0mm
+match:
+- TP
+kind: connector
+source: bare copper test pad (no part)
+package: pad
+pins:
+  '1':
+    name: '1'
+    type: bus

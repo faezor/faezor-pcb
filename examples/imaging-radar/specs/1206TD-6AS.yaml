@@ -1,0 +1,42 @@
+# 1206TD AS series time-delay thick-film chip fuses (document P0F0510110811001A), LCSC C2838921: ratings (p.1), di...
+mpn: 1206TD-6AS
+match:
+- 1206TD-6AS
+source:
+  file: research/fuse_1206td.pdf
+  sha256: 67b0c0e704a0a3d2db8a3fd2afc9e4b8c59605b43e80b275301d69fab0832c10
+  url: https://datasheet.lcsc.com/datasheet/pdf/a35981a0118ee7976fb1786703e292ea.pdf?productCode=C2838921
+  title: '1206TD AS series time-delay thick-film chip fuses (document P0F0510110811001A), LCSC C2838921: ratings (p.1),
+    dimensions and pad layout (p.2)'
+cite:
+  rating:
+    page: 1
+    quote: 1206TD-6AS 6.00 0.0145 12 0.140 F
+  voltage:
+    page: 1
+    quote: 32Vdc @ 50A
+  blow:
+    page: 1
+    quote: 6A~40A 4 hour min. - - 5 sec max. 0.2ms – 20ms
+  aec:
+    page: 1
+    quote: AEC-Q200 Automotive Grade Certified
+kind: ic
+package: 1206 (3.2 x 1.6 mm)
+notes:
+  use: input fuse in the 12 V line, before the TVS SMCJ24A and the ideal-diode FET (LM74700-Q1 + CSD18532Q5B)
+  rating: '6 A, time delay: 4 h min at 1.0 In, 5 s max at 3.5 In (p.1); cold resistance 14.5 mOhm, voltage drop 0.14
+    V typ'
+  voltage: the p.1 table lists 72 / 63 / 32 Vdc @ 50 A in merged cells; which row the 6 A part belongs to is not clear
+    from the text, so the lowest, 32 Vdc, is taken (JLC lists 72 V) - unverified. Above the 24 V input maximum either
+    way.
+  sizing: board power estimate at 9 V input must stay below 75 % of 6 A (4.5 A, about 40 W); a JLC alternative with
+    a full rating table in one data sheet was not found (the Littelfuse 154/453 sheet is split and littelfuse.com
+    returns 403)
+pins:
+  '1':
+    name: '1'
+    type: passive
+  '2':
+    name: '2'
+    type: passive

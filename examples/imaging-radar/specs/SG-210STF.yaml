@@ -1,0 +1,64 @@
+# Epson SG-210STF CMOS crystal oscillator data sheet (Chinese, LCSC C256001), one page: specifications, pin map, f...
+mpn: X1G0041710150
+match:
+- X1G0041710150
+- SG-210STF 40.0000ML
+- SG-210STF
+source:
+  file: research/sg210stf_40m.pdf
+  sha256: d5d4a301ca2fab2bc6aa1f50b336fa3f79ae3f489baf8c63555ec863d76320b1
+  url: https://datasheet.lcsc.com/datasheet/pdf/34a605f58612c34e80f4c205e2f6c928.pdf?productCode=C256001
+  title: 'Epson SG-210STF CMOS crystal oscillator data sheet (Chinese, LCSC C256001), one page: specifications, pin
+    map, footprint'
+cite:
+  roc:
+    page: 1
+    quote: 1.6 V to 3.6 V
+  icc:
+    page: 1
+    quote: 无负载条件, 20MHz<f040MHz
+  pins:
+    page: 1
+    quote: ST 引脚=“L”：输出为高阻抗，振荡停止
+kind: oscillator
+package: SMD-2520-4
+vdd: VCC
+notes:
+  abs_max: unverified - the data sheet gives no absolute maximum ratings; the supply range 1.6..3.6 V is used for
+    both
+  phase_noise: 'typical only: -145 dBc/Hz at 1 kHz (f0 = 48 MHz); the IWR clock input needs -132 dBc/Hz at 1 kHz for
+    40 MHz (see IWR spec)'
+pins:
+  '1':
+    name: ST
+    type: input
+    ref: VCC
+    max: VCC
+    requires: connected
+    note: 'standby: ''H'' or open = output, ''L'' = output high-Z and oscillation stops; VIH 80 % Vcc min'
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: OUT
+    type: output
+    ref: VCC
+    note: CMOS, load 15 pF max; VOH Vcc-0.4 V min, VOL 0.4 V max
+  '4':
+    name: VCC
+    type: supply
+    min: 1.6
+    max: 3.6
+    i_max: 2.0
+    note: ICC 1.8 mA max at 1.8 V for 20 < f0 <= 40 MHz, no load
+rules:
+- type: decoupling
+  pins:
+  - VCC
+  caps:
+  - min: 10n
+    count: 1
+  why: 0.01-0.1 uF from VCC to GND next to the oscillator
+  cite:
+    page: 1
+    quote: 添加一个0.01~0.1uF的去耦电容

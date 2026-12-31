@@ -1,0 +1,63 @@
+# TI SLPS322E CSD18532Q5B 60 V N-channel NexFET (Nov 2012, revised 2026): abs max + pinout (p.1), EC + thermal (p.3)
+mpn: CSD18532Q5B
+match:
+- CSD18532Q5B
+source:
+  file: research/csd18532q5b.pdf
+  sha256: 19ae6322b0c76572012922dedbb54bc87fd11498f330b93c78e94ad35dda6305
+  url: https://www.ti.com/lit/ds/symlink/csd18532q5b.pdf
+  title: 'TI SLPS322E CSD18532Q5B 60 V N-channel NexFET (Nov 2012, revised 2026): abs max + pinout (p.1), EC + thermal
+    (p.3)'
+cite:
+  abs_max:
+    page: 1
+    quote: VGS Gate-to-Source Voltage ±20 V
+  bvdss:
+    page: 3
+    quote: BVDSS Drain-to-source voltage VGS = 0V, ID = 250μA 60 V
+  rds_on:
+    page: 3
+    quote: VGS = 10V, ID = 25A 2.5 3.2
+  coss:
+    page: 3
+    quote: Coss Output capacitance VGS = 0V, VDS = 30V, ƒ = 1MHz 470 611 pF
+  thermal:
+    page: 3
+    quote: RθJA Junction-to-ambient thermal resistance(1) (2) 50
+kind: fet
+package: VSON-CLIP-8 5x6 (DQJ)
+bvdss: 60
+rds_on: 0.0043
+coss_pf: 611
+tr_ns: 7.2
+qg_nc: 58
+theta_ja: 50
+tj_max: 150
+notes:
+  use: 'ideal-diode FET of the LM74700-Q1 at the 12 V input: about 3 A x 3.2 mOhm^2 -> 30 mW at the 33 W budget'
+pins:
+  '1':
+    name: S
+    type: passive
+  '2':
+    name: S
+    type: passive
+  '3':
+    name: S
+    type: passive
+  '4':
+    name: G
+    type: passive
+    note: VGS abs +-20 V; the LM74700 limits GATE-ANODE to 15 V
+  '5':
+    name: D
+    type: passive
+  '6':
+    name: D
+    type: passive
+  '7':
+    name: D
+    type: passive
+  '8':
+    name: D
+    type: passive

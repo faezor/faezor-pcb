@@ -1,0 +1,18 @@
+mpn: KT-0603G
+match: [KT-0603G]
+source:                 # the PDF in the board (git keeps no PDFs: tools/fetch_datasheet.py --fill restores it from url)
+  file: research/KT-0603G.pdf
+  sha256: 8696d2d2ac15f5c24c96c93a303fdbd8a44032cad6112058cce384860d419c58
+  url: "https://datasheet.lcsc.com/datasheet/pdf/8d9a5978c65a41f9aa8608494a1f3063.pdf?productCode=C12624"
+  title: "Hubei KENTO KT-0603G spec for approval rev A.0 (LCSC C12624): Absolute Maximum Ratings, Electrical Optical Characteristics"
+cite:                   # where the numbers below come from: page of the PDF + a short quote of its text
+  i_max: {page: 3, quote: "DC Forward Current IF 20 mA"}
+  vf: {page: 3, quote: "VF 2.5 3.0 V IF = 5mA"}
+kind: led
+package: "0603"
+vf_min: 2.5             # V at IF = 5 mA
+vf_max: 3.0             # V at IF = 5 mA
+i_max: 20               # mA DC forward current
+pins:
+  "1": {name: K, type: passive}
+  "2": {name: A, type: passive}

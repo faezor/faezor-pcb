@@ -1,0 +1,42 @@
+# Nexperia PESD2CANFD24V-T product data sheet (11 August 2020), SOT23 (LCSC C552486)
+mpn: PESD2CANFD24V-T
+match:
+- PESD2CANFD24V-T
+- PESD2CANFD24V-TR
+- PESD2CANFD24V
+source:
+  file: research/pesd2canfd24v.pdf
+  sha256: ca36f3ab77f4d80df544458bda6c0a919a9322fbd384aa0865937484fdb892de
+  url: https://datasheet.lcsc.com/datasheet/pdf/78eb58e016fa2f92eae282ce39eadf23.pdf?productCode=C552486
+  title: Nexperia PESD2CANFD24V-T product data sheet (11 August 2020), SOT23 (LCSC C552486)
+cite:
+  vrwm:
+    page: 1
+    quote: 'Reverse stand-off voltage: VRWM = 24 V'
+  vcl:
+    page: 1
+    quote: clamping voltage IPPM = 1 A; tp = 8/20 µs; Tamb = 25 °C
+  pins:
+    page: 2
+    quote: Table 2. Pinning information
+  cc:
+    page: 2
+    quote: common cathode
+  pkg:
+    page: 2
+    quote: PESD2CANFD24V-T SOT23
+kind: tvs
+package: SOT-23 (TO-236AB; JLC lists it as SC-70, the data sheet's p.2 says SOT23 - the land is SOT-23)
+vrwm: 24
+notes:
+  pins: 'Table 2: 1 K1 (diode 1), 2 K2 (diode 2), 3 CC common cathode -> GND; CAN_H on 1, CAN_L on 2 (either way)'
+pins:
+  '1':
+    name: K1
+    type: passive
+  '2':
+    name: K2
+    type: passive
+  '3':
+    name: CC
+    type: ground

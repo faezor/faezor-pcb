@@ -1,0 +1,637 @@
+{
+ "board_sha256": "bef62d7007d826a50d051008f4b76342b3c090348be12561cf269385847a3f3f",
+ "paths": [
+  {
+   "net": "12V_IN",
+   "from": [
+    "J1"
+   ],
+   "to": [
+    "F1"
+   ],
+   "amps": 4.44,
+   "ok": true,
+   "how": "drop 9.19 mV of 40 OK; narrowest cut F 1.18 mm at (121.25, 162.02), 5.7 mm long, 3.72 A through it: rise 1.5 K by conduction along it of 20 K (the worst of 7 places judged); no via farm in a chain"
+  },
+  {
+   "net": "VIN_F",
+   "from": [
+    "F1"
+   ],
+   "to": [
+    "Q1"
+   ],
+   "amps": 4.44,
+   "ok": true,
+   "how": "drop 5.13 mV of 40 OK; narrowest cut B 1.29 mm at (116.53, 160.38), 1.3 mm long, 4.33 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 16 places judged); no via farm in a chain"
+  },
+  {
+   "net": "VIN_12",
+   "from": [
+    "Q1"
+   ],
+   "to": [
+    "U2",
+    "U3"
+   ],
+   "amps": 4.44,
+   "ok": true,
+   "how": "drop 44.71 mV of 97 OK; hottest spot B 0.50 mm at (103.97, 164.05), 1.2 mm long, 4.44 A through it: rise 0.5 K by conduction along it of 20 K (the worst of 25 places judged); no via farm in a chain"
+  },
+  {
+   "net": "PDA_VAUX",
+   "from": [
+    "J10"
+   ],
+   "to": [
+    "D7"
+   ],
+   "amps": 1.6,
+   "ok": true,
+   "how": "drop 5.11 mV of 220 OK; narrowest cut B 0.49 mm at (132.58, 154.31), 9.8 mm long, 0.33 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 6 places judged); no via farm in a chain"
+  },
+  {
+   "net": "VIN_12",
+   "from": [
+    "D7"
+   ],
+   "to": [
+    "U2",
+    "U3"
+   ],
+   "amps": 1.6,
+   "ok": true,
+   "how": "drop 26.85 mV of 97 OK; hottest spot B 0.50 mm at (103.97, 164.05), 1.2 mm long, 1.60 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 34 places judged); no via farm in a chain"
+  },
+  {
+   "net": "5V_RF",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "U9",
+    "U10",
+    "U11",
+    "U14",
+    "U15",
+    "U16",
+    "U19",
+    "U20",
+    "U21",
+    "U24",
+    "U25",
+    "U26"
+   ],
+   "amps": 5.29,
+   "ok": true,
+   "how": "drop 153.77 mV of 250 OK; hottest spot In4 2.02 mm at (96.44, 122.38), 7.5 mm long, 5.29 A through it: rise 2.6 K by conduction along it of 20 K (the worst of 347 places judged); no via farm in a chain"
+  },
+  {
+   "net": "5V_RF",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "U9",
+    "U10",
+    "U11"
+   ],
+   "amps": 1.32,
+   "ok": true,
+   "how": "drop 54.94 mV of 250 OK; hottest spot In4 0.95 mm at (89.59, 84.73), 5.2 mm long, 1.32 A through it: rise 0.3 K by conduction along it of 20 K (the worst of 165 places judged); no via farm in a chain"
+  },
+  {
+   "net": "5V_RF",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "U14",
+    "U15",
+    "U16"
+   ],
+   "amps": 1.32,
+   "ok": true,
+   "how": "drop 56.40 mV of 250 OK; hottest spot In4 0.22 mm at (92.78, 104.88), 1.5 mm long, 0.89 A through it: rise 0.3 K by conduction along it of 20 K (the worst of 66 places judged); no via farm in a chain"
+  },
+  {
+   "net": "5V_RF",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "U19",
+    "U20",
+    "U21"
+   ],
+   "amps": 1.32,
+   "ok": true,
+   "how": "drop 62.29 mV of 250 OK; hottest spot B 0.34 mm at (135.24, 82.73), 2.4 mm long, 0.63 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 68 places judged); no via farm in a chain"
+  },
+  {
+   "net": "5V_RF",
+   "from": [
+    "L1"
+   ],
+   "to": [
+    "U24",
+    "U25",
+    "U26"
+   ],
+   "amps": 1.32,
+   "ok": true,
+   "how": "drop 68.27 mV of 250 OK; hottest spot In4 0.31 mm at (107.39, 92.28), 1.7 mm long, 1.28 A through it: rise 0.3 K by conduction along it of 20 K (the worst of 104 places judged); no via farm in a chain"
+  },
+  {
+   "net": "3V3",
+   "from": [
+    "L2"
+   ],
+   "to": [
+    "U28",
+    "U29",
+    "U30",
+    "U31",
+    "U32",
+    "U33",
+    "U35",
+    "X2"
+   ],
+   "amps": 2.04,
+   "ok": true,
+   "how": "drop 6.68 mV of 66 OK; hottest spot In4 2.53 mm at (100.47, 174.38), 2.5 mm long, 2.04 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 235 places judged); no via farm in a chain"
+  },
+  {
+   "net": "3V3",
+   "from": [
+    "L2"
+   ],
+   "to": [
+    "FB1",
+    "FB2",
+    "FB3",
+    "FB4"
+   ],
+   "amps": 0.2,
+   "ok": true,
+   "how": "drop 0.79 mV of 66 OK; hottest spot In4 0.42 mm at (90.93, 127.78), 0.7 mm long, 0.09 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 33 places judged); no via farm in a chain"
+  },
+  {
+   "net": "1V0_FPGA",
+   "from": [
+    "L27"
+   ],
+   "to": [
+    "U28"
+   ],
+   "amps": 1.2,
+   "ok": true,
+   "how": "drop 14.17 mV of 20 OK; narrowest cut In4 0.16 mm at (102.30, 141.50), 0.6 mm long, 1.20 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 50 places judged); no via farm in a chain"
+  },
+  {
+   "net": "1V35",
+   "from": [
+    "L29"
+   ],
+   "to": [
+    "U34",
+    "U28"
+   ],
+   "amps": 0.4,
+   "ok": true,
+   "how": "drop 14.43 mV of 27 OK; hottest spot In5 0.17 mm at (101.44, 152.43), 1.1 mm long, 0.40 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 61 places judged); 2 via farm(s), busiest 0.14 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R1_1V0_L",
+   "from": [
+    "L3"
+   ],
+   "to": [
+    "L4"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 4.60 mV of 1.5 REPORT (over its share, inside the passing chain (R1 1.0 V -> R1_1V0 +39.7 mV) - the chain is the verdict); hottest spot In4 1.34 mm at (74.76, 76.45), 1.5 mm long, 2.50 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 35 places judged); 1 via farm(s), busiest 0.62 A of 1.00 at the pass mark"
+  },
+  {
+   "net": "R1_1V0",
+   "from": [
+    "L4"
+   ],
+   "to": [
+    "U8"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 15.08 mV of 11 REPORT (over its share, inside the passing chain (R1 1.0 V -> R1_1V0 +39.7 mV) - the chain is the verdict); hottest spot In4 0.41 mm at (77.80, 74.48), 1.2 mm long, 2.50 A through it: rise 0.3 K by conduction along it of 20 K (the worst of 79 places judged); 2 via farm(s), busiest 0.45 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R1_1V2_L",
+   "from": [
+    "L5"
+   ],
+   "to": [
+    "L6"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.19 mV of 1 REPORT (over its share, inside the passing chain (R1 1.2 V -> R1_V12 +44.6 mV) - the chain is the verdict); hottest spot B 0.14 mm at (66.38, 85.51), 0.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 10 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R1_1V2",
+   "from": [
+    "L6"
+   ],
+   "to": [
+    "R33"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.16 mV of 1 REPORT (over its share, inside the passing chain (R1 1.2 V -> R1_V12 +44.6 mV) - the chain is the verdict); hottest spot B 0.64 mm at (71.72, 84.10), 1.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 7 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R1_V12",
+   "from": [
+    "R33"
+   ],
+   "to": [
+    "U8"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 11.61 mV of 10 REPORT (over its share, inside the passing chain (R1 1.2 V -> R1_V12 +44.6 mV) - the chain is the verdict); hottest spot In5 0.34 mm at (83.17, 86.45), 2.4 mm long, 0.80 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 85 places judged); 2 via farm(s), busiest 0.38 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R1_1V8_L",
+   "from": [
+    "L7"
+   ],
+   "to": [
+    "L8"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 7.62 mV of 1.5 REPORT (over its share, inside the passing chain (R1 1.8 V -> R1_V18 +43.2 mV) - the chain is the verdict); hottest spot F 1.06 mm at (70.98, 79.30), 5.4 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 14 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R1_1V8",
+   "from": [
+    "L8"
+   ],
+   "to": [
+    "R34"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 2.12 mV of 1.5 REPORT (over its share, inside the passing chain (R1 1.8 V -> R1_V18 +43.2 mV) - the chain is the verdict); hottest spot B 0.34 mm at (74.10, 79.23), 0.6 mm long, 0.64 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 6 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R1_V18",
+   "from": [
+    "R34"
+   ],
+   "to": [
+    "U8"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 7.68 mV of 15 OK; hottest spot In5 0.27 mm at (78.38, 78.33), 0.9 mm long, 0.74 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 58 places judged); 2 via farm(s), busiest 0.45 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R1_VIO",
+   "from": [
+    "FB3"
+   ],
+   "to": [
+    "U8"
+   ],
+   "amps": 0.05,
+   "ok": true,
+   "how": "drop 8.43 mV of 30 OK; hottest spot In5 0.20 mm at (99.75, 88.10), 21.2 mm long, 0.05 A through it: rise 0.1 K by IPC-2221 long track of 20 K (the worst of 29 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_1V0_L",
+   "from": [
+    "L9"
+   ],
+   "to": [
+    "L10"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 5.87 mV of 1.5 REPORT (over its share, inside the passing chain (R2 1.0 V -> R2_1V0 +27.1 mV) - the chain is the verdict); narrowest cut B 0.34 mm at (73.12, 96.16), 0.9 mm long, 2.50 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 12 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_1V0",
+   "from": [
+    "L10"
+   ],
+   "to": [
+    "U13"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 29.59 mV of 11 REPORT (over its share, inside the passing chain (R2 1.0 V -> R2_1V0 +27.1 mV) - the chain is the verdict); narrowest cut In5 0.35 mm at (85.20, 107.26), 2.4 mm long, 2.50 A through it: rise 1.9 K by conduction along it of 20 K (the worst of 72 places judged); 2 via farm(s), busiest 0.42 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R2_1V2_L",
+   "from": [
+    "L11"
+   ],
+   "to": [
+    "L12"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.19 mV of 1 REPORT (over its share, inside the passing chain (R2 1.2 V -> R2_V12 +48.4 mV) - the chain is the verdict); hottest spot B 0.14 mm at (69.38, 105.51), 0.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 10 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_1V2",
+   "from": [
+    "L12"
+   ],
+   "to": [
+    "R77"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.16 mV of 1 REPORT (over its share, inside the passing chain (R2 1.2 V -> R2_V12 +48.4 mV) - the chain is the verdict); hottest spot B 0.64 mm at (74.72, 104.10), 1.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 7 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_V12",
+   "from": [
+    "R77"
+   ],
+   "to": [
+    "U13"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 7.78 mV of 10 OK; hottest spot In4 0.57 mm at (79.98, 97.58), 1.0 mm long, 0.73 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 75 places judged); 2 via farm(s), busiest 0.35 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R2_1V8_L",
+   "from": [
+    "L13"
+   ],
+   "to": [
+    "L14"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 7.88 mV of 1.5 REPORT (over its share, inside the passing chain (R2 1.8 V -> R2_V18 +38.5 mV) - the chain is the verdict); hottest spot F 1.12 mm at (73.98, 99.25), 5.7 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 18 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_1V8",
+   "from": [
+    "L14"
+   ],
+   "to": [
+    "R78"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 2.12 mV of 1.5 REPORT (over its share, inside the passing chain (R2 1.8 V -> R2_V18 +38.5 mV) - the chain is the verdict); hottest spot B 0.34 mm at (77.10, 99.23), 0.6 mm long, 0.64 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 6 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R2_V18",
+   "from": [
+    "R78"
+   ],
+   "to": [
+    "U13"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 12.13 mV of 15 OK; hottest spot In5 1.40 mm at (82.95, 95.11), 9.3 mm long, 0.85 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 82 places judged); 2 via farm(s), busiest 0.44 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R2_VIO",
+   "from": [
+    "FB4"
+   ],
+   "to": [
+    "U13"
+   ],
+   "amps": 0.05,
+   "ok": true,
+   "how": "drop 6.89 mV of 30 OK; hottest spot In5 0.25 mm at (95.50, 108.43), 6.4 mm long, 0.05 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 33 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R3_1V0_L",
+   "from": [
+    "L15"
+   ],
+   "to": [
+    "L16"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 4.89 mV of 1.5 REPORT (over its share, inside the passing chain (R3 1.0 V -> R3_1V0 +41.2 mV) - the chain is the verdict); hottest spot In4 1.29 mm at (125.23, 81.53), 1.8 mm long, 2.50 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 50 places judged); 1 via farm(s), busiest 0.60 A of 1.00 at the pass mark"
+  },
+  {
+   "net": "R3_1V0",
+   "from": [
+    "L16"
+   ],
+   "to": [
+    "U18"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 12.90 mV of 11 REPORT (over its share, inside the passing chain (R3 1.0 V -> R3_1V0 +41.2 mV) - the chain is the verdict); narrowest cut In4 0.80 mm at (117.92, 82.86), 1.8 mm long, 2.50 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 112 places judged); 2 via farm(s), busiest 0.42 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R3_1V2_L",
+   "from": [
+    "L17"
+   ],
+   "to": [
+    "L18"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.20 mV of 1 REPORT (over its share, inside the passing chain (R3 1.2 V -> R3_V12 +46.9 mV) - the chain is the verdict); hottest spot B 0.12 mm at (133.47, 72.45), 0.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 9 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R3_1V2",
+   "from": [
+    "L18"
+   ],
+   "to": [
+    "R121"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.14 mV of 1 REPORT (over its share, inside the passing chain (R3 1.2 V -> R3_V12 +46.9 mV) - the chain is the verdict); hottest spot B 0.64 mm at (128.25, 73.90), 1.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 6 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R3_V12",
+   "from": [
+    "R121"
+   ],
+   "to": [
+    "U18"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 9.35 mV of 10 OK; hottest spot In5 0.89 mm at (110.38, 73.25), 4.2 mm long, 1.00 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 75 places judged); 2 via farm(s), busiest 0.37 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R3_1V8_L",
+   "from": [
+    "L19"
+   ],
+   "to": [
+    "L20"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 8.59 mV of 1.5 REPORT (over its share, inside the passing chain (R3 1.8 V -> R3_V18 +34.9 mV) - the chain is the verdict); hottest spot F 1.04 mm at (128.97, 78.74), 5.9 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 16 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R3_1V8",
+   "from": [
+    "L20"
+   ],
+   "to": [
+    "R122"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 2.10 mV of 1.5 REPORT (over its share, inside the passing chain (R3 1.8 V -> R3_V18 +34.9 mV) - the chain is the verdict); hottest spot B 0.40 mm at (125.84, 78.83), 0.7 mm long, 0.71 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 6 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R3_V18",
+   "from": [
+    "R122"
+   ],
+   "to": [
+    "U18"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 15.02 mV of 15 REPORT (over its share, inside the passing chain (R3 1.8 V -> R3_V18 +34.9 mV) - the chain is the verdict); hottest spot In5 0.27 mm at (121.57, 79.68), 0.9 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 58 places judged); 1 via farm(s), busiest 0.45 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R3_VIO",
+   "from": [
+    "FB1"
+   ],
+   "to": [
+    "U18"
+   ],
+   "amps": 0.05,
+   "ok": true,
+   "how": "drop 9.00 mV of 30 OK; hottest spot In5 0.26 mm at (100.27, 87.88), 26.7 mm long, 0.05 A through it: rise 0.1 K by IPC-2221 long track of 20 K (the worst of 19 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R4_1V0_L",
+   "from": [
+    "L21"
+   ],
+   "to": [
+    "L22"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 3.61 mV of 1.5 REPORT (over its share, inside the passing chain (R4 1.0 V -> R4_1V0 +21.1 mV) - the chain is the verdict); narrowest cut In4 2.29 mm at (127.30, 100.99), 8.9 mm long, 1.28 A through it: rise 0.2 K by conduction along it of 20 K (the worst of 62 places judged); 1 via farm(s), busiest 0.41 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R4_1V0",
+   "from": [
+    "L22"
+   ],
+   "to": [
+    "U23"
+   ],
+   "amps": 2.5,
+   "ok": true,
+   "how": "drop 39.32 mV of 11 REPORT (over its share, inside the passing chain (R4 1.0 V -> R4_1V0 +21.1 mV) - the chain is the verdict); hottest spot In5 0.36 mm at (114.38, 90.66), 1.1 mm long, 2.50 A through it: rise 0.3 K by conduction along it of 20 K (the worst of 73 places judged); 2 via farm(s), busiest 0.41 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R4_1V2_L",
+   "from": [
+    "L23"
+   ],
+   "to": [
+    "L24"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.20 mV of 1 REPORT (over its share, inside the passing chain (R4 1.2 V -> R4_V12 +47.9 mV) - the chain is the verdict); hottest spot B 0.12 mm at (130.47, 91.45), 0.4 mm long, 1.00 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 9 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R4_1V2",
+   "from": [
+    "L24"
+   ],
+   "to": [
+    "R165"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 3.16 mV of 1 REPORT (over its share, inside the passing chain (R4 1.2 V -> R4_V12 +47.9 mV) - the chain is the verdict); narrowest cut F 0.82 mm at (126.29, 93.33), 22.6 mm long, 0.10 A through it: rise 0.0 K by IPC-2221 long track of 20 K (the worst of 10 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R4_V12",
+   "from": [
+    "R165"
+   ],
+   "to": [
+    "U23"
+   ],
+   "amps": 1.0,
+   "ok": true,
+   "how": "drop 8.33 mV of 10 OK; hottest spot In5 0.42 mm at (121.98, 95.55), 1.2 mm long, 0.62 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 74 places judged); 2 via farm(s), busiest 0.37 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R4_1V8_L",
+   "from": [
+    "L25"
+   ],
+   "to": [
+    "L26"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 7.88 mV of 1.5 REPORT (over its share, inside the passing chain (R4 1.8 V -> R4_V18 +30.1 mV) - the chain is the verdict); hottest spot F 1.13 mm at (125.97, 97.74), 5.8 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 19 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R4_1V8",
+   "from": [
+    "L26"
+   ],
+   "to": [
+    "R166"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 2.07 mV of 1.5 REPORT (over its share, inside the passing chain (R4 1.8 V -> R4_V18 +30.1 mV) - the chain is the verdict); hottest spot B 0.65 mm at (122.84, 97.78), 0.5 mm long, 0.85 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 8 places judged); no via farm in a chain"
+  },
+  {
+   "net": "R4_V18",
+   "from": [
+    "R166"
+   ],
+   "to": [
+    "U23"
+   ],
+   "amps": 0.85,
+   "ok": true,
+   "how": "drop 20.54 mV of 15 REPORT (over its share, inside the passing chain (R4 1.8 V -> R4_V18 +30.1 mV) - the chain is the verdict); hottest spot In5 0.38 mm at (119.38, 91.47), 1.7 mm long, 0.85 A through it: rise 0.1 K by conduction along it of 20 K (the worst of 56 places judged); 2 via farm(s), busiest 0.46 A of 0.63 at the pass mark"
+  },
+  {
+   "net": "R4_VIO",
+   "from": [
+    "FB2"
+   ],
+   "to": [
+    "U23"
+   ],
+   "amps": 0.05,
+   "ok": true,
+   "how": "drop 6.86 mV of 30 OK; hottest spot In5 0.26 mm at (104.71, 104.55), 8.4 mm long, 0.05 A through it: rise 0.0 K by conduction along it of 20 K (the worst of 24 places judged); no via farm in a chain"
+  }
+ ]
+}

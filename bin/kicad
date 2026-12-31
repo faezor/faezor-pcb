@@ -1,0 +1,44 @@
+#!/bin/bash
+# Run a command inside the pcb-agent-kicad image for one board.
+#   bin/kicad boards/<board> bash /workspace/run/rebuild.sh
+#   bin/kicad boards/<board> kicad-cli pcb drc ...
+# Mounts: <board>/project -> /workspace/project, <board>/run -> /workspace/run, <board>/specs -> /workspace/board_specs,
+#         workbench tools -> /workspace/wb (read-only), PCB-agent tools -> /workspace/tools.
+# Always passes -i so heredoc scripts on stdin actually run (without it they are
+# silently ignored and the command "succeeds").
+set -e
+WB="$(cd "$(dirname "$0")/.." && pwd)"
+BOARD="$(cd "$1" && pwd)"; shift
+# Backend (tools/kicad_backend.sh): "ws" runs the same command through tools/ws.sh - this machine's KiCad or the
+# configured remote, the board's workspace instead of /workspace, python3 -> KiCad's python, kicad-cli -> its CLI;
+# "image" runs it in the Docker image (below).
+if [ "${PCB_KICAD:-$("$WB/tools/kicad_backend.sh" "$BOARD")}" = ws ]; then
+  rel="$(python3 -c 'import os,sys;print(os.path.relpath(sys.argv[1],sys.argv[2]))' "$BOARD" "$WB")"
+  cmd='cd "$PCB_WS" &&'
+  for a in "$@"; do
+    a="${a//\/workspace/__PCBWS__}"; a="${a//kicad-cli/__KCLI__}"   # also inside bash -c strings
+    [ "$a" = python3 ] && a=__KPY__
+    q="$(printf '%q' "$a")"; q="${q//__PCBWS__/\$PCB_WS}"; q="${q//__KPY__/\"\$KPY\"}"; q="${q//__KCLI__/\"\$KCLI\"}"
+    cmd+=" $q"
+  done
+  exec "$WB/tools/ws.sh" run "$BOARD" "$cmd"
+fi
+AGENT_TOOLS="${PCB_AGENT_TOOLS:-$WB/tools/vendor/agent_tools}"
+IMAGE="${PCB_KICAD_IMAGE:-pcb-agent-kicad:latest}"
+ERC_MOUNT=""; [ -f "$BOARD/erc.yaml" ] && ERC_MOUNT="-v $BOARD/erc.yaml:/workspace/erc.yaml:ro"
+# the board's own part specs (verc.spec_dirs: board_specs/ before the workbench's specs/, which is /workspace/specs)
+SPECS_MOUNT=""; [ -d "$BOARD/specs" ] && SPECS_MOUNT="-v $BOARD/specs:/workspace/board_specs:ro"
+mkdir -p "$WB/cache" "$WB/placer/target/release" "$WB/pcbr/target/release"
+# Forward pcbr settings, using the executable mounted inside the container.
+PCB_ENV=()
+while IFS= read -r v; do
+  [[ "$v" = PCBR_BIN=* || "$v" = PCBR_LOCAL=* ]] || PCB_ENV+=(-e "$v")
+done < <(env | grep -E '^PCBR_[A-Z0-9_]+=' || true)
+exec docker run --rm -i -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$BOARD/project:/workspace/project" -v "$BOARD/run:/workspace/run" \
+  ${ERC_MOUNT} ${SPECS_MOUNT} \
+  -v "$WB/tools:/workspace/wb:ro" -v "$WB/specs:/workspace/specs:ro" \
+  -v "$AGENT_TOOLS:/workspace/tools:ro" -v "$WB/cache:/workspace/cache" \
+  -v "$WB/pcbr/target/release:/workspace/rbin:ro" -v "$WB/placer/target/release:/workspace/pbin:ro" \
+  -e PCBR_BIN=/workspace/rbin/pcbr -e PCBPLACE=/workspace/pbin/pcbplace \
+  "${PCB_ENV[@]}" -e PYTHONPATH=/workspace/wb "$IMAGE" "$@"

@@ -1,0 +1,5 @@
+.git
+boards
+**/target
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,126 @@
+# Molex SD-105450-001 rev A9, USB C TYPE REC TOP MOUNT SMT TAIL, product customer drawing (2 sheets): part table a...
+mpn: 105450-0101
+match:
+- 105450-0101
+- '1054500101'
+source:
+  file: research/molex_105450-0101_sd.pdf
+  sha256: 6b45d1c358037646544e0fc4a12508ae2ef28a377b10f7d105f973f894c83c90
+  url: https://www.molex.com/pdm_docs/sd/1054500101_sd.pdf
+  title: 'Molex SD-105450-001 rev A9, USB C TYPE REC TOP MOUNT SMT TAIL, product customer drawing (2 sheets): part
+    table and body (p.1), recommended PCB layout and pin assignment (p.2); downloaded by Max, JLC C134092'
+cite:
+  pins:
+    page: 2
+    quote: PIN ASSIGNMENT
+  layout:
+    page: 2
+    quote: RECOMMENDED PCB LAYOUT
+  part_table:
+    page: 1
+    quote: 1054500101 SEE NOTES 2 (2) FOR CONTACT AREA PLATING
+kind: connector
+package: USB_C_Receptacle_Molex_105450-0101
+notes:
+  footprint_check:
+  - 'Shell slots, plated: ''0.60 ±0.05 (4X)'' wide, ''1.60 ±0.05 (2X)'' and ''2.10 ±0.05 (2X)'' long, their pads ''1.10
+    ±0.10 (4X)'' x ''2.10 ±0.10 (2X)'' / ''2.60 ±0.10 (2X)'', ''8.64 ±0.05'' left to right, ''5.36 ±0.05 (2X)'' rear
+    to front (p.2) - KiCad: slots 0.6 x 1.6 at y -2.805 and 0.6 x 2.1 at y 2.555, pads 1.1 x 2.1 / 1.1 x 2.6, x +-4.32:
+    all match'
+  - 'No unplated hole on p.2 (KiCad: none) - nothing for JLC''s NPTH rows; tools/holecheck.py on the footprint: no
+    finding (tests/test_j7_molex.py)'
+  - 'Signal pads: ''0.30 ±0.03 (22X)'' wide, B1 / B12 ''1.00 ±0.05 (2X)'', ''0.70 ±0.05 (24X)'' long; pitch 0.50,
+    A6 - A7 1.00 apart, A1 - A12 6.00, B2 - B11 4.50, B1 - B12 ''6.20 ±0.05'', the rows staggered 0.25 (p.2) - KiCad:
+    0.3 x 0.7 (B1 / B12 1.0 x 0.7), A row x -3.. 3 with -0.5 / 0.5 for A6 / A7, B row -3.1 / -2.25.. 2.25 / 3.1: all
+    match'
+  - 'The rows (p.2 at 440 dpi): both figures from the rear shell slots'' centre line (the dash-dot line through the
+    ''1.60 ±0.05 (2X)'' slots) - ''0.76 ±0.05 (12X)'' from the A row''s outer edge to that line, ''0.54 ±0.05 (12X)''
+    from that line to the B row''s near edge; with the pads'' ''0.70 ±0.05 (24X)'': A row centre 0.41 behind the line,
+    B row centre 0.89 in front, 1.30 apart - KiCad: rear slots y -2.805, A row -3.565.. -2.865, B row -2.265.. -1.565:
+    match'
+  - 'PCB edge: p.2 ''PCB EDGE'' / ''PRODUCT PROFILE'', the profile (0.18) beyond the edge, the rear slots'' centres
+    (7.13) from the edge - KiCad''s Dwgs.User ''PCB Edge'' line y 4.325, the body (F.Fab) to 4.505 = 0.18 past it,
+    the rear slots at -2.805 = 7.13 from it: match. The courtyard reaches 5.0, 0.675 past the edge line'
+  - '''PATTERN RESTRICTED AREA'' (p.2, (7.00) wide) = the footprint''s keep-out zone x +-3.5, y -1.305.. 4.325'
+  height: 3.24 mm above the board (p.1 side view, '3.24')
+  use: 'USB-C upstream port of the FT601 (UFP, sink): TX1/RX1 and TX2/RX2 to the HD3SS3220 mux, D+/D- (A6/B6, A7/B7
+    tied) to the FT601, CC1/CC2 to the HD3SS3220, VBUS to the VBUS detect dividers only (the board is powered from
+    12 V), SBU unused, shell to GND'
+pins:
+  A1:
+    name: GND
+    type: passive
+  A2:
+    name: TX1+
+    type: passive
+  A3:
+    name: TX1-
+    type: passive
+  A4:
+    name: VBUS
+    type: passive
+  A5:
+    name: CC1
+    type: passive
+  A6:
+    name: D+
+    type: passive
+  A7:
+    name: D-
+    type: passive
+  A8:
+    name: SBU1
+    type: passive
+    nc_ok: true
+  A9:
+    name: VBUS
+    type: passive
+  A10:
+    name: RX2-
+    type: passive
+  A11:
+    name: RX2+
+    type: passive
+  A12:
+    name: GND
+    type: passive
+  B1:
+    name: GND
+    type: passive
+  B2:
+    name: TX2+
+    type: passive
+  B3:
+    name: TX2-
+    type: passive
+  B4:
+    name: VBUS
+    type: passive
+  B5:
+    name: CC2
+    type: passive
+  B6:
+    name: D+
+    type: passive
+  B7:
+    name: D-
+    type: passive
+  B8:
+    name: SBU2
+    type: passive
+    nc_ok: true
+  B9:
+    name: VBUS
+    type: passive
+  B10:
+    name: RX1-
+    type: passive
+  B11:
+    name: RX1+
+    type: passive
+  B12:
+    name: GND
+    type: passive
+  SH:
+    name: SHIELD
+    type: passive

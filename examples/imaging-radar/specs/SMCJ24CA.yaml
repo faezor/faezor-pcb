@@ -1,0 +1,48 @@
+# BrightKing SMCJ series 1500 W TVS (rev. 21-Jul-14), LCSC - the same PDF as SMCJ24A's (C310039): one table row fo...
+mpn: SMCJ24CA/TR13
+match:
+- SMCJ24CA/TR13
+- SMCJ24CA
+source:
+  file: research/SMCJ24CA_TR13.pdf
+  sha256: 00cf7d9684b63f1b90e1156c3e0cf163a059ad577525b80a2ae09389ec565bee
+  url: https://datasheet.lcsc.com/datasheet/pdf/ceb6c3488d616fbf010ff8f345440e1c.pdf?productCode=C78430
+  title: 'BrightKing SMCJ series 1500 W TVS (rev. 21-Jul-14), LCSC - the same PDF as SMCJ24A''s (C310039): one table
+    row for SMCJ24A / SMCJ24CA'
+cite:
+  table:
+    page: 2
+    quote: SMCJ24A SMCJ24CA GEZ BEZ 24.0 26.70~29.50 1 38.9 38.6 1
+  columns:
+    page: 2
+    quote: Unidirectional Bidirectional UNI BI VRWM(V) VBR(V) IT(mA) VC(V) IPP(A) IR(μA)
+  polarity:
+    page: 1
+    quote: 'Polarity: Color band denotes cathode except bi-directional models'
+  tj:
+    page: 1
+    quote: Operating junction and Storage Temperature Range. TJ,TSTG -65 to +150
+kind: tvs
+bidirectional: true
+package: SMC (DO-214AB)
+vrwm: 24.0
+vbr:
+- 26.7
+- 29.5
+vc: 38.9
+ipp: 38.6
+tj_max: 150
+notes:
+  choice: 'the bidirectional SMCJ24CA in place of SMCJ24A. D1 stands before the LM74700-Q1 ideal diode; a one-direction
+    TVS there conducts a reversed supply straight through the fuse (LM74700-Q1 data sheet p.17: "a bi-directional
+    TVS diode"). Same clamp (38.9 V at 38.6 A, under the LM61460''s VIN abs max 42 V), same VRWM 24 V (the top of
+    the 9 - 24 V input range), same SMC footprint.'
+pins:
+  '1':
+    name: A1
+    type: passive
+    note: 'to the protected 12 V input (no polarity: bidirectional, no band)'
+  '2':
+    name: A2
+    type: passive
+    note: to GND

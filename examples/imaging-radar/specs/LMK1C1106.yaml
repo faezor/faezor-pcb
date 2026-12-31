@@ -1,0 +1,162 @@
+# TI SNAS814A LMK1C1106/1108 1.8/2.5/3.3 V LVCMOS clock buffer (Dec 2020, revised Jan 2022): Table 5-1 pins (p.3),...
+mpn: LMK1C1106PWR
+match:
+- LMK1C1106PWR
+- LMK1C1106
+source:
+  file: research/lmk1c110x.pdf
+  sha256: 701ff91085c9bb674d10bb14df68101d5a9c7dd0817ca3acdf4d7bcc05a2aa02
+  url: https://www.ti.com/lit/ds/symlink/lmk1c1106.pdf
+  title: 'TI SNAS814A LMK1C1106/1108 1.8/2.5/3.3 V LVCMOS clock buffer (Dec 2020, revised Jan 2022): Table 5-1 pins
+    (p.3), 6.1 abs max, 6.3 ROC, 6.4 thermal (p.4), 6.5 EC (p.5-6)'
+cite:
+  pins:
+    page: 3
+    quote: Table 5-1. Pin Functions
+  abs_max:
+    page: 4
+    quote: VCLKIN Input voltage (CLKIN) –0.5 3.6
+  roc:
+    page: 4
+    quote: 1.8-V supply 1.71 1.8 1.89
+  thermal:
+    page: 4
+    quote: Junction-to-ambient thermal resistance 114.4 123.4
+  idd:
+    page: 5
+    quote: Per output, fIN = 100 MHz, CL = 5pF, VDD =
+  trise_3v3:
+    page: 5
+    quote: Output rise and fall time 20/80%, CL= 5 pF, fIN = 156.25 MHz 0.3 0.7 ns
+  trise_2v5:
+    page: 5
+    quote: Output rise and fall time 20/80%, CL= 5 pF, fIN = 156.25 MHz 0.33 0.8 ns
+  trise_1v8:
+    page: 6
+    quote: Output rise and fall time 20/80%, CL= 5 pF, fIN = 156.25 MHz 0.38 1 ns
+  rout_3v3:
+    page: 5
+    quote: ROUT Output impedance 50
+  rout_2v5:
+    page: 6
+    quote: ROUT Output impedance 55
+  rout_1v8:
+    page: 6
+    quote: ROUT Output impedance 64
+  series_r:
+    page: 12
+    quote: A series resistor is placed near the
+kind: ic
+package: TSSOP-14
+theta_ja: 114.4
+tj_max: 150
+notes:
+  supply: 'p.4 ROC: three supply ranges, 1.71-1.89 / 2.375-2.625 / 3.135-3.465 V; used here at 1.8 V (LP5907-1.8)'
+  idd: i_max per VDD pin = (6 mA core at 100 MHz + 6 x 3.5 mA per output at 100 MHz, 5 pF) / 3, at VDD 1.8 V (p.5);
+    at 40 MHz it is less
+  outputs_1v8: 'U6 runs from CLKBUF_1V8 (LP5907-1.8), so the VDD = 1.8 V table applies: tRISE-FALL 0.38 ns typ / 1
+    ns max, ROUT 64 ohm typ (p.6); 3.3 V: 0.3 / 0.7 ns, 50 ohm; 2.5 V: 0.33 / 0.8 ns, 55 ohm (p.5-6)'
+series_r:
+  supply_table: VDD = 1.8 V
+  t_rise_ns: 0.38
+  mm_per_ns: 150
+  fraction: 0.1
+  cite:
+  - page: 6
+    quote: Output rise and fall time 20/80%, CL= 5 pF, fIN = 156.25 MHz 0.38 1 ns
+  - page: 12
+    quote: A series resistor is placed near the
+  source: (the 150 mm/ns and the tenth); t_rise_ns from the data sheet, p.6
+pins:
+  '1':
+    name: CLKIN
+    type: input
+    ref: VDD
+    abs_max: 3.6
+    note: internal 300 k pull-down; VIH 0.7 x VDD, VIL 0.3 x VDD (p.5)
+  '2':
+    name: 1G
+    type: input
+    ref: VDD
+    abs_max: 3.6
+    requires: connected
+    note: 'output enable, internal 300 k pull-down: ''Typically connected to VDD with external pullup resistor.''
+      (p.3)'
+  '3':
+    name: Y0
+    type: output
+    ref: VDD
+    nc_ok: true
+  '4':
+    name: GND
+    type: ground
+  '5':
+    name: VDD
+    type: supply
+    min: 1.71
+    max: 3.465
+    abs_max: 3.6
+    i_max: 9
+  '6':
+    name: Y4
+    type: output
+    ref: VDD
+    nc_ok: true
+  '7':
+    name: GND
+    type: ground
+  '8':
+    name: VDD
+    type: supply
+    min: 1.71
+    max: 3.465
+    abs_max: 3.6
+    i_max: 9
+  '9':
+    name: Y5
+    type: output
+    ref: VDD
+    nc_ok: true
+  '10':
+    name: GND
+    type: ground
+  '11':
+    name: Y2
+    type: output
+    ref: VDD
+    nc_ok: true
+  '12':
+    name: VDD
+    type: supply
+    min: 1.71
+    max: 3.465
+    abs_max: 3.6
+    i_max: 9
+  '13':
+    name: Y3
+    type: output
+    ref: VDD
+    nc_ok: true
+  '14':
+    name: Y1
+    type: output
+    ref: VDD
+    nc_ok: true
+rules:
+- type: decoupling
+  pins:
+  - VDD
+  caps:
+  - value: 100n
+    count: 3
+  why: one 0.1 uF at each of the three VDD pins
+  cite:
+    page: 3
+    quote: The VDD pin is typically connected to an external 0.1-μF capacitor near the
+- type: pull
+  pin: 1G
+  to: up
+  why: outputs enabled; the pin has an internal pull-down
+  cite:
+    page: 3
+    quote: Typically connected to VDD with external pullup resistor.

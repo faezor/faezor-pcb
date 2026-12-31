@@ -1,0 +1,18 @@
+mpn: 7X80000600
+match: [7X80000600]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 0f47165a1e9a82a5627fcbeaa24a0395a6e203899681996433019ad32469a81d
+  url: "https://datasheet.lcsc.com/datasheet/pdf/4d3211c9621d4a7af86c8de521ecfb5c.pdf?productCode=C5203597"
+  title: "TXC 7X Series CMOS XO datasheet Rev. A (2023-11-27): Table 1 Electrical Specifications (p.1-2), pad function (p.3)"
+kind: oscillator
+package: SMD3225-4P
+vdd: VDD
+out: OUT
+notes:
+  variant: "unverified - 1.8 V / 80 MHz variant taken from LCSC C5203597 listing; datasheet has no ordering-code decoder"
+  abs_max: "datasheet gives no absolute maximum ratings"
+pins:
+  "1": {name: OE,  type: input, ref: VDD, max: VDD+0.3, nc_ok: true, note: "p.2 VIH >= 0.7 VDD, VIL <= 0.3 VDD; high or open = enabled, low = output Hi-Z; max VDD+0.3 is unverified (no abs max given); symbol name OE/NC"}
+  "2": {name: GND, type: ground}
+  "3": {name: OUT, type: output, ref: VDD, note: "CMOS, VOH >= VDD-0.4, VOL <= 0.4 V @1.8 V"}
+  "4": {name: VDD, type: supply, min: 1.62, max: 1.98, i_max: 25, note: "Table 1: 1.8 V +/-10 %; Icc max 25 mA (all frequencies, no per-freq figure); standby 10 uA"}

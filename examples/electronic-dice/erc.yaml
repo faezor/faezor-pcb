@@ -1,0 +1,8 @@
+ambient_max: 40
+rails:
+  VBUS: {min: 4.75, max: 5.5}   # USB 2.0 port 4.75..5.25 V; Type-C vSafe5V up to 5.5 V
+overrides:
+  D1: {i: 4}   # (3.3 V - 1.9 V) / 330 ohm = 4.2 mA
+waive:
+  - id: "CPL:SW1"
+    why: "pad NUMBERING only: JLC's TS-1187A footprint numbers its four pads 1-4 (1,2 top row), KiCad's names the two top pads 1 and the two bottom pads 2; all four pad centres coincide to 0.025 mm and the part is symmetric, so JLC's placement lands on our pads"

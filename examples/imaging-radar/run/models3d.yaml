@@ -1,0 +1,21 @@
+# This board's 3D models (tools/models3d.py apply): KiCad's own where its library has the package or one of the same
+# body, else the plain bodies of gen/models3d.py (project/3d/). No model here comes from JLC or EasyEDA.
+# <footprint name>: <model>
+IWR6843AOP_ALP0180A_15x15mm_P0.8mm: ${KIPRJMOD}/3d/IWR6843AOP.step
+TI_RWY0009A_VQFN-HR-9_2x3mm: ${KIPRJMOD}/3d/VQFN-HR-9_2x3mm.step
+TI_RJR0014A_VQFN-HR-14_4x3.5mm: ${KIPRJMOD}/3d/VQFN-HR-14_4x3.5mm.step
+Micron_FBGA-96_8x14mm_Layout9x16_P0.8mm: ${KIPRJMOD}/3d/FBGA-96_8x14mm.step
+Texas_RNH0030A_WQFN-30-1EP_2.5x4.5mm_P0.4mm_EP1.2x3.2mm: ${KIPRJMOD}/3d/WQFN-30_2.5x4.5mm.step
+WAGO_2604-1106_1x06_P5.00mm: ${KIPRJMOD}/3d/WAGO_2604-1106.step
+USB_C_Receptacle_Molex_105450-0101: ${KIPRJMOD}/3d/USB_C_Molex_105450-0101.step
+Jushuo_AFC01-S24FCA-00_1x24_P0.50mm_Horizontal: ${KIPRJMOD}/3d/FPC_24P_0.5mm.step
+L_CMC_Murata_DLW43MH: ${KIPRJMOD}/3d/DLW43MH.step
+Xilinx_FGG484: ${KICAD10_3DMODEL_DIR}/Package_BGA.3dshapes/BGA-484_23.0x23.0mm_Layout22x22_P1.0mm.step
+TI_RHA0036A_VQFN-36_6x6mm_P0.5mm_EP3.7x3.7mm: ${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm.step
+Oscillator_SiTime_PQFN-4_3.2x2.5mm: ${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step
+R_LRE0603: ${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step
+L_FXL0530: ${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FXL0530.step
+L_APS201612: ${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FTC201612S.step
+Samtec_FTSH-112-01-L-DV-K_2x12_P1.27mm: ${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x12_P1.27mm_Vertical_SMD.step
+Oscillator_SMD_SeikoEpson_TG2520SMN-xxx-xxxxxx-4Pin_2.5x2.0mm: ${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_SeikoEpson_SG210-4Pin_2.5x2.0mm.step
+CSD18532Q5B_VSONP-8_5x6mm: ${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/PQFN-8-EP_6x5mm_P1.27mm_Generic.step

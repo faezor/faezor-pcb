@@ -1,0 +1,68 @@
+# TI SCES519O SN74LVC1G34 Single Buffer Gate (Dec 2003, revised Oct 2025): Table 4-1 pins (p.3), 5.1 abs max (p.4)...
+mpn: SN74LVC1G34DCKR
+match:
+- SN74LVC1G34DCKR
+- SN74LVC1G34
+source:
+  file: research/sn74lvc1g34.pdf
+  sha256: a7e247373690c17f5a7d484918794ed1675d31a1a7e7350b64dfe78c43f28421
+  url: https://www.ti.com/lit/ds/symlink/sn74lvc1g34.pdf
+  title: 'TI SCES519O SN74LVC1G34 Single Buffer Gate (Dec 2003, revised Oct 2025): Table 4-1 pins (p.3), 5.1 abs max
+    (p.4), 5.3 ROC + 5.4 thermal (p.5), 5.5 EC (p.6), 5.9 Cpd (p.7)'
+cite:
+  pins:
+    page: 3
+    quote: Table 4-1. Pin Functions
+  abs_max:
+    page: 4
+    quote: VCC Supply voltage range –0.5 6.5 V
+  roc:
+    page: 5
+    quote: Operating 1.65 5.5
+  vih_vil:
+    page: 5
+    quote: VCC = 1.65V to 1.95V 0.65 × VCC
+  voh_vol:
+    page: 6
+    quote: IOH = –100μA 1.65V to 5.5V VCC – 0.1
+  thermal:
+    page: 5
+    quote: RθJA Junction-to-ambient thermal resistance 357.1 371.0
+  cpd:
+    page: 7
+    quote: Cpd Power dissipation capacitance f = 10MHz 16
+kind: ic
+package: SC-70-5 (DCK)
+theta_ja: 371.0
+tj_max: 150
+notes:
+  input_margin: at VCC = CLKBUF_1V8 (1.764..1.836 V), VIH <= 0.65 x 1.836 = 1.193 V (LMK1C1106 VOH min 1.411 V passes
+    by +218 mV) and VIL >= 0.35 x 1.764 = 0.617 V (LMK1C1106 VOL max 0.367 V passes by +250 mV)
+  i_max: unverified - dynamic current estimate (Cpd 16 pF + 10 pF line/CLKP) x 1.8 V x 40 MHz = 1.87 mA, taken as
+    4 mA; static ICC 10 uA max to 125 C (p.6)
+pins:
+  '1':
+    name: NC
+    type: nc
+  '2':
+    name: A
+    type: input
+    min: 0
+    max: 5.5
+    abs_max: 6.5
+    note: p.5 VI 0..5.5 V regardless of VCC (5 V tolerant)
+  '3':
+    name: GND
+    type: ground
+  '4':
+    name: Y
+    type: output
+    ref: VCC
+  '5':
+    name: VCC
+    type: supply
+    min: 1.65
+    max: 5.5
+    abs_max: 6.5
+    i_max: 4
+    unverified: true

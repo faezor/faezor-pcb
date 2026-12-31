@@ -1,0 +1,79 @@
+# SiTime SiT8008B Low Power Programmable Oscillator data sheet, rev 1.08 (18 pages; LCSC C818525)
+mpn: SiT8008BI-21-33E-100.000000
+match:
+- SiT8008BI-21-33E-100.000000
+- SIT8008BI-21-33E-100.000000
+- SiT8008BI
+description: SiTime SiT8008B low-power programmable oscillator, 100 MHz, 3.3 V LVCMOS, +-20 ppm, -40..85 C, 3.2 x
+  2.5 mm
+source:
+  file: research/sit8008b.pdf
+  sha256: fcdbddbb6ff5c9c44edcd70ca2d8271387afa87538ba97f6e42122180c7a8bab
+  url: https://datasheet.lcsc.com/datasheet/pdf/95a4b0f51202597d362f7106e083e86f.pdf?productCode=C818525
+  title: SiTime SiT8008B Low Power Programmable Oscillator data sheet, rev 1.08 (18 pages; LCSC C818525)
+cite:
+  range:
+    page: 1
+    quote: Output Frequency Range
+  jitter:
+    page: 2
+    quote: Peak-to-peak Period Jitter
+  pins:
+    page: 2
+    quote: Oscillator output
+  bypass:
+    page: 2
+    quote: A capacitor of value 0.1 µF or higher between Vdd and GND is required
+  pullup:
+    page: 2
+    quote: Input Pull-up Impedance
+kind: oscillator
+package: SMD-3225-4
+vdd: VDD
+notes:
+  ordering: 'SiT8008B I 2 1 - 33 E - 100.000000: industrial -40..85 C, 3.2 x 2.5 mm, +-20 ppm, 3.3 V, pin 1 = output
+    enable, 100 MHz (the data sheet''s ordering code page; JLC / LCSC C818525). 100 MHz, a mainstream 3.3 V CMOS part
+    with a real data sheet, in JLC''s stock.'
+  electrical: 'Vdd_3.3: 2.97 - 3.63 V; frequency 1 - 110 MHz; Idd 4.5 mA max (no load, f = 20 MHz - more at 100 MHz
+    and with a load: unverified); duty 45 - 55 %; rise / fall 2 ns max (20 - 80 %); startup 5 ms max; pin 1 input
+    pull-up 50 - 150 kOhm'
+  load: no series or load resistor named; one FPGA input a few mm away - none fitted
+  abs_max: unverified - not read for this spec (the absolute maximum table is on the data sheet's page 2)
+  footprint: 'radar:Oscillator_SiTime_PQFN-4_3.2x2.5mm: the data sheet''s recommended land pattern, page 11 - pads
+    1.4 x 1.2 mm at 2.2 x 1.9 mm pitch, drawn landscape; pin 1 bottom left in the top view'
+pins:
+  '1':
+    name: OE
+    type: input
+    ref: VDD
+    max: VDD
+    requires: connected
+    note: 'OE: H = output, L = high impedance; 50 - 150 kOhm internal pull-up; tied to VDD (note 1: ''a pull-up of
+      10 kOhm or less is recommended if pin 1 is not externally driven'')'
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: OUT
+    type: output
+    ref: VDD
+    note: LVCMOS, 15 pF test load
+  '4':
+    name: VDD
+    type: supply
+    min: 2.97
+    max: 3.63
+    i_max: 10.0
+    note: Vdd_3.3 2.97 - 3.63 V; 4.5 mA max at 20 MHz no load - 10 mA budgeted for 100 MHz into ~7 pF (C x V x f 2.3
+      mA; unverified)
+rules:
+- type: decoupling
+  pins:
+  - VDD
+  caps:
+  - min: 100n
+    count: 1
+  why: 0.1 uF or more from Vdd to GND
+  cite:
+    page: 2
+    quote: A capacitor of value 0.1 µF or higher between Vdd and GND is required

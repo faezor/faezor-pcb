@@ -1,0 +1,684 @@
+# FTDI FT600Q-FT601Q IC Datasheet v1.05 (FT_001118), LCSC C1550513: QFN76 pin-out (p.7), pin descriptions (p.8-10)...
+mpn: FT601Q-B-T
+match:
+- FT601Q-B-T
+- FT601Q-B-R
+- FT601Q
+source:
+  file: research/ft601.pdf
+  sha256: 9b5b76cc23a65d5eb8e050d6ca2495534eaf6ac12799393f89ddbb5789e7541f
+  url: https://datasheet.lcsc.com/datasheet/pdf/14ad50006d3f47709442a70c03b1a52e.pdf?productCode=C1550513
+  title: 'FTDI FT600Q-FT601Q IC Datasheet v1.05 (FT_001118), LCSC C1550513: QFN76 pin-out (p.7), pin descriptions
+    (p.8-10), GPIO mode straps (p.12), crystal (p.18), abs max (p.19), DC (p.20-21), self-powered circuit (p.23),
+    package (p.27)'
+docs:
+  umft:
+    file: research/umft601x.pdf
+    sha256: 556bfd10a17c6b6ad96f9e482abf1fd1d79c8dbd3a733006180320ba17c3b319
+    url: https://datasheet.lcsc.com/datasheet/pdf/c4e3d8776c0f56e61bfbebd903fca918.pdf?productCode=C17527113
+    title: 'FTDI UMFT60x FIFO to USB 3.0 Bridge Evaluation Board v1.1 (FT_001191), LCSC C17527113: Figure 3-3 FT601
+      schematic (PDF p.16, an image: values read from the rendered figure)'
+cite:
+  pins:
+    page: 7
+    quote: Figure 3.2 QFN76 Package Pin Out
+  vcc33_abs:
+    page: 19
+    quote: VCC33/VDDA Supply Voltage -0.3 to +4.6 V
+  vccio_abs:
+    page: 19
+    quote: VCCIO Supply Voltage -0.3 to +4.0 V
+  vd10_abs:
+    page: 19
+    quote: VD10 Core Supply Voltage -0.5 to +1.4 V
+  io_abs:
+    page: 19
+    quote: IOs DC Input Voltage -0.5 to +VCCIO+0.5 V
+  vd10:
+    page: 20
+    quote: VD10/AVDD 0.9 1.0 1.1 V
+  icc:
+    page: 20
+    quote: Icc_3 - 185 - mA
+  vih:
+    page: 21
+    quote: VIH VCCIO*0.7 - - V
+  crystal:
+    page: 18
+    quote: 'The recommended parameters for the crystal are: 30MHz ±20ppm Crystal 18pF 50 Ohm -40°C ~ 85°C.'
+  no_osc:
+    page: 18
+    quote: 'Note: It is not possible to replace the crystal with an oscillator or other clock source by tying XO to
+      GND.'
+  epad:
+    page: 27
+    quote: The centre pad on the base of the FT601Q is internally connected to GND
+  sp_fig:
+    page: 23
+    quote: Figure 6.3 Self-Powered Configuration
+kind: ic
+package: QFN-76 9 x 9 mm, 0.4 mm pitch, exposed pad (pad 77)
+notes:
+  use: 'USB 3.0 bridge: 32-bit 245 synchronous FIFO (GPIO1:0 = 00) to the FPGA''s bank 35 (VCCIO 3.3 V); self-powered
+    (Figure 6.3, p.23): VCC33/VDDA and VCCIO from the board''s 3.3 V, not from VBUS'
+  clock: 'CLK is an output: the FT601 drives the 100 MHz FIFO clock to the FPGA (an MRCC/SRCC pin on bank 35)'
+  crystal: 30 MHz +-20 ppm, 18 pF load across XI/XO (p.18); an oscillator cannot replace it (p.18). Crystal K3A300001810
+    (its spec) with 2 x 27 pF to match CL 18 pF; the UMFT601X seems to use 18 pF (C38/C39 in Figure 3-3, read from
+    the image, unverified)
+  usb3: TODP/TODN (the FT601's SuperSpeed TX) through 0.1 uF series caps (Figure 6.3, p.23); RIDP/RIDN DC-coupled.
+    On this board both pairs and DP/DM go through the HD3SS3220 (USB-C orientation mux)
+  vbus: 'VBUS pin: self-powered board gates VBUS_C -> 4.7k / 10k divider (FT_VBUS_DIV, 3.40 V at 5 V) through U46
+    (SN74LV1T34 powered from 3V3, no positive input clamp diode, sn74lv1t34.pdf p.10 s8.3.1) into FT_VBUS with 10k
+    to GND, so plugging USB with the board unpowered puts 0 V on pin 37 instead of exceeding Table 5.1''s VCCIO+0.5
+    V (= 0.5 V) or back-powering 3V3'
+  dv10: 'DV10 is the internal 1.0 V LDO''s output: it feeds VD10 directly and AVDD through a 30 ohm @ 100 MHz bead
+    (FB2 on the UMFT601X, unverified)'
+  fifo_series: 33 ohm series resistors on the FIFO lines as on the UMFT601X (RN arrays, unverified); the FPGA side
+    can use its own drive/termination instead
+  freq: '100 MHz FIFO clock needs VCCIO 2.5 or 3.3 V (p.11); this board: 3.3 V'
+pins:
+  '1':
+    name: GND
+    type: ground
+  '2':
+    name: AVDD
+    type: supply
+    min: 0.9
+    max: 1.1
+    abs_max: 1.4
+  '3':
+    name: VD10
+    type: supply
+    min: 0.9
+    max: 1.1
+    abs_max: 1.4
+  '4':
+    name: BE_0
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '5':
+    name: BE_1
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '6':
+    name: BE_2
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '7':
+    name: BE_3
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '8':
+    name: TXE_N
+    type: output
+    ref: VCCIO
+    requires: connected
+  '9':
+    name: RXF_N
+    type: output
+    ref: VCCIO
+    requires: connected
+  '10':
+    name: SIWU_N
+    type: input
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    note: 'Reserved: external pull-up (p.9)'
+  '11':
+    name: WR_N
+    type: input
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '12':
+    name: RD_N
+    type: input
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '13':
+    name: OE_N
+    type: input
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '14':
+    name: VCCIO
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.0
+    i_max: 10
+  '15':
+    name: RESET_N
+    type: input
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+    note: driven by the FPGA (open-drain style) with 10k pull-up + 0.1 uF, as on the UMFT601X
+  '16':
+    name: WAKEUP_N
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    note: 10k pull-up as on the UMFT601X
+  '17':
+    name: GPIO0
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    note: mode strap at power-up (p.12)
+  '18':
+    name: GPIO1
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    note: mode strap at power-up (p.12)
+  '19':
+    name: RESERVE
+    type: nc
+  '20':
+    name: VCC33
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.6
+    i_max: 185
+  '21':
+    name: XI
+    type: passive
+    requires: connected
+  '22':
+    name: XO
+    type: passive
+    requires: connected
+  '23':
+    name: DP
+    type: io
+    requires: connected
+  '24':
+    name: VCC33
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.6
+    i_max: 185
+  '25':
+    name: DM
+    type: io
+    requires: connected
+  '26':
+    name: GND
+    type: ground
+  '27':
+    name: RREF
+    type: passive
+    requires: connected
+  '28':
+    name: VDDA
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.6
+  '29':
+    name: GND
+    type: ground
+  '30':
+    name: VD10
+    type: supply
+    min: 0.9
+    max: 1.1
+    abs_max: 1.4
+  '31':
+    name: TODN
+    type: output
+    requires: connected
+  '32':
+    name: TODP
+    type: output
+    requires: connected
+  '33':
+    name: VD10
+    type: supply
+    min: 0.9
+    max: 1.1
+    abs_max: 1.4
+  '34':
+    name: RIDN
+    type: input
+    requires: connected
+  '35':
+    name: RIDP
+    type: input
+    requires: connected
+  '36':
+    name: GND
+    type: ground
+  '37':
+    name: VBUS
+    type: input
+    requires: connected
+    note: USB bus power sense; gated from 4.7k / 10k VBUS_C divider by SN74LV1T34 (U46) on 3V3 with 10k pull-down
+  '38':
+    name: VCC33
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.6
+    i_max: 185
+  '39':
+    name: DV10
+    type: supply_out
+    abs_max: 1.4
+    requires: connected
+    note: 'internal 1.0 V LDO output: 4.7 uF to GND (p.10), feeds VD10 and AVDD'
+  '40':
+    name: DATA_0
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '41':
+    name: DATA_1
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '42':
+    name: DATA_2
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '43':
+    name: DATA_3
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '44':
+    name: DATA_4
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '45':
+    name: DATA_5
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '46':
+    name: DATA_6
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '47':
+    name: DATA_7
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '48':
+    name: VD10
+    type: supply
+    min: 0.9
+    max: 1.1
+    abs_max: 1.4
+  '49':
+    name: VCCIO
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.0
+    i_max: 10
+  '50':
+    name: DATA_8
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '51':
+    name: DATA_9
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '52':
+    name: DATA_10
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '53':
+    name: DATA_11
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '54':
+    name: DATA_12
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '55':
+    name: DATA_13
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '56':
+    name: DATA_14
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '57':
+    name: DATA_15
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '58':
+    name: CLK
+    type: output
+    ref: VCCIO
+    requires: connected
+    note: 100 MHz FIFO clock to the FPGA
+  '59':
+    name: VCCIO
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.0
+    i_max: 10
+  '60':
+    name: DATA_16
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '61':
+    name: DATA_17
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '62':
+    name: DATA_18
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '63':
+    name: DATA_19
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '64':
+    name: DATA_20
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '65':
+    name: DATA_21
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '66':
+    name: DATA_22
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '67':
+    name: DATA_23
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '68':
+    name: VCCIO
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.0
+    i_max: 10
+  '69':
+    name: DATA_24
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '70':
+    name: DATA_25
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '71':
+    name: DATA_26
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '72':
+    name: DATA_27
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '73':
+    name: DATA_28
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '74':
+    name: DATA_29
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '75':
+    name: DATA_30
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '76':
+    name: DATA_31
+    type: io
+    ref: VCCIO
+    max: VCCIO+0.5
+    abs_max: VCCIO+0.5
+    requires: connected
+  '77':
+    name: EP
+    type: ground
+rules:
+- type: pull
+  pin: '27'
+  to: down
+  min: 1584
+  max: 1616
+  why: 'PHY reference: 1.6k 1 % to GND'
+  cite:
+    page: 10
+    quote: PHY reference resistor input pin. Connect 1.6K Ω 1%
+- type: pull
+  pin: '10'
+  to: up
+  rail: VCCIO
+  min: 1k
+  max: 47k
+  why: 'SIWU_N is reserved and needs an external pull-up; the 1k-47k range is our choice (UMFT601X: 10k)'
+  cite:
+    page: 9
+    quote: Reserved. Add external pull up in normal operation.
+- type: pull
+  pin: '15'
+  to: up
+  rail: VCCIO
+  min: 4.7k
+  max: 22k
+  why: RESET_N 10k to VCCIO with 0.1 uF to GND as on the UMFT601X (R5/C40), so the bridge comes out of reset by itself;
+    the FPGA may pull it low
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'
+- type: pull
+  pin: '16'
+  to: up
+  rail: VCCIO
+  min: 4.7k
+  max: 22k
+  why: WAKEUP_N 10k to VCCIO as on the UMFT601X (R7)
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'
+- type: strap
+  pin: '17'
+  level: low
+  internal: none
+  why: GPIO1:0 = 00 selects 1 channel, 245 Synchronous FIFO mode at power-up
+  cite:
+    page: 12
+    quote: 0 0 1 channel, 245 Synchronous FIFO mode
+- type: strap
+  pin: '18'
+  level: low
+  internal: none
+  why: GPIO1:0 = 00 selects 1 channel, 245 Synchronous FIFO mode at power-up
+  cite:
+    page: 12
+    quote: 0 0 1 channel, 245 Synchronous FIFO mode
+- type: decoupling
+  pins:
+  - DV10
+  caps:
+  - value: 4.7u
+    count: 1
+  why: the internal 1.0 V LDO's output cap
+  cite:
+    page: 10
+    quote: VD10 and AVDD, with a 4.7uF cap to ground is
+- type: decoupling
+  pins:
+  - VCCIO
+  caps:
+  - value: 100n
+    count: 4
+  - value: 470n
+    count: 4
+  why: one 0.1 uF + 0.47 uF pair per VCCIO pin (14, 49, 59, 68) as on the UMFT601X
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'
+- type: decoupling
+  pins:
+  - VCC33
+  - VDDA
+  caps:
+  - value: 100n
+    count: 3
+  - value: 470n
+    count: 3
+  why: 0.1 uF + 0.47 uF per VCC33 pin (20, 24, 38) as on the UMFT601X; VDDA on the same 3.3 V
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'
+- type: decoupling
+  pins:
+  - VD10
+  caps:
+  - value: 100n
+    count: 4
+  - value: 6.8n
+    count: 2
+  - value: 1u
+    count: 1
+  why: 0.1 uF per VD10 pin (3, 30, 33, 48) with 6.8 nF + 1 uF at pins 30/33 as on the UMFT601X (C28-C30)
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'
+- type: decoupling
+  pins:
+  - AVDD
+  caps:
+  - value: 100n
+    count: 1
+  - value: 470n
+    count: 1
+  why: AVDD fed from DV10 through a 30 ohm bead, 0.1 uF + 0.47 uF after it, as on the UMFT601X (FB2)
+  unverified: true
+  cite:
+    doc: umft
+    page: 16
+    quote: 'Figure 3-3 Schematics: USB3.0 Bridge_UMFT601A/UMFT601X'

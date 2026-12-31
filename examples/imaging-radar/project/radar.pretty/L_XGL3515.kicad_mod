@@ -1,0 +1,13 @@
+(footprint "L_XGL3515"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Coilcraft XGL3515 3.2 x 3.5 x 1.5 mm shielded inductor, recommended land p.1 (two 0.81 x 3.2 pads at 1.8 pitch) of research/XGL3515-101MEC.pdf")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -3.000 0) (layer "F.SilkS") (uuid "27799342-1e80-5df2-bf81-01c5aff4b317") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "L_XGL3515" (at 0 3.000 0) (layer "F.Fab") (uuid "56d2fc3c-6859-5a78-acbd-aa18da82389b") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -1.600 -1.750) (end 1.600 1.750) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "bea0b80a-383c-519b-94f8-3514e2de4dba"))
+	(fp_rect (start -1.850 -2.000) (end 1.850 2.000) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "cf2445f3-beb6-565d-a144-f8bf52bbd864"))
+	(pad "1" smd rect (at -0.9000 0.0000) (size 0.8100 3.2000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "97ae15cf-003d-587f-8fd2-5885f97f5b06"))
+	(pad "2" smd rect (at 0.9000 0.0000) (size 0.8100 3.2000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "901919b3-cccb-5873-8307-f8838eef7f6b"))
+)

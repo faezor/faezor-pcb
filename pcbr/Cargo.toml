@@ -1,0 +1,33 @@
+[package]
+name = "pcbr"
+version = "0.1.0"
+edition = "2024"
+description = "Whole-board negotiated PCB router (global routing, PathFinder detailed routing, diff pairs, length matching, plane stitching)"
+license = "Apache-2.0"
+
+[lib]
+name = "pcbr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pcbr"
+path = "src/main.rs"
+
+[[bin]]
+name = "pcbr-thermal-grid"
+path = "src/bin/thermal_grid.rs"
+
+[dependencies]
+rayon = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+panic = "abort"
+debug = 1

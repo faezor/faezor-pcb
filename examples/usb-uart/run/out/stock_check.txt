@@ -1,0 +1,18 @@
+             LCSC MPN                      need      JLC     LCSC      type     $/pc  refs
+ok         C19666 CL10A475KO8NNNC             3  3409857   295250     basic    0.011  C1
+ok         C15849 CL10A105KB8NNNC             3 11012139        0     basic    0.009  C2
+ok         C19702 CL10A106KP8NNNC             3  7379672        0     basic    0.013  C3
+ok         C14663 CC0603KRX7R9BB104           9 52099348     4200     basic    0.004  C4,C5,C6
+ok         C12624 KT-0603G                    3   252606   246650  extended    0.012  D1
+ok          C2286 KT-0603R                    6  8531092  6020000     basic    0.008  D2,D3
+ok         C70078 nSMD075                     3     8208     8060  extended    0.040  F1
+ok        C165948 TYPE-C-31-M-12              3   148595   127295  extended    0.187  J1
+ok        C492407 PZ254V-11-08P               3   263950   260980  extended    0.053  J2
+ok         C23186 0603WAF5101T5E              6 11241630  5874500     basic    0.001  R1,R2
+ok         C21190 0603WAF1001T5E              9 30422492  5384000     basic    0.002  R3,R4,R5
+ok         C84681 CH340C                      3    42577    42577  extended    0.545  U1
+ok         C47773 RT9013-33GB                 3   213230   203375  extended    0.137  U2
+ok          C7519 USBLC6-2SC6                 3    44362    42905  extended    0.166  U3
+
+parts cost ~$3.63 for 3 boards (JLC pool prices, excl. extended-part setup fees and assembly)
+STOCK_OK

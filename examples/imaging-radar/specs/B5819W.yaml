@@ -1,0 +1,42 @@
+# CJ (Changjiang) B5817W - B5819W SOD-123 Schottky barrier diodes, D Mar 2015: ratings / EC p.1, curves p.2; LCSC ...
+mpn: B5819W SL
+match:
+- B5819W SL
+- B5819W
+source:
+  file: research/B5819W_SL.pdf
+  sha256: 1a0fd53a8ed6c62591a3983fd4c29b607975d30ba96c9381679109461399d442
+  url: https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598
+  title: 'CJ (Changjiang) B5817W - B5819W SOD-123 Schottky barrier diodes, D Mar 2015: ratings / EC p.1, curves p.2;
+    LCSC C8598, JLC basic'
+cite:
+  marking:
+    page: 1
+    quote: B5817W:SJ B5818W:SK B5819W:SL
+  vrwm:
+    page: 1
+    quote: Working Peak Reverse Voltage VRWM 20 30 40 V
+  io:
+    page: 1
+    quote: Average Rectified Output Current IO 1 A
+  vf:
+    page: 1
+    quote: B5819W IF=1A 0.6
+  tj:
+    page: 1
+    quote: Junction temperature TJ 125
+kind: diode
+package: SOD-123
+vr_max: 40
+tj_max: 125
+notes:
+  reverse: 'p.2 Reverse Characteristics: about 0.01 mA at 15 - 20 V, 25 C - a turned J10 leaks ~10 uA into 3V3'
+pins:
+  '1':
+    name: K
+    type: passive
+    note: the band; to PDA_VTREF (J10.1)
+  '2':
+    name: A
+    type: passive
+    note: to 3V3

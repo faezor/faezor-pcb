@@ -1,0 +1,69 @@
+# TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4), 5.4 ther...
+mpn: LP5907MFX-1.8/NOPB
+match:
+- LP5907MFX-1.8/NOPB
+- LP5907MFX-1.8
+source:
+  file: research/lp5907.pdf
+  sha256: f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba
+  url: https://www.ti.com/lit/ds/symlink/lp5907.pdf
+  title: 'TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4),
+    5.4 thermal + 5.5 EC (p.5)'
+cite:
+  pins:
+    page: 3
+    quote: 'Table 4-2. Pin Functions: X2SON, SOT-23'
+  abs_max:
+    page: 4
+    quote: VIN Input voltage –0.3 6 V
+  roc:
+    page: 4
+    quote: IOUT Output current 0 250 mA
+  ec:
+    page: 5
+    quote: VIN Input voltage TA = 25°C 2.2 5.5 V
+  thermal:
+    page: 5
+    quote: RθJA Junction-to-ambient thermal resistance 193.4
+kind: ldo
+package: SOT-23-5
+in: IN
+out: OUT
+vout: 1.8
+vout_tol: 0.02
+iout_max: 250
+iq: 0.025
+dropout: 0.25
+tsd: 160
+theta_ja: 193.4
+tj_max: 125
+notes:
+  tsd: typical only (160 C), no guaranteed minimum
+  dropout: p.5 lists one value (250 mV) for SOT-23 at 250 mA; used as the maximum; here the input is 3.3 V for 1.8
+    V out, 1.5 V headroom
+pins:
+  '1':
+    name: IN
+    type: supply
+    min: 2.2
+    max: 5.5
+    abs_max: 6.0
+    note: p.5 VIN 2.2..5.5; p.4 abs 6
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: EN
+    type: input
+    min: 0
+    max: 5.5
+    abs_max: 6.0
+    requires: connected
+    note: p.4 VEN 0..5.5, abs 6
+  '4':
+    name: N/C
+    type: nc
+  '5':
+    name: OUT
+    type: supply_out
+    abs_max: 6.0

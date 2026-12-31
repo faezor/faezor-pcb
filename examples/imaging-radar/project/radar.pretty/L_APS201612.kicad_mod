@@ -1,0 +1,13 @@
+(footprint "L_APS201612"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Coilank APS201612 2.0 x 1.6 x 1.25 mm molded inductor, land p.1 (a 0.5, b 2.1, c 1.7) of research/APS201612MR10F.pdf")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -2.100 0) (layer "F.SilkS") (uuid "d443dc08-884c-5eb8-8b0e-f65376fc557f") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "L_APS201612" (at 0 2.100 0) (layer "F.Fab") (uuid "d23d5cc8-9d56-5e5c-864a-5563bd7711e0") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -1.000 -0.800) (end 1.000 0.800) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "c8fd427b-ec5b-5a8f-a982-28c227194986"))
+	(fp_rect (start -1.300 -1.100) (end 1.300 1.100) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "1eb19a34-618c-5167-ba9d-a7c0121d5f48"))
+	(pad "1" smd rect (at -0.6500 0.0000) (size 0.8000 1.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "5796e6d1-e3d2-5bc9-ae68-d107e8e6b26d"))
+	(pad "2" smd rect (at 0.6500 0.0000) (size 0.8000 1.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "7923ebc3-1dff-5571-9c90-4161cea351f4"))
+)

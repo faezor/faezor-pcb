@@ -1,0 +1,13 @@
+# Routing spec for pcbr (docs/pcbr.md has every key). 2 layers, JLC standard process.
+layers: [F.Cu, B.Cu]
+grid: 0.025          # 0.5 mm-pitch USB-C pads (0.3 mm wide): a 0.05 mm raster walls them in
+width: 0.25          # signals; USB D+/D- are full speed (12 Mbit/s) and ~10 mm long: no impedance control needed
+clearance: 0.16
+neck_width: 0.15
+via: {diameter: 0.6, drill: 0.3}
+widths: {VBUS: 0.5, +5V: 0.5, +3V3: 0.4, GND: 0.4}
+planes: []           # 2 layers: GND is routed where the pours do not join it...
+yield_nets: [GND]    # ...and its pours on both layers give way to the tracks (refill predicted by the router)
+# Picked from 36 clean runs (12 seeds, 3 via costs): D+ and D- both run connector -> ESD chip (U3) -> U1 on the top layer
+# without a via, and little copper is cut out of the bottom ground.
+pcbr: {seed: 2, via_cost: 10.0, bend45: 0.5, bend90: 1.5}

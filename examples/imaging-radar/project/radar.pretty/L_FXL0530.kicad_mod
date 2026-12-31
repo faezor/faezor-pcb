@@ -1,0 +1,13 @@
+(footprint "L_FXL0530"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Fusen FXL0530 5.4 x 5.2 mm power inductor, land from its data sheet (research/FXL0530-1R5-M.pdf)")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -3.850 0) (layer "F.SilkS") (uuid "4639240b-4e99-4513-93ad-238a4fed0740") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "L_FXL0530" (at 0 3.850 0) (layer "F.Fab") (uuid "bc816ac9-3800-4b6b-8fe9-77b96afff038") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -2.700 -2.600) (end 2.700 2.600) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "618dc223-a89c-4598-92b1-4ddda95fd5e7"))
+	(fp_rect (start -3.250 -2.850) (end 3.250 2.850) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "71bf5a1b-d44b-4691-a94a-484203ba07ba"))
+	(pad "1" smd rect (at -2.0500 0.0000) (size 1.9000 2.5000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "227be48e-d430-4645-9345-891c94e91443"))
+	(pad "2" smd rect (at 2.0500 0.0000) (size 1.9000 2.5000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "35d5fabb-9d6f-419e-a818-0010e0b18d08"))
+)

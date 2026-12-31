@@ -1,0 +1,13 @@
+(footprint "L_0412CDMC"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Ceaiya 0412CDMCC/DS 4.4 x 4.2 mm molded inductor, land p.1 (5.2 over the pads, 2.2 between, 2.5 wide) of research/0412CDMCCDS-R10MC.pdf")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -3.350 0) (layer "F.SilkS") (uuid "73546d9b-f0ea-50bd-92c5-9879da71661d") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "L_0412CDMC" (at 0 3.350 0) (layer "F.Fab") (uuid "353a8e5a-2151-55b2-ba9d-99c7a21de298") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -2.200 -2.100) (end 2.200 2.100) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "22f202a3-cdc4-53a4-98fc-9b9fa3b5700a"))
+	(fp_rect (start -2.850 -2.350) (end 2.850 2.350) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "73bcfa00-ead9-55d2-bc3e-47867a194cbe"))
+	(pad "1" smd rect (at -1.8500 0.0000) (size 1.5000 2.5000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "b1d039ac-7692-5a65-ae34-f7f41c867733"))
+	(pad "2" smd rect (at 1.8500 0.0000) (size 1.5000 2.5000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "c9abc0c2-db77-511a-8418-e9684da6b143"))
+)

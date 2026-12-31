@@ -1,0 +1,12 @@
+mpn: TS-1187A-B-A-B
+match: [TS-1187A-B-A-B]
+source:                 # the PDF in the board (git keeps no PDFs: tools/fetch_datasheet.py --fill restores it from url)
+  file: research/TS-1187A-B-A-B.pdf
+  sha256: 64b75233cadaceb75ab3f3e33b532af8d04de98821c910ea13eb76c5fd1eed34
+  url: "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884"
+  title: "XKB TS-1187A-B-A-B 5.1 x 5.1 mm SMD tact switch, drawing (LCSC C318884); no electrical limits used by ERC"
+kind: connector
+package: SW_Push_1P1T_XKB_TS-1187A
+pins:
+  "1": {name: A, type: passive}
+  "2": {name: B, type: passive}

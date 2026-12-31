@@ -1,0 +1,88 @@
+mpn: 74CBTLV3245BQ,115
+match:
+- 74CBTLV3245
+- 74CBTLV3245BQ
+- 74CBTLV3245BQ,115
+source:
+  url: https://datasheet.lcsc.com/datasheet/pdf/8493ce69a9de5975235d1bdcec225e7b.pdf?productCode=C546440
+  sha256: 70db965e987e7eb6fadc63200a17c42257a99d029d5d3ad2760d46aed796ce4c
+  title: 'Nexperia 74CBTLV3245 datasheet (LCSC C546440): Table 5 limiting values (VCC, VI -0.5..4.6), Table 6 recommended (VCC 2.3-3.6, VI 0-3.6);
+    switch pins not DC-checked (passive)'
+cite:
+  abs_max:
+    page: 3
+    quote: VCC supply voltage -0.5 +4.6 V
+  recommended:
+    page: 3
+    quote: VCC supply voltage 2.3 3.6 V
+kind: ic
+package: DHVQFN-20
+pins:
+  '1':
+    name: NC
+    type: nc
+  '10':
+    name: GND
+    type: ground
+  '21':
+    name: EP
+    type: ground
+  '19':
+    name: ~{OE}
+    type: input
+    max: 3.6
+    abs_max: 4.6
+  '20':
+    name: VCC
+    type: supply
+    min: 2.3
+    max: 3.6
+    abs_max: 4.6
+  '2':
+    name: A1
+    type: passive
+  '18':
+    name: B1
+    type: passive
+  '3':
+    name: A2
+    type: passive
+  '17':
+    name: B2
+    type: passive
+  '4':
+    name: A3
+    type: passive
+  '16':
+    name: B3
+    type: passive
+  '5':
+    name: A4
+    type: passive
+  '15':
+    name: B4
+    type: passive
+  '6':
+    name: A5
+    type: passive
+  '14':
+    name: B5
+    type: passive
+  '7':
+    name: A6
+    type: passive
+  '13':
+    name: B6
+    type: passive
+  '8':
+    name: A7
+    type: passive
+  '12':
+    name: B7
+    type: passive
+  '9':
+    name: A8
+    type: passive
+  '11':
+    name: B8
+    type: passive

@@ -1,0 +1,1984 @@
+# TI SWRS237C IWR6843AOP data sheet (April 2020, revised June 2025)
+mpn: IWR6843ARQGALPR
+match:
+- IWR6843ARQGALPR
+- IWR6843AOP
+source:
+  file: research/iwr6843aop.pdf
+  sha256: c83dde22c2e94e631709fb8fe918ee8c99fefa44dc2c24fb93c90cab0f923061
+  url: https://www.ti.com/lit/ds/symlink/iwr6843aop.pdf
+  title: TI SWRS237C IWR6843AOP data sheet (April 2020, revised June 2025)
+docs:
+  errata:
+    file: research/iwr6843aop_errata.pdf
+    sha256: b079ba975a2659cdc50fbdad7e35434c1451edfaa428222f987f50f9ebf71e0a
+    url: https://www.ti.com/lit/er/swrz092/swrz092.pdf
+    title: TI SWRZ092B IWR6843AOP silicon errata (March 2022)
+  evm_sch:
+    file: research/aopevm_sch.pdf
+    sha256: e34457f2c608182811d694db704a6caab1e9b2b4be587ce4c4da7a7db2cd32d6
+    url: https://www.ti.com/lit/zip/swrr166
+    title: 'TI xWR6843AOPEVM Rev G schematic (PROC091G, in SWRR166.zip; --fill cannot unpack a zip: download the zip
+      and --add the PDF)'
+cite:
+  pins:
+    page: 14
+    quote: Table 6-1. Pin Attributes (ALP180A Package)
+  abs_max:
+    page: 27
+    quote: VDDIN 1.2 V digital power supply –0.5 1.4 V
+  roc:
+    page: 28
+    quote: VDDIN 1.2 V digital power supply 1.14 1.2 1.32 V
+  current:
+    page: 31
+    quote: Table 7-3. Maximum Current Ratings at Power Terminals
+  thermal:
+    page: 34
+    quote: Junction-to-free air 20.3
+  lvds_rate:
+    page: 49
+    quote: 900 Mbps (450 MHz DDR Clock)
+  lvds_edge:
+    page: 49
+    quote: Trise and Tfall 20%-80%, 900 Mbps 330 ps
+  lvds_jitter:
+    page: 49
+    quote: Jitter (pk-pk) 900 Mbps 80 ps
+  lvds_use:
+    page: 49
+    quote: The LVDS interface is used for debugging.
+kind: ic
+package: FCCSP-180 (ALP0180A) 15 x 15 mm, 0.8 mm pitch, 18 x 18 grid with a 3-deep ring
+theta_ja: 20.3
+tj_max: 105
+notes:
+- Ball table generated from data sheet Table 6-1 (180 balls, VSS 22, VSSA 53).
+- 'Mode on this board: 3.3 V I/O (VIOIN), 1-V internal LDO bypass with the PA LDO bypassed (VOUT_PA on the 1-V RF2
+  rail as on TI''s AOP EVM). Firmware must select this mode.'
+- 'E-plane edge strips: which package edges are the E-plane ones is read from TI''s figures (no text states it) -
+  unverified in that sense; check against the EVM before the order.'
+pins:
+  A1:
+    name: VSS
+    type: ground
+  A2:
+    name: VSS
+    type: ground
+  A3:
+    name: GPIO_42 (DP11)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  A4:
+    name: GPIO_44 (DP13)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  A5:
+    name: VIN_SRAM
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  A6:
+    name: VSSA
+    type: ground
+  A7:
+    name: CLKP
+    type: input
+    max: 1.95
+    abs_max: 2.0
+    note: 'DC-coupled 40 MHz square wave: DC-Vil 0-0.20 V, DC-Vih 1.6-1.95 V (p.40 Table 7-6)'
+    cite:
+      page: 40
+      quote: DC-Vih 1.6 1.95 V
+  A8:
+    name: VSSA
+    type: ground
+  A9:
+    name: VOUT_14SYNTH
+    type: passive
+    note: 'internal LDO / band-gap output: its capacitor only'
+  A10:
+    name: VOUT_14APLL
+    type: passive
+    note: 'internal LDO / band-gap output: its capacitor only'
+  A11:
+    name: VSSA
+    type: ground
+  A12:
+    name: VIN_18VCO
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  A13:
+    name: VSSA
+    type: ground
+  A14:
+    name: OSC_CLKOUT
+    type: output
+    ref: VIOIN
+    nc_ok: true
+  A15:
+    name: VSSA
+    type: ground
+  A16:
+    name: VBGAP
+    type: passive
+    note: 'internal LDO / band-gap output: its capacitor only'
+  A17:
+    name: VSSA
+    type: ground
+  A18:
+    name: VSSA
+    type: ground
+  B1:
+    name: VIOIN_18
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  B2:
+    name: SPI_HOST_INTR
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  B3:
+    name: GPIO_40 (DP9)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  B4:
+    name: GPIO_43 (DP12)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  B5:
+    name: GPIO_46 (DP15)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  B6:
+    name: VSSA
+    type: ground
+  B7:
+    name: CLKM
+    type: input
+    max: 1.95
+    abs_max: 2.0
+  B8:
+    name: VSSA
+    type: ground
+  B9:
+    name: VSSA
+    type: ground
+  B10:
+    name: VSSA
+    type: ground
+  B11:
+    name: VSSA
+    type: ground
+  B12:
+    name: VSSA
+    type: ground
+  B13:
+    name: VSSA
+    type: ground
+  B14:
+    name: VSSA
+    type: ground
+  B15:
+    name: VSSA
+    type: ground
+  B16:
+    name: VSSA
+    type: ground
+  B17:
+    name: VSSA
+    type: ground
+  B18:
+    name: VSSA
+    type: ground
+  C1:
+    name: VNWA
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  C2:
+    name: SPIA_CS_N
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  C3:
+    name: GPIO_39 (DP8)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  C4:
+    name: GPIO_41 (DP10)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  C5:
+    name: GPIO_45 (DP14)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  C6:
+    name: VSSA
+    type: ground
+  C7:
+    name: VSSA
+    type: ground
+  C8:
+    name: VSSA
+    type: ground
+  C9:
+    name: ANAMUX / GPADC5
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  C10:
+    name: VSENSE / GPADC6
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  C11:
+    name: VIN_18VCO
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  C12:
+    name: VSSA
+    type: ground
+  C13:
+    name: VSSA
+    type: ground
+  C14:
+    name: VSSA
+    type: ground
+  C15:
+    name: VIN_18CLK
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  C16:
+    name: VSSA
+    type: ground
+  C17:
+    name: VSSA
+    type: ground
+  C18:
+    name: VIN_18CLK
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  D1:
+    name: SPIA_MISO
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  D2:
+    name: SPIA_CLK
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  D3:
+    name: SPIB_CS_N
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  D16:
+    name: VSSA
+    type: ground
+  D17:
+    name: VSSA
+    type: ground
+  D18:
+    name: VSSA
+    type: ground
+  E1:
+    name: VDDIN
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+    i_max: 1000
+  E2:
+    name: SPIB_CLK
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  E3:
+    name: VSS
+    type: ground
+  E16:
+    name: VSSA
+    type: ground
+  E17:
+    name: VSSA
+    type: ground
+  E18:
+    name: VSSA
+    type: ground
+  F1:
+    name: VIOIN_18
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  F2:
+    name: SPIA_MOSI
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  F3:
+    name: VSS
+    type: ground
+  F16:
+    name: VSSA
+    type: ground
+  F17:
+    name: VSSA
+    type: ground
+  F18:
+    name: VSSA
+    type: ground
+  G1:
+    name: SPIB_MOSI
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  G2:
+    name: QSPI[1]
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  G3:
+    name: SPIB_MISO
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  G16:
+    name: VOUT_PA
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+    unverified: true
+    note: 'PA LDO output; with the PA LDO bypassed the 1-V supply is fed here (p.30 Table 7-1 note 1). abs_max: the
+      data sheet lists none for VOUT_PA; taken from the 1-V RF rail (p.27)'
+    cite:
+      page: 30
+      quote: In this mode 1V supply needs to be fed on the VOUT PA pin
+  G17:
+    name: VOUT_PA
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+    unverified: true
+    note: 'PA LDO output; with the PA LDO bypassed the 1-V supply is fed here (p.30 Table 7-1 note 1). abs_max: the
+      data sheet lists none for VOUT_PA; taken from the 1-V RF rail (p.27)'
+    cite:
+      page: 30
+      quote: In this mode 1V supply needs to be fed on the VOUT PA pin
+  G18:
+    name: VOUT_PA
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+    unverified: true
+    note: 'PA LDO output; with the PA LDO bypassed the 1-V supply is fed here (p.30 Table 7-1 note 1). abs_max: the
+      data sheet lists none for VOUT_PA; taken from the 1-V RF rail (p.27)'
+    cite:
+      page: 30
+      quote: In this mode 1V supply needs to be fed on the VOUT PA pin
+  H1:
+    name: VIOIN
+    type: supply
+    min: 3.13
+    max: 3.45
+    abs_max: 3.8
+    i_max: 50
+  H2:
+    name: QSPI_CLK
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  H3:
+    name: QSPI[0]
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  H16:
+    name: VIN_13RF2
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+    i_max: 1250
+    note: Table 7-3 gives 2500 mA peak for the 1-V rail in three-transmitter mode (note 2) as one total; the split
+      between VIN_13RF1 and VIN_13RF2 is unverified (half each)
+    unverified: true
+  H17:
+    name: VIN_13RF2
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+  H18:
+    name: VIN_13RF2
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+  J1:
+    name: VDDIN
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  J2:
+    name: QSPI_CS_N
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  J3:
+    name: QSPI[2]
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  J16:
+    name: VIN_13RF1
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+    i_max: 1250
+    note: Table 7-3 gives 2500 mA peak for the 1-V rail in three-transmitter mode (note 2) as one total; the split
+      between VIN_13RF1 and VIN_13RF2 is unverified (half each)
+    unverified: true
+  J17:
+    name: VIN_13RF1
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+  J18:
+    name: VIN_13RF1
+    type: supply
+    min: 0.95
+    max: 1.05
+    abs_max: 1.4
+  K1:
+    name: VIOIN_18
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  K2:
+    name: QSPI[3]
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  K3:
+    name: GPIO_2
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  K16:
+    name: VSSA
+    type: ground
+  K17:
+    name: VSSA
+    type: ground
+  K18:
+    name: VSSA
+    type: ground
+  L1:
+    name: GPIO_38 (DP7)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  L2:
+    name: GPIO_37 (DP6)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  L3:
+    name: GPIO_1
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  L16:
+    name: VSSA
+    type: ground
+  L17:
+    name: VSSA
+    type: ground
+  L18:
+    name: VSSA
+    type: ground
+  M1:
+    name: GPIO_36 (DP5)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  M2:
+    name: GPIO_0
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  M3:
+    name: SYNC_OUT
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  M16:
+    name: VIN_18BB
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+    i_max: 850
+  M17:
+    name: VIN_18BB
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  M18:
+    name: VIN_18BB
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  N1:
+    name: LVDS_TXM[0]
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  N2:
+    name: LVDS_TXP[0]
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  N3:
+    name: VSS
+    type: ground
+  N16:
+    name: VSSA
+    type: ground
+  N17:
+    name: VSSA
+    type: ground
+  N18:
+    name: VSSA
+    type: ground
+  P1:
+    name: LVDS_TXM[1]
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  P2:
+    name: LVDS_TXP[1]
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  P3:
+    name: VSS
+    type: ground
+  P16:
+    name: VSSA
+    type: ground
+  P17:
+    name: Analog Test2 / GPADC2
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  P18:
+    name: Analog Test1 / GPADC1
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  R1:
+    name: LVDS_CLKP
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  R2:
+    name: LVDS_CLKM
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  R3:
+    name: VSS
+    type: ground
+  R16:
+    name: VSSA
+    type: ground
+  R17:
+    name: VSSA
+    type: ground
+  R18:
+    name: Analog Test3 / GPADC3
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  T1:
+    name: LVDS_FRCLKP
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  T2:
+    name: LVDS_FRCLKM
+    type: bus
+    note: LVDS output, 100 ohm differential to the FPGA
+  T3:
+    name: TCK
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    nc_ok: true
+  T4:
+    name: VSS
+    type: ground
+  T5:
+    name: VSS
+    type: ground
+  T6:
+    name: VSS
+    type: ground
+  T7:
+    name: VSS
+    type: ground
+  T8:
+    name: VSS
+    type: ground
+  T9:
+    name: VSS
+    type: ground
+  T10:
+    name: VSS
+    type: ground
+  T11:
+    name: VSS
+    type: ground
+  T12:
+    name: VSS
+    type: ground
+  T13:
+    name: VSS
+    type: ground
+  T14:
+    name: VSS
+    type: ground
+  T15:
+    name: VSS
+    type: ground
+  T16:
+    name: VSS
+    type: ground
+  T17:
+    name: VSSA
+    type: ground
+  T18:
+    name: Analog Test4 / GPADC4
+    type: analog
+    nc_ok: true
+    ref: VIOIN
+    max: 1.8
+    unverified: true
+    note: GPADC input; max is a guess (the 1.8 V analog domain), not read in the data sheet
+  U1:
+    name: VSS
+    type: ground
+  U2:
+    name: VIOIN_18DIFF
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  U3:
+    name: GPIO_47 (DMM_CLK)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U4:
+    name: DMM_SYNC
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U5:
+    name: GPIO_34 (DP3)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U6:
+    name: GPIO_32 (DP1)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U7:
+    name: GPIO_31 (DP0)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U8:
+    name: TMS
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    nc_ok: true
+  U9:
+    name: TDI
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    nc_ok: true
+  U10:
+    name: TDO
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+  U11:
+    name: NRESET
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+  U12:
+    name: SYNC_IN
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  U13:
+    name: WARM_RESET
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+  U14:
+    name: NERROR_IN
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+  U15:
+    name: NERROR_OUT
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  U16:
+    name: RS232_TX
+    type: output
+    ref: VIOIN
+  U17:
+    name: VSSA
+    type: ground
+  U18:
+    name: VSSA
+    type: ground
+  V1:
+    name: VSS
+    type: ground
+  V2:
+    name: VPP
+    type: nc
+    note: 'eFuse programming supply: no connect in normal operation (p.29)'
+    cite:
+      page: 29
+      quote: During normal operation, no voltage should be applied to VPP
+  V3:
+    name: GPIO_35 (DP4)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  V4:
+    name: VDDIN
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V5:
+    name: GPIO_33 (DP2)
+    type: output
+    ref: VIOIN
+    reset: hi-z
+    nc_ok: true
+  V6:
+    name: VIN_SRAM
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V7:
+    name: VNWA
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V8:
+    name: VDDIN
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V9:
+    name: VIOIN
+    type: supply
+    min: 3.13
+    max: 3.45
+    abs_max: 3.8
+  V10:
+    name: PMIC_CLKOUT
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  V11:
+    name: VIOIN_18
+    type: supply
+    min: 1.71
+    max: 1.9
+    abs_max: 2.0
+  V12:
+    name: VIN_SRAM
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V13:
+    name: MCU_CLKOUT
+    type: io
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+    reset: hi-z
+    nc_ok: true
+  V14:
+    name: VNWA
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V15:
+    name: VDDIN
+    type: supply
+    min: 1.14
+    max: 1.32
+    abs_max: 1.4
+  V16:
+    name: RS232_RX
+    type: input
+    ref: VIOIN
+    max: VIOIN
+    abs_max: VIOIN+0.3
+  V17:
+    name: VSSA
+    type: ground
+  V18:
+    name: VSSA
+    type: ground
+rules:
+- type: strap
+  pin: U10
+  level: high
+  internal: none
+  allow:
+  - U100
+  why: 'SOP0 (ball TDO) = 1: SOP 001 = functional mode, boot from the QSPI flash'
+  cite:
+  - page: 66
+    quote: Device Bootloader loads user application from QSPI Serial Flash
+  - doc: evm_sch
+    page: 3
+    quote: SOP_MODE4 - '001' - FUNCTIONAL MODE
+- type: strap
+  pin: M3
+  level: low
+  internal: pull-down
+  allow:
+  - U100
+  why: 'SOP1 (ball SYNC_OUT) = 0: SOP 001 = functional mode'
+  cite:
+  - page: 66
+    quote: Device Bootloader loads user application from QSPI Serial Flash
+  - doc: evm_sch
+    page: 3
+    quote: SOP_MODE4 - '001' - FUNCTIONAL MODE
+- type: strap
+  pin: V10
+  level: low
+  internal: pull-down
+  allow:
+  - U100
+  why: 'SOP2 (ball PMIC_CLKOUT) = 0: SOP 001 = functional mode; 1 = flashing'
+  cite:
+  - page: 66
+    quote: Device Bootloader loads user application from QSPI Serial Flash
+  - doc: evm_sch
+    page: 3
+    quote: SOP_MODE4 - '001' - FUNCTIONAL MODE
+- type: pull
+  pin: B7
+  to: down
+  why: 'external clock: CLKM grounded'
+  cite:
+    page: 39
+    quote: the signal is fed to the CLKP pin only; CLKM is grounded
+- type: pull
+  pin: U11
+  to: up
+  min: 4.7k
+  max: 22k
+  rail: VIOIN
+  why: 'NRESET: 10k to the I/O supply as on TI''s AOP EVM (sheet 3, R59/R23/R22/R21); the 4.7k-22k range is our choice'
+  cite:
+    doc: evm_sch
+    page: 3
+    quote: R59 PIR5902 10k
+- type: pull
+  pin: U13
+  to: up
+  min: 4.7k
+  max: 22k
+  rail: VIOIN
+  why: 'WARM_RESET (open drain): 10k to the I/O supply as on TI''s AOP EVM (sheet 3, R59/R23/R22/R21); the 4.7k-22k
+    range is our choice'
+  cite:
+    doc: evm_sch
+    page: 3
+    quote: AR_WARMRST
+- type: pull
+  pin: U14
+  to: up
+  min: 4.7k
+  max: 22k
+  rail: VIOIN
+  why: 'NERROR_IN: 10k to the I/O supply as on TI''s AOP EVM (sheet 3, R59/R23/R22/R21); the 4.7k-22k range is our
+    choice'
+  cite:
+    doc: evm_sch
+    page: 3
+    quote: R22 10k AR_NERRIN
+- type: pull
+  pin: U15
+  to: up
+  min: 4.7k
+  max: 22k
+  rail: VIOIN
+  why: 'NERROR_OUT (open drain): 10k to the I/O supply as on TI''s AOP EVM (sheet 3, R59/R23/R22/R21); the 4.7k-22k
+    range is our choice'
+  cite:
+    doc: evm_sch
+    page: 3
+    quote: R21 10k AR_NERR_OUT
+- type: decoupling
+  pins:
+  - M16
+  - M17
+  - M18
+  caps:
+  - value: 10u
+    count: 1
+  - value: 220n
+    count: 3
+  why: TI's AOP EVM (BB SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: BB SUPPLY
+- type: decoupling
+  pins:
+  - U2
+  - B1
+  - F1
+  - K1
+  - V11
+  caps:
+  - value: 10u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (DIFF SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: DIFF SUPPLY
+- type: decoupling
+  pins:
+  - A12
+  - C11
+  caps:
+  - value: 10u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (VCOLDO SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: VCOLDO SUPPLY
+- type: decoupling
+  pins:
+  - C15
+  - C18
+  caps:
+  - value: 10u
+    count: 1
+  - value: 220n
+    count: 3
+  why: TI's AOP EVM (VCLK SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: VCLK SUPPLY
+- type: decoupling
+  pins:
+  - J16
+  - J17
+  - J18
+  caps:
+  - value: 10u
+    count: 1
+  - value: 2.2u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (RF1 SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: RF1 SUPPLY
+- type: decoupling
+  pins:
+  - H16
+  - H17
+  - H18
+  caps:
+  - value: 10u
+    count: 1
+  - value: 2.2u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (RF2 SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: RF2 SUPPLY
+- type: decoupling
+  pins:
+  - G16
+  - G17
+  - G18
+  caps:
+  - value: 10u
+    count: 1
+  - value: 2.2u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (VOUT_PA SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: VOUT_PA SUPPLY
+- type: decoupling
+  pins:
+  - H1
+  - V9
+  caps:
+  - value: 2.2u
+    count: 1
+  - value: 220n
+    count: 2
+  why: TI's AOP EVM (3V3IO SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: 3V3IO SUPPLY
+- type: decoupling
+  pins:
+  - E1
+  - J1
+  - V4
+  - V8
+  - V15
+  caps:
+  - value: 2.2u
+    count: 1
+  - value: 220n
+    count: 5
+  why: TI's AOP EVM (DIG SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: DIG SUPPLY
+- type: decoupling
+  pins:
+  - C1
+  - V7
+  - V14
+  caps:
+  - value: 100n
+    count: 1
+  why: TI's AOP EVM (VNWA SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: VNWA SUPPLY
+- type: decoupling
+  pins:
+  - A5
+  - V6
+  - V12
+  caps:
+  - value: 100n
+    count: 1
+  why: TI's AOP EVM (SRAM SUPPLY, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: SRAM SUPPLY
+- type: decoupling
+  pins:
+  - A9
+  caps:
+  - value: 1u
+    count: 1
+  why: TI's AOP EVM (AR_1V4_SYNTH, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: AR_1V4_SYNTH
+- type: decoupling
+  pins:
+  - A10
+  caps:
+  - value: 1u
+    count: 1
+  why: TI's AOP EVM (AR_1V4_APLL, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: AR_1V4_APLL
+- type: decoupling
+  pins:
+  - A16
+  caps:
+  - value: 47n
+    count: 1
+  why: TI's AOP EVM (AR_VBGAP, sheet 4)
+  cite:
+    doc: evm_sch
+    page: 4
+    quote: AR_VBGAP
+- type: keepout
+  id: eplane_col1_a
+  area:
+  - -7.8
+  - -7.5
+  - -7.55
+  - -2.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: keepout
+  id: eplane_col1_b
+  area:
+  - -7.8
+  - -2.5
+  - -7.55
+  - 2.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: keepout
+  id: eplane_col1_c
+  area:
+  - -7.8
+  - 2.5
+  - -7.55
+  - 7.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: keepout
+  id: eplane_col18_a
+  area:
+  - 7.55
+  - -7.5
+  - 7.8
+  - -2.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: keepout
+  id: eplane_col18_b
+  area:
+  - 7.55
+  - -2.5
+  - 7.8
+  - 2.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: keepout
+  id: eplane_col18_c
+  area:
+  - 7.55
+  - 2.5
+  - 7.8
+  - 7.5
+  layers: all
+  edge: true
+  edge_tol: 0.02
+  why: surface waves from board area beside the antennas ripple the elevation pattern; the board edge or a milled
+    slot must be within 0.3 mm of the package here
+  cite:
+  - doc: errata
+    page: 56
+    quote: Keep the Edge of PCB close to the edge of the AoP device in the E-plane
+  - doc: errata
+    page: 56
+    quote: Small form factor board with PCB edge less than 0.3mm
+- type: decoupling
+  id: reach_A10_1u
+  pins:
+  - A10
+  caps:
+  - value: 1u
+    count: 1
+  unverified: true
+  why: 'reach of the ball cap (0201) on A10: source TI EVM layout, measured - all 1 of our 1 have none of their own
+    in TI''s layout (TI has no capacitor of this value or size there): they aim for the board''s 3 mm, and one beyond
+    it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_A12_220n
+  pins:
+  - A12
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on A12: source TI EVM layout, measured - TI''s C63 (220n 0201, top) 1.32 mm from
+    A12 + 1 mm = 2.32, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_A16_47n
+  pins:
+  - A16
+  caps:
+  - value: 47n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on A16: source TI EVM layout, measured - TI''s C69 (47n 0201, top) 1.41 mm from
+    A16 + 1 mm = 2.41, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_A5_220n
+  pins:
+  - A5
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on A5: source TI EVM layout, measured - TI''s C97 (220n 0201, bottom) 1.02 mm
+    from A5 + 1 mm = 2.02, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_A9_1u
+  pins:
+  - A9
+  caps:
+  - value: 1u
+    count: 1
+  unverified: true
+  why: 'reach of the ball cap (0201) on A9: source TI EVM layout, measured - all 1 of our 1 have none of their own
+    in TI''s layout (TI has no capacitor of this value or size there): they aim for the board''s 3 mm, and one beyond
+    it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_C11_220n
+  pins:
+  - C11
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on C11: source TI EVM layout, measured - TI''s C64 (220n 0201, bottom) 1.35 mm
+    from C11 + 1 mm = 2.35, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_C15_220n
+  pins:
+  - C15
+  caps:
+  - value: 220n
+    count: 2
+  within: 3.72
+  unverified: true
+  why: 'reach of the ball cap (0201) on C15: source TI EVM layout, measured - TI''s C67 (220n 0201, bottom) 0.10 mm
+    from C15 + 1 mm = 1.10, at least 3; TI''s C66 (220n 0201, bottom) 2.72 mm from C15 + 1 mm = 3.72, at least 3.
+    Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691,
+    Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_C18_220n
+  pins:
+  - C18
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on C18: source TI EVM layout, measured - TI''s C68 (220n 0201, bottom) 0.55 mm
+    from C18 + 1 mm = 1.55, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_E1_220n
+  pins:
+  - E1
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on E1: source TI EVM layout, measured - TI''s C95 (220n 0201, bottom) 0.26 mm
+    from E1 + 1 mm = 1.26, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_G16_2.2u
+  pins:
+  - G16
+  caps:
+  - value: 2.2u
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on G16: source TI EVM layout, measured - TI''s C74 (2.2u 0201, bottom) 0.54 mm
+    from G16 + 1 mm = 1.54, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_G17_220n
+  pins:
+  - G17
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on G17: source TI EVM layout, measured - TI''s C76 (220n 0201, bottom) 0.54 mm
+    from G17 + 1 mm = 1.54, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_G18_220n
+  pins:
+  - G18
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on G18: source TI EVM layout, measured - TI''s C75 (220n 0201, bottom) 0.54 mm
+    from G18 + 1 mm = 1.54, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_H1_220n
+  pins:
+  - H1
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on H1: source TI EVM layout, measured - TI''s C87 (220n 0201, bottom) 0.46 mm
+    from H1 + 1 mm = 1.46, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_H16_2.2u
+  pins:
+  - H16
+  caps:
+  - value: 2.2u
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on H16: source TI EVM layout, measured - TI''s C83 (2.2u 0201, bottom) 0.29 mm
+    from H16 + 1 mm = 1.29, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_H17_220n
+  pins:
+  - H17
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on H17: source TI EVM layout, measured - TI''s C84 (220n 0201, bottom) 0.28 mm
+    from H17 + 1 mm = 1.28, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_H18_220n
+  pins:
+  - H18
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on H18: source TI EVM layout, measured - TI''s C85 (220n 0201, bottom) 0.28 mm
+    from H18 + 1 mm = 1.28, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_J1_100n
+  pins:
+  - J1
+  caps:
+  - value: 100n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on J1: source TI EVM layout, measured - TI''s C92 (100n 0201, bottom) 0.64 mm
+    from J1 + 1 mm = 1.64, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_J16_2.2u
+  pins:
+  - J16
+  caps:
+  - value: 2.2u
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on J16: source TI EVM layout, measured - TI''s C79 (2.2u 0201, bottom) 0.51 mm
+    from J16 + 1 mm = 1.51, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_J17_220n
+  pins:
+  - J17
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on J17: source TI EVM layout, measured - TI''s C80 (220n 0201, bottom) 0.55 mm
+    from J17 + 1 mm = 1.55, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_J18_220n
+  pins:
+  - J18
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on J18: source TI EVM layout, measured - TI''s C81 (220n 0201, bottom) 0.51 mm
+    from J18 + 1 mm = 1.51, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_M17_220n
+  pins:
+  - M17
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on M17: source TI EVM layout, measured - TI''s C56 (220n 0201, bottom) 0.51 mm
+    from M17 + 1 mm = 1.51, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_M18_220n
+  pins:
+  - M18
+  caps:
+  - value: 220n
+    count: 2
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on M18: source TI EVM layout, measured - TI''s C58 (220n 0201, bottom) 0.03 mm
+    from M18 + 1 mm = 1.03, at least 3; TI''s C57 (220n 0201, bottom) 0.56 mm from M18 + 1 mm = 1.56, at least 3.
+    Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691,
+    Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_U11_100n
+  pins:
+  - U11
+  caps:
+  - value: 100n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on U11: source TI EVM layout, measured - TI''s C130 (100n 0201, bottom) 1.27
+    mm from U11 + 1 mm = 2.27, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_U2_100n
+  pins:
+  - U2
+  caps:
+  - value: 100n
+    count: 1
+  unverified: true
+  why: 'reach of the ball cap (0201) on U2: source TI EVM layout, measured - all 1 of our 1 have none of their own
+    in TI''s layout (TI''s nearest (C60 220n 0201, 2.25 mm from U2) stands for our C99): they aim for the board''s
+    3 mm, and one beyond it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_U2_220n
+  pins:
+  - U2
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.25
+  unverified: true
+  why: 'reach of the ball cap (0201) on U2: source TI EVM layout, measured - TI''s C60 (220n 0201, top) 2.25 mm from
+    U2 + 1 mm = 3.25, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V11_220n
+  pins:
+  - V11
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V11: source TI EVM layout, measured - TI''s C61 (220n 0201, bottom) 1.08 mm
+    from V11 + 1 mm = 2.08, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V12_220n
+  pins:
+  - V12
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V12: source TI EVM layout, measured - TI''s C96 (220n 0201, top) 1.63 mm from
+    V12 + 1 mm = 2.63, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V15_220n
+  pins:
+  - V15
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V15: source TI EVM layout, measured - TI''s C98 (220n 0201, top) 1.64 mm from
+    V15 + 1 mm = 2.64, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V4_220n
+  pins:
+  - V4
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V4: source TI EVM layout, measured - TI''s C94 (220n 0201, bottom) 0.52 mm
+    from V4 + 1 mm = 1.52, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V6_100n
+  pins:
+  - V6
+  caps:
+  - value: 100n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V6: source TI EVM layout, measured - TI''s C91 (100n 0201, bottom) 0.55 mm
+    from V6 + 1 mm = 1.55, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V7_2.2u
+  pins:
+  - V7
+  caps:
+  - value: 2.2u
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V7: source TI EVM layout, measured - TI''s C103 (2.2u 0201, bottom) 0.55 mm
+    from V7 + 1 mm = 1.55, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V9_2.2u
+  pins:
+  - V9
+  caps:
+  - value: 2.2u
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V9: source TI EVM layout, measured - TI''s C102 (2.2u 0201, top) 1.73 mm from
+    V9 + 1 mm = 2.73, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V9_220n
+  pins:
+  - V9
+  caps:
+  - value: 220n
+    count: 1
+  within: 3.0
+  unverified: true
+  why: 'reach of the ball cap (0201) on V9: source TI EVM layout, measured - TI''s C88 (220n 0201, top) 1.52 mm from
+    V9 + 1 mm = 2.52, at least 3. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip,
+    sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V18_10u
+  pins:
+  - A12
+  - B1
+  - C11
+  - C15
+  - C18
+  - F1
+  - K1
+  - M16
+  - M17
+  - M18
+  - U2
+  - V11
+  caps:
+  - value: 10u
+    count: 3
+  within: 10.0
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured. Since the DIFF SUPPLY 10u (our C97 /
+    C174 / C251 / C328, anchored to B1) is judged by reach_B1_10u below and TI''s C59 stands for it there, so this
+    group counts TI''s other three. TI''s C59 (10u 0402, bottom) 2.99 mm from K1 + 1 mm = 3.99, at least 10; TI''s
+    C65 (10u 0402, bottom) 3.37 mm from C15 + 1 mm = 4.37, at least 10; TI''s C55 (10u 0402, bottom) 0.57 mm from
+    M16 + 1 mm = 1.57, at least 10; TI''s C62 (10u 0402, bottom) 1.79 mm from C11 + 1 mm = 2.79, at least 10; 1 of
+    our 4 (B1''s 10u aside) has none of its own in TI''s layout (TI''s nearest (C55 10u 0402, 0.57 mm from M16) stands
+    for our C100): they aim for the board''s 10 mm, and one beyond it is a shortage shared with TI - no failure. Not
+    in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691,
+    Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_B1_10u
+  pins:
+  - B1
+  - F1
+  caps:
+  - value: 10u
+    count: 1
+  within: 8.4
+  unverified: true
+  why: 'reach of the DIFF SUPPLY group''s 10u (TI EVM schematic p. 4, quote "DIFF SUPPLY": pins U2, B1, F1, K1, V11
+    - one 10u, two 220n) at its balls B1 / F1: source TI EVM layout, measured as did for the ball caps - TI''s C59
+    (10u 0402, bottom) 7.40 mm pad edge to pad edge from B1 (7.85 centre to centre), 4.55 from F1, 2.54 from K1 (PROC091F.ipc, SPRR418.zip Rev F, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691) +
+    1 mm = 8.4, pad edge to pad edge as loopcheck measures. Was 5.0 - a decision, not a source; loopcheck''s 5.35
+    mm is a rule of thumb (TI SLVA958 / ADI AN-139). On chips 2 / 4 no legal place is nearer than F1 6.11 / 7.87 and
+    B1 7.61 mm (their ball fields, the wing''s edge, the neck). Not in the data sheet.'
+- type: decoupling
+  id: reach_V18_22u
+  pins:
+  - A12
+  - B1
+  - C11
+  - C15
+  - C18
+  - F1
+  - K1
+  - M16
+  - M17
+  - M18
+  - U2
+  - V11
+  caps:
+  - value: 22u
+    count: 2
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 2 of our 2 have none of their own
+    in TI''s layout (TI''s nearest (C55 10u 0402, 0.57 mm from M16) stands for our C100): they aim for the board''s
+    10 mm, and one beyond it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V12_10u
+  pins:
+  - A5
+  - C1
+  - E1
+  - J1
+  - V12
+  - V14
+  - V15
+  - V4
+  - V6
+  - V7
+  - V8
+  caps:
+  - value: 10u
+    count: 1
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 1 of our 1 have none of their own
+    in TI''s layout (TI has no capacitor of this value or size there): they aim for the board''s 10 mm, and one beyond
+    it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_V12_22u
+  pins:
+  - A5
+  - C1
+  - E1
+  - J1
+  - V12
+  - V14
+  - V15
+  - V4
+  - V6
+  - V7
+  - V8
+  caps:
+  - value: 22u
+    count: 2
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 2 of our 2 have none of their own
+    in TI''s layout (TI has no capacitor of this value or size there): they aim for the board''s 10 mm, and one beyond
+    it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_PA_10u
+  pins:
+  - G16
+  - G17
+  - G18
+  caps:
+  - value: 10u
+    count: 2
+  within: 10.0
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - TI''s C70 (10u 0402, bottom) 1.71 mm
+    from G16 + 1 mm = 2.71, at least 10; TI''s C73 (10u 0402, bottom) 1.90 mm from G16 + 1 mm = 2.90, at least 10.
+    Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691,
+    Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_PA_22u
+  pins:
+  - G16
+  - G17
+  - G18
+  caps:
+  - value: 22u
+    count: 2
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 2 of our 2 have none of their own
+    in TI''s layout (TI''s nearest (C70 10u 0402, 1.71 mm from G16) stands for our C66): they aim for the board''s
+    10 mm, and one beyond it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_RF2_10u
+  pins:
+  - H16
+  - H17
+  - H18
+  caps:
+  - value: 10u
+    count: 1
+  within: 10.0
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - TI''s C82 (10u 0402, bottom) 1.89 mm
+    from H16 + 1 mm = 2.89, at least 10; 1 of our 2 have none of their own in TI''s layout (TI''s nearest (C82 10u
+    0402, 1.89 mm from H16) stands for our C63): they aim for the board''s 10 mm, and one beyond it is a shortage
+    shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256
+    2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_RF2_22u
+  pins:
+  - H16
+  - H17
+  - H18
+  caps:
+  - value: 22u
+    count: 2
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 2 of our 2 have none of their own
+    in TI''s layout (TI''s nearest (C82 10u 0402, 1.89 mm from H16) stands for our C63): they aim for the board''s
+    10 mm, and one beyond it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_RF1_10u
+  pins:
+  - J16
+  - J17
+  - J18
+  caps:
+  - value: 10u
+    count: 1
+  within: 10.0
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - TI''s C78 (10u 0402, bottom) 0.87 mm
+    from J16 + 1 mm = 1.87, at least 10; 1 of our 2 have none of their own in TI''s layout (TI''s nearest (C78 10u
+    0402, 0.87 mm from J16) stands for our C60): they aim for the board''s 10 mm, and one beyond it is a shortage
+    shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418 (SPRR418.zip, sha256
+    2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'
+- type: decoupling
+  id: reach_RF1_22u
+  pins:
+  - J16
+  - J17
+  - J18
+  caps:
+  - value: 22u
+    count: 2
+  unverified: true
+  why: 'reach of the larger caps of the rail: source TI EVM layout, measured - all 2 of our 2 have none of their own
+    in TI''s layout (TI''s nearest (C78 10u 0402, 0.87 mm from J16) stands for our C60): they aim for the board''s
+    10 mm, and one beyond it is a shortage shared with TI - no failure. Not in the data sheet. Layout: https://www.ti.com/lit/zip/sprr418
+    (SPRR418.zip, sha256 2248e90fb1e1e4136491ad1149dd8f32463a66446fd94a9c36bfe70b0b88c691, Rev F: PROC091F.ipc).'

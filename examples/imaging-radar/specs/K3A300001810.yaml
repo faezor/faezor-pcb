@@ -1,0 +1,60 @@
+# Kaiyuexiang (KYX) 3225 30.000 MHz quartz crystal K3A300001810, 18 pF / +-10 ppm (LCSC C19076765): parameters and...
+mpn: K3A300001810
+match:
+- K3A300001810
+source:
+  file: research/k3a300001810.pdf
+  sha256: 4bdd41e81919083430e768d2da15ce221968fa629d779fcebd74c6a2524090b1
+  url: https://datasheet.lcsc.com/datasheet/pdf/de572cebb1acc035e0a60838a4869582.pdf?productCode=C19076765
+  title: 'Kaiyuexiang (KYX) 3225 30.000 MHz quartz crystal K3A300001810, 18 pF / +-10 ppm (LCSC C19076765): parameters
+    and dimensions (p.2)'
+cite:
+  tol:
+    page: 2
+    quote: 'Frequency Tolerance: ±10ppm at 25℃±3℃'
+  esr:
+    page: 2
+    quote: 'Equivalent Series Resistance: 40ΩMax'
+  stab:
+    page: 2
+    quote: ±20ppm -40℃～+85℃
+  cl:
+    page: 2
+    quote: 'Load Capacitance (CL): 18 PF'
+  drive:
+    page: 2
+    quote: 'Drive Level: 100μW'
+  c0:
+    page: 2
+    quote: 'Shunt Capacitance: 5PF MAX'
+kind: crystal
+package: SMD-3225-4P
+cl_pf: 18
+notes:
+  use: 'Y for the FT601Q (XI/XO). FTDI asks for ''30MHz ±20ppm Crystal 18pF 50 Ohm -40°C ~ 85°C'' (FT601 data sheet
+    p.18): this part is 30 MHz, +-10 ppm at 25 C, +-20 ppm over -40..85 C, 40 ohm max, 18 pF. JLC C19076765, 2882
+    in the pool (extended)'
+  load_caps: '2 x 27 pF C0G from XI and XO to GND: CL = C/2 + stray = 13.5 + about 4.5 pF = 18 pF (the usual formula;
+    stray capacitance assumed). FTDI''s data sheet gives no values; the UMFT601X schematic seems to show 18 pF (read
+    from an image, unverified), which would pull the crystal some ppm high - harmless for USB, but 27 pF is the value
+    that matches CL'
+  pins: 'k3a300001810.pdf p.2 TOP VIEW numbers the pads #1 TL, #2 TR, #3 BR, #4 BL clockwise (bottom view mirrored)
+    and connects the crystal to #2 (TR) / #4 (BL); KiCad Crystal_SMD_3225-4Pin_3.2x2.5mm numbers #1 BL counter-clockwise,
+    so vendor #2 / #4 is the same TR-BL diagonal as KiCad pads 3 / 1 (X2 / X1) and vendor #1 / #3 = KiCad pads 4 /
+    2 (lid / GND) (unverified until lid-continuity check)'
+  footprint: KiCad stock Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm. The data sheet's 'land pattern (reference)' on p.2
+    gives 2.3 / 1.9 / 1.3 / 1.1 mm without saying which are pad sizes and which are spacings; it is consistent in
+    size with KiCad's footprint but not compared pad by pad (unverified)
+pins:
+  '1':
+    name: X1
+    type: passive
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: X2
+    type: passive
+  '4':
+    name: GND
+    type: ground

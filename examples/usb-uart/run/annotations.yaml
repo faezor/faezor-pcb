@@ -1,0 +1,34 @@
+# The board's parts in plain words: the numbered markers of the web site's 3D view (tools/parts3d.py) and the
+# blocks of the schematic (tools/schgen.py: one framed block per group, its heading the name, the `what` and `notes`
+# below it). Schema: tools/annotations.py. Every note is a fact of this design (README, erc.yaml, the datasheets).
+- refs: [J1, F1, U3, R1, R2, C1, C4]
+  name: USB-C input
+  what: The USB-C socket. Power comes in here and the USB data lines go to the converter chip.
+  notes:
+    - 5.1 kOhm pull-downs on CC1 / CC2 make the board a USB-C sink, so C-to-C and A-to-C cables both give 5 V.
+    - USBLC6-2SC6 clamps ESD on D+, D- and VBUS; the 0.75 A PTC fuse protects the computer's port from a short.
+    - C4 (100 nF) sits at the ESD chip's VBUS pin and takes the current of a strike on a data line.
+    - VBUS capacitance after the fuse is 4.7 uF + 1 uF; USB 2.0 allows at most 10 uF on a device.
+- refs: [U2, C2, C3]
+  name: 3.3 V regulator
+  what: Makes the 3.3 V supply for the converter chip and the header from the USB 5 V.
+  notes:
+    - RT9013-33 LDO in SOT-23-5 - its heat, not its 500 mA rating, is the limit - about 130 mA in total at 5.5 V in
+      and 50 degC; the board uses about 15 mA.
+- refs: [U1, C5, C6]
+  name: USB-to-serial chip
+  what: The CH340C turns USB into a serial port (UART). It has its own clock, so there is no crystal.
+  notes:
+    - Runs from 3.3 V (V3 tied to VCC), so TXD, RXD and the handshake lines are 3.3 V logic.
+- refs: [J2]
+  name: UART header
+  what: The 8-pin header to the target - power, data and handshake lines.
+  notes:
+    - "Pinout: 1 GND, 2 5V, 3 3V3, 4 TXD, 5 RXD, 6 DTR, 7 RTS, 8 CTS. TXD is the adapter's output: wire it to the
+      target's RX, RXD to the target's TX."
+    - The 3V3 pin can supply 80 mA, the 5V pin 350 mA. Never drive RXD or CTS above 3.3 V.
+- refs: [D1, D2, D3, R3, R4, R5]
+  name: Status lights
+  what: Power light (green) and the TX / RX activity lights (red).
+  notes:
+    - D1 is lit from 5 V through 1 kOhm (about 2 mA); D2 / D3 light while TXD / RXD are low (about 1.5 mA each).

@@ -1,0 +1,86 @@
+# TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4), 5.4 ther...
+mpn: LP5907MFX-1.5/NOPB
+match:
+- LP5907MFX-1.5/NOPB
+- LP5907MFX-1.5
+source:
+  file: research/lp5907.pdf
+  sha256: f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba
+  url: https://www.ti.com/lit/ds/symlink/lp5907.pdf
+  title: 'TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4),
+    5.4 thermal + 5.5 EC (p.5 / 6), orderable table (p.21)'
+cite:
+  pins:
+    page: 3
+    quote: 'Table 4-2. Pin Functions: X2SON, SOT-23'
+  abs_max:
+    page: 4
+    quote: VIN Input voltage –0.3 6 V
+  roc:
+    page: 4
+    quote: IOUT Output current 0 250 mA
+  ec:
+    page: 5
+    quote: VIN Input voltage TA = 25°C 2.2 5.5 V
+  tol_low:
+    page: 5
+    quote: (VOUT < 1.8V, SOT-23, X2SON packages)
+  thermal:
+    page: 5
+    quote: RθJA Junction-to-ambient thermal resistance 193.4
+  en_high:
+    page: 6
+    quote: VIH High input threshold 1.2 V
+  en_low:
+    page: 6
+    quote: VIL Low input threshold 0.4 V
+  cout:
+    page: 6
+    quote: COUT Output capacitance(2) 0.7 1 10 µF
+  orderable:
+    page: 21
+    quote: LP5907MFX-1.5/NOPB Active Production SOT-23 (DBV) | 5
+kind: ldo
+package: SOT-23-5
+in: IN
+out: OUT
+vout: 1.5
+vout_tol: 0.03
+iout_max: 250
+iq: 0.025
+dropout: 0.25
+tsd: 160
+theta_ja: 193.4
+tj_max: 125
+notes:
+  use: 'CAM_1V5 for the camera''s DVDD (module pin 10, through the 0R link): IN 3V3, EN = CAM_2V8, so DVDD rises after
+    DOVDD / AVDD and falls with them (OV5640 2.7.2: DOVDD, then AVDD, then DVDD). EN at 2.8 V: p.6 VIH 1.2 V (on above),
+    VIL 0.4 V (off below); p.4 ROC VEN 0 - 5.5 V, not tied to VIN - 2.8 V on EN with 3.3 V on IN is inside it. OV5640
+    table 8-3 VDD-D 1.425 / 1.5 / 1.575 V; 1.5 V +-3 % = 1.455 - 1.545 V inside it; OV5640 IDD-D 98 / 125 mA - half
+    of the 250 mA rating.'
+pins:
+  '1':
+    name: IN
+    type: supply
+    min: 2.2
+    max: 5.5
+    abs_max: 6.0
+    note: p.5 VIN 2.2..5.5; p.4 abs 6
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: EN
+    type: input
+    min: 0
+    max: 5.5
+    abs_max: 6.0
+    requires: connected
+    note: p.4 VEN 0..5.5, abs 6; p.6 VIH 1.2 V / VIL 0.4 V
+  '4':
+    name: N/C
+    type: nc
+  '5':
+    name: OUT
+    type: supply_out
+    abs_max: 6.0

@@ -1,0 +1,99 @@
+# TI SLLSFS8A TCAN3413 / TCAN3414 (March 2023, rev. November 2023): pins p.3, ratings p.4, supply current p.5, mod...
+mpn: TCAN3414DR
+match:
+- TCAN3414DR
+- TCAN3414
+source:
+  file: research/tcan3414.pdf
+  sha256: 554e4c266106bd71a11fcc46166aa48e1b516f2c1a756fbefb463371fda09021
+  url: https://www.ti.com/lit/ds/symlink/tcan3414.pdf
+  title: 'TI SLLSFS8A TCAN3413 / TCAN3414 (March 2023, rev. November 2023): pins p.3, ratings p.4, supply current
+    p.5, modes p.17, TXD dominant time-out / bias p.20'
+cite:
+  pins:
+    page: 3
+    quote: Table 4-1. Pin Functions
+  txd:
+    page: 3
+    quote: CAN transmit data input; integrated pull-up
+  stb:
+    page: 3
+    quote: Standby input for mode control; integrated pull-up
+  shdn:
+    page: 3
+    quote: Device in ultra-low power shutdown mode if pin is high; integrated pull-down
+  abs_bus:
+    page: 4
+    quote: CAN bus I/O voltage range on CANH and CANL
+  abs_logic:
+    page: 4
+    quote: Logic pin input voltage (TXD, STB, SHDN)
+  roc:
+    page: 4
+    quote: Supply voltage 3 3.3 3.6 V
+  theta:
+    page: 4
+    quote: Junction-to-ambient thermal resistance 114.4
+  icc:
+    page: 5
+    quote: CL = open 42 55 mA
+  stb_gnd:
+    page: 17
+    quote: If normal mode is the only intended mode of operation, the STB pin can be tied directly to GND
+  bias:
+    page: 20
+    quote: This internal bias should not be relied upon by design
+kind: ic
+package: SOIC-8
+theta_ja: 114.4
+tj_max: 150
+notes:
+  mode: 'STB (pin 8) and SHDN (pin 5) tied to GND: normal mode only (p.17), no FPGA pins. TXD (pin 1) has an integrated
+    pull-up, but p.20 says the bias ''should not be relied upon by design'': 10 k to 3V3 on CAN_TX keeps the bus recessive
+    while the FPGA''s balls float (PUDC_B high). RXD drives the FPGA (3.3 V push-pull).'
+  supply: 'VCC 3V3: 42 / 55 mA dominant into 60 ohm (typ / max), the board''s split termination = 60.4 + 60.4 ohm'
+  bus: CANH / CANL +-58 V abs max (p.4); ESD PESD2CANFD24V-T (24 V standoff) at J1 poles 3 / 4
+  termination: '/ split termination R293 / R294 (60.4 ohm 1%, 0402, 1/16 W = 0.0625 W) kept as 0402 intentionally
+    — 0.037 W (59 % of rating) in normal dominant drive (V_OD <= 3.0 V). Under a 9 - 24 V bus fault on J1 they open
+    like a fuse while U45 (+-58 V abs max) survives: single-wire short while U45 drives dominant (IOS(DOM) <= 115
+    mA, p.7) = 0.799 W peak / 0.40 W at 50 % duty each (recessive <= 7 mA -> 0.003 W); hard differential short CANH-to-supply
+    + CANL-to-GND = 0.335 W (9 V), 0.596 W (12 V), 2.384 W (24 V) each. Replace R293 / R294 after such a miswire.'
+pins:
+  '1':
+    name: TXD
+    type: input
+    ref: VCC
+    max: 6.0
+    abs_max: 6.0
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: VCC
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 6.0
+    i_max: 55
+  '4':
+    name: RXD
+    type: output
+    ref: VCC
+  '5':
+    name: SHDN
+    type: input
+    max: 6.0
+    abs_max: 6.0
+    requires: connected
+  '6':
+    name: CANL
+    type: bus
+  '7':
+    name: CANH
+    type: bus
+  '8':
+    name: STB
+    type: input
+    max: 6.0
+    abs_max: 6.0
+    requires: connected

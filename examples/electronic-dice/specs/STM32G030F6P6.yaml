@@ -1,0 +1,51 @@
+mpn: STM32G030F6P6
+match: [STM32G030F6P6, STM32G030F6P6TR]
+source:                 # the PDF in the board (git keeps no PDFs: tools/fetch_datasheet.py --fill restores it from url)
+  file: research/STM32G030F6P6.pdf
+  sha256: bd4d70f72b2e82c5965a2b92ef3b9c96ad48c0ecdf195cf900d14cd47bff09f5
+  url: "https://datasheet.lcsc.com/datasheet/pdf/753f35401d4598e355b1dd55569495e1.pdf?productCode=C724040"
+  title: "ST DS12991: Figure 5 TSSOP20 pinout, Table 12 pin description (TSSOP20 column), Table 18 voltage and Table 19 current characteristics, Table 21 general operating conditions, Table 71 package thermal characteristics"
+cite:                   # where the numbers below come from: page of the PDF + a short quote of its text
+  pins: {page: 30, quote: "NRST 6 15 PB0/PB1/PB2/PA8"}
+  abs_max: {page: 40, quote: "VDD External supply voltage - 0.3 4.0"}
+  abs_max_io: {page: 40, quote: "Input voltage on FT_xx - 0.3 VDD + 4.0"}
+  tj_max: {page: 41, quote: "TJ Junction temperature - -40 105 °C"}
+  theta_ja: {page: 90, quote: "TSSOP20 6.4 × 4.4 mm 88 57 19"}
+kind: ic
+package: TSSOP-20
+theta_ja: 88          # Table 71, TSSOP20 6.4x4.4
+tj_max: 105           # Table 21
+pins:
+  "1": {name: PB7, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "also PB8 (TSSOP20 pin 1 = PB7/PB8)"}
+  "2": {name: PC14-OSC32_IN, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "PB9 / PC14"}
+  "3": {name: PC15-OSC32_OUT, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "4":  {name: VDD,   type: supply, min: 2.0, max: 3.6, abs_max: 4.0, i_max: 40, note: "VDD/VDDA; Table 21 2.0..3.6 V, Table 18 abs 4.0; i_max: 4 LED groups x 2 x 3 mA + core, below Table 19 100 mA"}
+  "5":  {name: VSS,   type: ground}
+  "6": {name: NRST, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "internal pull-up"}
+  "7": {name: PA0, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "8": {name: PA1, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "9": {name: PA2, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "10": {name: PA3, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "11": {name: PA4, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "12": {name: PA5, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "13": {name: PA6, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "14": {name: PA7, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6}
+  "15": {name: PB0, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "also PB1, PB2, PA8"}
+  "16": {name: PA11, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "PA11 [PA9]"}
+  "17": {name: PA12, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "PA12 [PA10]"}
+  "18": {name: PA13, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "SWDIO"}
+  "19": {name: PA14, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "SWCLK / BOOT0"}
+  "20": {name: PB3, type: io, ref: VDD, io_struct: FT, ft: true, max: 5.5, abs_max: 7.6, note: "PB3..PB6 (Figure 5)"}
+rules:                  # what this board must do for the part, from its datasheet (tools/speccheck.py checks them)
+  - type: decoupling
+    pins: [VDD]
+    caps: [{value: 100n, count: 1}, {value: 4.7u, count: 1}]
+    within: 5
+    why: "Figure 9: 1 x 100 nF + 1 x 4.7 uF at the supply pin"
+    cite: {page: 39, quote: "These capacitors must be placed as close as possible"}
+  - type: decoupling
+    pins: [NRST]
+    caps: [{value: 100n, count: 1}]
+    within: 5
+    why: "Figure 19: 0.1 uF protects the chip against parasitic resets"
+    cite: {page: 66, quote: "The external capacitor on NRST must be placed as close as possible to the device."}

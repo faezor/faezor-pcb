@@ -1,0 +1,519 @@
+# Supply areas that have to pass a narrow place: how much copper stays free for them while the signals are routed.
+necks:
+  R1_1V0_L:
+    neck: 0.6
+    neck_len: 2.9
+  R1_1V2_L:
+    neck: 0.6
+    neck_len: 2.2
+  R1_1V8:
+    neck: 0.6
+    neck_len: 5.65
+  R2_1V2_L:
+    neck: 0.6
+    neck_len: 2.15
+  R3_1V0:
+    neck: 0.6
+    neck_len: 4.4
+  R3_1V2_L:
+    neck: 0.4
+    neck_len: 2.55
+  R3_1V8:
+    neck: 0.6
+    neck_len: 1.95
+  R3_1V8_L:
+    neck: 0.55
+    neck_len: 3.9
+  R4_1V0:
+    neck: 0.6
+    neck_len: 2.3
+  R4_1V0_L:
+    neck: 0.6
+    neck_len: 3.25
+  R1_1V0:
+    neck: 0.8
+    neck_len: 2.95
+  R1_1V2:
+    neck: 0.8
+    neck_len: 2.4
+  R4_1V2_L:
+    neck: 0.6
+    neck_len: 1.5
+  R4_1V8:
+    neck: 0.5
+    neck_len: 1.75
+  R2_1V0_L:
+    neck: 0.8
+    neck_len: 5.05
+  R3_1V2:
+    neck: 0.65
+    neck_len: 2.0
+  R2_1V0:
+    neck: 0.6
+    neck_len: 6.05
+detail:
+  R1_1V0_L:
+    width: 1.5
+    neck: 0.6
+    neck_len: 2.9
+    source: pcbr_why why_n27_necks.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.9
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.9
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 2.56
+      mv: 6.4
+      mv_pass: 5.12
+      rise_k: 25.7
+      rise_k_pass: 15.5
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (4.8 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L3 -> L4)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R1_1V2_L:
+    width: 1.2
+    neck: 0.6
+    neck_len: 2.2
+    source: pcbr_why why_t17.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.2
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.2
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 1.94
+      mv: 1.94
+      mv_pass: 1.94
+      rise_k: 3.2
+      rise_k_pass: 3.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.7 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 1.0 A (erc.yaml current_paths: L5 -> L6)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 1.0 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R1_1V8:
+    width: 1.0
+    neck: 0.6
+    neck_len: 5.65
+    source: pcbr_why why_n27_necks.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 5.65
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 5.65
+      dc_amps: 0.85
+      pass_amps: 0.85
+      mohm: 4.99
+      mv: 4.24
+      mv_pass: 4.24
+      rise_k: 2.2
+      rise_k_pass: 2.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (9.4 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 0.85 A (erc.yaml current_paths: L8 -> R34)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 0.85 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R2_1V2_L:
+    width: 1.2
+    neck: 0.6
+    neck_len: 2.15
+    source: pcbr_why why_n27_necks.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.15
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.15
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 1.9
+      mv: 1.9
+      mv_pass: 1.9
+      rise_k: 3.2
+      rise_k_pass: 3.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.6 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 1.0 A (erc.yaml current_paths: L11 -> L12)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 1.0 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R3_1V0:
+    width: 1.5
+    neck: 0.6
+    neck_len: 4.4
+    source: neck sweep on the placed board + raised to its floor's step 0.6 (was 0.4)
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 4.4
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 4.4
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 3.89
+      mv: 9.72
+      mv_pass: 7.77
+      rise_k: 25.7
+      rise_k_pass: 15.5
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (11.0 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L16 -> R118+R119)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.4 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+      - 'raised from 0.4 to 0.6 mm: at 0.4 its rise at the pass mark was over current_dt 20 K'
+  R3_1V2_L:
+    width: 1.2
+    neck: 0.4
+    neck_len: 2.55
+    source: pcbr_why why_n27b6bn1.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.55
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.55
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 3.38
+      mv: 3.38
+      mv_pass: 3.38
+      rise_k: 6.2
+      rise_k_pass: 6.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (6.4 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 1.0 A (erc.yaml current_paths: L17 -> L18)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 1.0 A, 0.4 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R3_1V8:
+    width: 1.0
+    neck: 0.6
+    neck_len: 1.95
+    source: pcbr_why why_n27_necks.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 1.95
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 1.95
+      dc_amps: 0.85
+      pass_amps: 0.85
+      mohm: 1.72
+      mv: 1.46
+      mv_pass: 1.46
+      rise_k: 2.2
+      rise_k_pass: 2.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.2 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 0.85 A (erc.yaml current_paths: L20 -> R122)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 0.85 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R3_1V8_L:
+    width: 1.0
+    neck: 0.55
+    neck_len: 3.9
+    source: gap R3_1V8_L:B.Cu:L18.1,R118.2
+    pieces:
+    - to: the gap
+      narrow_mm: 3.9
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 3.9
+      dc_amps: 0.85
+      pass_amps: 0.85
+      mohm: 3.76
+      mv: 3.19
+      mv_pass: 3.19
+      rise_k: 2.6
+      rise_k_pass: 2.6
+      rise_ok: true
+      why:
+      - 'gap L18.1 (R3_1V2_L) / R118.2 (R3_RF1) on B.Cu: 0.82 mm at (139.28, 73.34), copper 0.62 mm; 0.05 mm grid
+        margin -> 0.57 mm for R3_1V8_L (measured on model_n27_b10.json)'
+      - the gap's middle is 1.30 mm from R3_1V8_L's own pads (neck_len 3.9)
+      - 'upper bounds: the whole neck_len narrow (7.1 squares) on F.Cu (0.53 mOhm/sq), the net''s whole path current
+        0.85 A'
+  R4_1V0:
+    width: 1.5
+    neck: 0.6
+    neck_len: 2.3
+    source: neck sweep on the placed board
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.3
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.3
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 2.03
+      mv: 5.08
+      mv_pass: 4.06
+      rise_k: 25.7
+      rise_k_pass: 15.5
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.8 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L22 -> R162+R163)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R4_1V0_L:
+    width: 1.5
+    neck: 0.6
+    neck_len: 3.25
+    source: pcbr_why why_n27_necks.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 3.25
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 3.25
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 2.87
+      mv: 7.18
+      mv_pass: 5.74
+      rise_k: 25.7
+      rise_k_pass: 15.5
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (5.4 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L21 -> L22)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R1_1V0:
+    width: 1.5
+    neck: 0.8
+    neck_len: 2.95
+    source: pcbr_why why_t17.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.95
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.95
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 1.95
+      mv: 4.89
+      mv_pass: 3.91
+      rise_k: 16.0
+      rise_k_pass: 9.6
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.7 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L4 -> R30+R31)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.8 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R1_1V2:
+    width: 1.2
+    neck: 0.8
+    neck_len: 2.4
+    source: pcbr_why why_n27b6bn1.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 2.4
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.4
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 1.59
+      mv: 1.59
+      mv_pass: 1.59
+      rise_k: 2.0
+      rise_k_pass: 2.0
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.0 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 1.0 A (erc.yaml current_paths: L6 -> R33)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 1.0 A, 0.8 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R4_1V2_L:
+    width: 1.2
+    neck: 0.6
+    neck_len: 1.5
+    source: pcbr_why why_n27b6bn1.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 1.5
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 1.5
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 1.33
+      mv: 1.33
+      mv_pass: 1.33
+      rise_k: 3.2
+      rise_k_pass: 3.2
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (2.5 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 1.0 A (erc.yaml current_paths: L23 -> L24)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 1.0 A, 0.6 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R4_1V8:
+    width: 1.0
+    neck: 0.5
+    neck_len: 1.75
+    source: pcbr_why why_t17.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 1.75
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 1.75
+      dc_amps: 0.85
+      pass_amps: 0.85
+      mohm: 1.86
+      mv: 1.58
+      mv_pass: 1.58
+      rise_k: 3.0
+      rise_k_pass: 3.0
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (3.5 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 0.85 A (erc.yaml current_paths: L26 -> R166)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 0.85 A, 0.5 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R2_1V0_L:
+    width: 1.5
+    neck: 0.8
+    neck_len: 5.05
+    source: pcbr_why why_t17.yaml
+    pieces:
+    - to: the open group (the proposal does not name its pads)
+      narrow_mm: 5.05
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 5.05
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 3.35
+      mv: 8.36
+      mv_pass: 6.69
+      rise_k: 16.0
+      rise_k_pass: 9.6
+      rise_ok: true
+      why:
+      - 'upper bounds: the whole neck_len narrow (6.3 squares), the thinnest layer the net may use, F.Cu (0.53 mOhm/sq
+        at 20 C + 20 K), the net''s whole path current 2.5 A (erc.yaml current_paths: L9 -> L10)'
+      - 'rise: IPC-2221 inner/outer long-track formula at 2.5 A, 0.8 mm x 35.0 um (F.Cu); a piece of a few mm between
+        wide copper runs cooler'
+  R3_1V2:
+    width: 1.2
+    neck: 0.65
+    neck_len: 2.0
+    source: gap R3_1V2:F.Cu:R121.2,R118.1:R3_1V2_L
+    pieces:
+    - to: the gap
+      narrow_mm: 2.0
+      layers:
+      - F.Cu
+      from_own_copper_mm:
+      - 0.0
+      - 2.0
+      dc_amps: 1.0
+      pass_amps: 1.0
+      mohm: 1.63
+      mv: 1.63
+      mv_pass: 1.63
+      rise_k: 2.8
+      rise_k_pass: 2.8
+      rise_ok: true
+      why:
+      - 'gap R121.2 (R3_V12) / R118.1 (R3_1V0) on F.Cu: 1.39 mm at (136.31, 72.60), copper 1.20 mm; R3_1V2_L at its
+        neck 0.4 + 0.098 clearance; 0.05 mm grid margin -> 0.65 mm for R3_1V2 (measured on model_n27_b10.json)'
+      - the gap's middle is 1.06 mm from R3_1V2's own pads (neck_len 2.0)
+      - 'upper bounds: the whole neck_len narrow (3.1 squares) on F.Cu (0.53 mOhm/sq), the net''s whole path current
+        1.0 A'
+  R2_1V0:
+    width: 1.5
+    neck: 0.6
+    neck_len: 6.05
+    source: neck sweep on the placed board + raised to its floor's step 0.6 (was 0.4)
+    pieces:
+    - to: R245.1
+      narrow_mm: 11.03
+      layers:
+      - B.Cu
+      - F.Cu
+      from_own_copper_mm:
+      - 1.2
+      - 5.83
+      dc_amps: 0.0
+      pass_amps: 0.0
+      mohm: 9.74
+      mv: 0.0
+      mv_pass: 0.0
+      rise_k: 0.0
+      rise_k_pass: 0.0
+      rise_ok: true
+      why:
+      - 'R245 21.0k 0.1%: not fitted - no current'
+      - 'narrow: 11.03 mm at 0.4 mm on B.Cu/F.Cu (27.6 squares on B.Cu), 1.20-5.83 mm from the net''s own copper'
+      - 'raised from 0.4 to 0.6 mm: at 0.4 its rise at the pass mark was over current_dt 20 K'
+    - to: L10.2
+      narrow_mm: 12.44
+      layers:
+      - B.Cu
+      - F.Cu
+      from_own_copper_mm:
+      - 1.2
+      - 5.83
+      dc_amps: 2.5
+      pass_amps: 2.0
+      mohm: 10.99
+      mv: 27.47
+      mv_pass: 21.98
+      rise_k: 25.7
+      rise_k_pass: 15.5
+      rise_ok: true
+      why:
+      - 'L10 100nH: feeds the net (current path from) - the rail current passes here'
+      - 'narrow: 12.44 mm at 0.4 mm on B.Cu/F.Cu (31.1 squares on B.Cu), 1.20-5.83 mm from the net''s own copper'
+      - 'raised from 0.4 to 0.6 mm: at 0.4 its rise at the pass mark was over current_dt 20 K'

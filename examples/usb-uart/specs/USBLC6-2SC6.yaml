@@ -1,0 +1,30 @@
+mpn: USBLC6-2SC6
+match: [USBLC6-2SC6]
+source:                 # the PDF in the board (git keeps no PDFs: tools/fetch_datasheet.py --fill restores it from url)
+  file: research/USBLC6-2SC6.pdf
+  sha256: 8ba7ab4ec1781b7f6052f5999a2304bd611c0ed2b5e8f36ffa5092552932a42e
+  url: "https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf?productCode=C7519"
+  title: "ST USBLC6-2 Doc ID 11265 Rev 5 (Oct 2011, LCSC C7519): pinout figure, Table 1 Absolute ratings, Table 2 Electrical characteristics"
+cite:                   # where the numbers below come from: page of the PDF + a short quote of its text
+  pins: {page: 1, quote: "GND 2 5 VBUS"}
+  tj_max: {page: 2, quote: "Tj Operating junction temperature range -40 to +125 °C"}
+kind: ic
+package: SOT-23-6
+theta_ja: 300           # unverified: not given; negligible dissipation
+tj_max: 125             # Table 1 Tj -40..125
+notes:
+  theta_ja: "unverified: not given; negligible dissipation"
+pins:
+  "1": {name: I/O1, type: bus}
+  "2": {name: GND,  type: ground}
+  "3": {name: I/O2, type: bus}
+  "4": {name: I/O2, type: bus}
+  "5": {name: VBUS, type: supply, min: 0, max: 5.5, abs_max: 6.0, i_max: 0, note: "Table 2: VBR VBUS-GND min 6 V; IRM at 5.25 V. abs_max = VBR min"}
+  "6": {name: I/O1, type: bus}
+rules:                  # what this board must do for the part, from its datasheet (tools/speccheck.py checks them)
+  - type: decoupling
+    pins: [VBUS]
+    caps: [{value: 100n, count: 1}]
+    within: 5
+    why: "ST's circuits and its model put 100 nF at the VBUS pin: an upper-diode strike flows into this capacitor"
+    cite: {page: 9, quote: "CBUS = 100nF"}

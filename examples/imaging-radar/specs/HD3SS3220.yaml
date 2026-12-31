@@ -1,0 +1,348 @@
+# TI HD3SS3220 USB Type-C DRP port controller with SuperSpeed 2:1 mux (SLLSES1E, Jul 2025): pins (p.3-4), abs max ...
+mpn: HD3SS3220IRNHR
+match:
+- HD3SS3220IRNHR
+- HD3SS3220IRNHT
+- HD3SS3220RNHR
+- HD3SS3220
+source:
+  file: research/hd3ss3220.pdf
+  sha256: 44ad645ff24f1bf27915a491df9af6d71812663cb14936a87b1e814ce8eeb108
+  url: https://www.ti.com/lit/ds/symlink/hd3ss3220.pdf
+  title: 'TI HD3SS3220 USB Type-C DRP port controller with SuperSpeed 2:1 mux (SLLSES1E, Jul 2025): pins (p.3-4),
+    abs max and ROC (p.5-6), I/O levels (p.7), power-on timing (p.8), UFP mode (p.15), application (p.26-27)'
+docs:
+  usb32:
+    file: research/usb32_rev1.1.pdf
+    sha256: 26e025a56ce0352f4f91fcaaca67b622d8e9e030ca429804bf7da98f52e674fd
+    url: https://www.usb.org/sites/default/files/usb_32_202206_1.zip
+    title: USB 3.2 Revision 1.1 (June 2022), the PDF inside USB-IF's zip (usb_32_202206/USB 3.2 Revision 1.1.pdf)
+cite:
+  pins:
+    page: 3
+    quote: Figure 4-1. RNH Package 30 Pin (VQFN) Top View
+  polarity:
+    page: 26
+    quote: HD3SS3220 Does Not Care About Differential Pair Polarity
+  usb_lane_inversion:
+    doc: usb32
+    page: 101
+    quote: the D10.2 symbols within the TSEQ ordered set will be received as D21.5 instead of D10.2 and the receiver
+      shall invert the polarity of the received bits
+  usb_lane_inversion_gen2:
+    doc: usb32
+    page: 101
+    quote: are received as FFh instead of 00h then a polarity inversion has occurred and the receiver shall invert
+      the polarity of the received bits
+  usb_polling_rxeq:
+    doc: usb32
+    page: 211
+    quote: The detection and correction of the lane polarity inversion in Gen 1 operation shall be enabled
+  vdd5_abs:
+    page: 5
+    quote: 5V Supply Voltage VDD5 –0.3 6 V
+  vcc33_abs:
+    page: 5
+    quote: 3.3V Supply Voltage VCC33 –0.3 4 V
+  ss_abs:
+    page: 5
+    quote: Super-speed Differential Signal Pins [RX/TX] [p/n], [RX/TX][2/1][p/n] –0.3 2.5 V
+  vdd5:
+    page: 5
+    quote: VDD5 5V Supply Voltage range 4.5(1) 5.5 V
+  vcc33:
+    page: 5
+    quote: VCC33 3.3V Supply Voltage range 3 3.6 V
+  rvbus:
+    page: 6
+    quote: R(VBUS) External resistor on VBUS_DET pin 880 900 910 KΩ
+  seq:
+    page: 8
+    quote: tVDD5V_PG VDD5 stable before VCC33. Refer to Figure 6-2. 2 ms
+  ufp:
+    page: 15
+    quote: The HD3SS3220 can be configured as a UFP only by pulling the PORT pin low to GND.
+  ac_caps:
+    page: 27
+    quote: AC Coupling Capacitors for SS signals 100nF HD3SS3220 requires a common mode biasing of 0-2V. If host receiver
+      has
+  epad:
+    page: 4
+    quote: The thermal PAD must be connected to GND, see the Thermal Pad connection techniques
+kind: ic
+package: WQFN-30 (RNH) 2.5 x 4.5 mm, 0.4 mm pitch, thermal pad (pad 31)
+notes:
+  lane_polarity: 'Lanes TX1 and RX1 are wired P <-> N at U36 so that no pair needs a crossover; the host pairs SS_TX
+    / SS_RX too. The host side has no polarity rule here either (p.26 / 28 / 30''s note covers the chip), and the
+    FT601''s data sheets (ft601.pdf, umft601x.pdf) only name TODP / TODN / RIDP / RIDN. Allowed: USB 3.2 Rev 1.1 section
+    6.4.2 (p.101) - the receiver detects an inverted lane in training (Gen 1 TSEQ''s D10.2 received as D21.5, Gen
+    2 SYNC as FFh) and "shall invert the polarity of the received bits"; 7.5.4.7.1 (p.211) makes it mandatory in Polling.RxEQ.
+    This chip is a passive mux in the lanes (p.26 / 28 / 30: "Does Not Care About Differential Pair Polarity"). The
+    FT601Q data sheets (ft601.pdf, umft601x.pdf) have no word on lane polarity - none forbids it; as a USB 3.0 device
+    it follows 6.4.2 for its receiver, the host''s receiver for its transmitter.'
+  use: 'USB-C upstream port (UFP, sink only) for the FT601: CC detection and the SuperSpeed orientation mux. FT601
+    TODP/TODN -> 100 nF -> TXp/TXn; RXp/RXn <- FT601 RIDP/RIDN; TX1/RX1 and TX2/RX2 to the receptacle. USB 2.0 D+/D-
+    go straight to the receptacle (A6/B6, A7/B7 tied)'
+  mode: 'GPIO mode (ADDR open, p.4): no I2C; OUT1/OUT2/OUT3/ID/VCONN_FAULT_N unused. PORT to GND = UFP (p.15); ENn_CC
+    and ENn_MUX to GND (enabled, as in Figure 7-1); CURRENT_MODE open (don''t care in UFP, p.3)'
+  ac_caps: 'one pair of 100 nF on the FT601''s TX side (FT601 Figure 6.3), not TI''s two pairs on the receptacle side
+    (Figure 7-1): the mux''s TX path is then DC-biased by the host''s receiver termination, within the 0-2 V common
+    mode (p.27). 100 nF is inside TI''s 75-200 nF'
+  vbus_det: '887k 1 % (E96) from the receptacle''s VBUS to VBUS_DET: inside 880-910k (p.6) and 855-920k (p.7); VBUS_DET
+    abs max 4 V (p.5) with its 95k internal pull-down: 5.5 V x 95/(95+887) = 0.53 V'
+  sequencing: 'VDD5 must be stable 2 ms before VCC33 (p.8): VDD5 from the board''s 5 V bus (5V_RF), VCC33 from its
+    own LP5907-3.3 on that bus with EN (HD_LDO_EN) delayed by R237 100k from 5V_RF and C490. the LP5907 may switch
+    on from its EN V_IL max 0.4 V (not the 1.2 V V_IH the count used before), and C490 charges while U2''s soft start
+    still ramps 5V_RF - so C490 is 1u (was 100n). The count (tests/test_hd_ldo_delay.py integrates it): 5V_RF a linear
+    ramp to 5.0 V over T = 0.5 - 7 ms (U2''s longest soft start taken as 7 ms), R237 100k +-1 %, the LP5907''s EN
+    pull-down 0.5 M - 2 M or open, C490 1u -20 %.. +0 %: EN reaches 0.4 V at the earliest 3.13 ms after 5V_RF is up
+    (C 0.8 uF, R237 99k, no pull-down, T 7 ms; 10.13 ms from the start) - over the 2 ms asked. 470n would leave -0.33
+    ms, 100n far less.'
+  vdd5_current: UFP never sources VCONN, so VDD5 draws < 1 mA (I(ACTIVE) 0.9 mA max, p.6); no VCONN bulk cap
+pins:
+  '1':
+    name: CC2
+    type: io
+    max: 5.5
+    abs_max: 6
+    requires: connected
+  '2':
+    name: CC1
+    type: io
+    max: 5.5
+    abs_max: 6
+    requires: connected
+  '3':
+    name: CURRENT_MODE
+    type: input
+    ref: VDD5
+    max: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+    note: don't care in UFP mode; 250k internal pull-down (p.3)
+  '4':
+    name: PORT
+    type: input
+    ref: VDD5
+    max: VDD5
+    abs_max: VDD5+0.3
+    requires: connected
+    note: 'tri-level: GND = UFP'
+  '5':
+    name: VBUS_DET
+    type: input
+    max: 4
+    abs_max: 4
+    requires: connected
+    note: 887k series resistor from the receptacle's VBUS
+  '6':
+    name: TXp
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '7':
+    name: TXn
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '8':
+    name: VCC33
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4
+  '9':
+    name: RXp
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '10':
+    name: RXn
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '11':
+    name: DIR
+    type: output
+    ref: VCC33
+    abs_max: VCC33+0.3
+    requires: connected
+    note: open drain; 200k pull-up required (p.3)
+  '12':
+    name: ENn_MUX
+    type: input
+    ref: VCC33
+    max: VCC33
+    abs_max: VCC33+0.3
+    requires: connected
+  '13':
+    name: GND
+    type: ground
+  '14':
+    name: RX1n
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '15':
+    name: RX1p
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '16':
+    name: TX1n
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '17':
+    name: TX1p
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '18':
+    name: RX2n
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '19':
+    name: RX2p
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '20':
+    name: TX2n
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '21':
+    name: TX2p
+    type: io
+    max: 2.5
+    abs_max: 2.5
+    requires: connected
+  '22':
+    name: ADDR
+    type: input
+    ref: VDD5
+    max: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+    note: open = GPIO mode, I2C off (p.4)
+  '23':
+    name: INT_N/OUT3
+    type: output
+    ref: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+  '24':
+    name: VCONN_FAULT_N
+    type: output
+    ref: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+  '25':
+    name: SDA/OUT1
+    type: io
+    ref: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+  '26':
+    name: SCL/OUT2
+    type: io
+    ref: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+  '27':
+    name: ID
+    type: output
+    ref: VDD5
+    abs_max: VDD5+0.3
+    nc_ok: true
+  '28':
+    name: GND
+    type: ground
+  '29':
+    name: ENn_CC
+    type: input
+    ref: VDD5
+    max: VDD5
+    abs_max: VDD5+0.3
+    requires: connected
+    note: 1.1M internal pull-up (p.7); tied to GND
+  '30':
+    name: VDD5
+    type: supply
+    min: 4.5
+    max: 5.5
+    abs_max: 6
+    i_max: 1
+  '31':
+    name: EP
+    type: ground
+rules:
+- type: strap
+  pin: '4'
+  level: low
+  internal: none
+  why: 'PORT low = UFP (sink only): the board is a USB device'
+  cite:
+    page: 3
+    quote: L - UFP (Pull-down or tie to GND if UFP mode is desired)
+- type: strap
+  pin: '29'
+  level: low
+  internal: none
+  why: CC controller enabled (active low), tied to GND as in TI's Figure 7-1
+  cite:
+    page: 4
+    quote: Enable signal for CC controller. Enable is active low.
+- type: strap
+  pin: '12'
+  level: low
+  internal: none
+  why: SuperSpeed mux enabled
+  cite:
+    page: 3
+    quote: L - Normal operation, and
+- type: pull
+  pin: '11'
+  to: up
+  rail: VCC33
+  min: 100k
+  max: 220k
+  why: DIR is open drain and needs a pull-up (200k); the range is our choice
+  cite:
+    page: 3
+    quote: A pull-up resistor (that is, 200K) must be installed for proper operation of the device.
+- type: decoupling
+  pins:
+  - VDD5
+  caps:
+  - value: 100n
+    count: 1
+  - value: 1u
+    count: 1
+  why: 100 nF at VDD5 as in Figure 7-1 (its 100 uF / 150 uF are VCONN / VBUS bulk for a source, not needed in UFP);
+    the 1 uF is our choice
+  unverified: true
+  cite:
+    page: 26
+    quote: Figure 7-1. DRP Application Using HD3SS3220DRP
+- type: decoupling
+  pins:
+  - VCC33
+  caps:
+  - value: 100n
+    count: 1
+  why: the data sheet shows no VCC33 cap; 100 nF at the pin, the LP5907's own 1 uF output cap next to it
+  unverified: true

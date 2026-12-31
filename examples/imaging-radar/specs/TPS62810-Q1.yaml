@@ -1,0 +1,148 @@
+# TI TPS6281x-Q1 data sheet SLVSDU1K: device table (p.3), Table 5-1 pins (p.4), abs max + ROC + thermal (p.5), EC ...
+mpn: TPS62810QWRWYRQ1
+match:
+- TPS62810QWRWYRQ1
+- TPS62810-Q1
+source:
+  file: research/TPS62810-Q1_SLVSDU1.pdf
+  sha256: 329daeb6f833263f4d71f22cf48c5229073812e5c54afc6068bc8fdbb0247b02
+  url: https://www.ti.com/lit/ds/symlink/tps62810-q1.pdf
+  title: 'TI TPS6281x-Q1 data sheet SLVSDU1K: device table (p.3), Table 5-1 pins (p.4), abs max + ROC + thermal (p.5),
+    EC (p.6-8), SS/TR (p.16), FB (p.17), capacitors (p.18), land RWY0009A (p.49)'
+cite:
+  pins:
+    page: 4
+    quote: Table 5-1. Pin Functions
+  abs_max:
+    page: 5
+    quote: VIN –0.3 6.5 V
+  roc:
+    page: 5
+    quote: VIN Supply voltage range 2.75 6 V
+  iout:
+    page: 3
+    quote: TPS62810QWRWYRQ1 4A ON OFF OFF adjustable
+  vref:
+    page: 17
+    quote: The voltage at the FB pin is regulated to 600 mV.
+  vref_tol:
+    page: 8
+    quote: for Adjustable Voltage VIN ≥ VOUT + 1 V PWM mode -1% 1%
+  thermal:
+    page: 5
+    quote: RθJA Junction-to-ambient thermal resistance 71.1 °C/W
+  tj_max:
+    page: 5
+    quote: TJ Operating junction temperature –40 +150 °C
+  tsd:
+    page: 6
+    quote: Rising Junction Temperature 170
+  cout:
+    page: 5
+    quote: COUT Effective output capacitance for 3A and 4A version (1) 27 47 470 µF
+  cout_max:
+    page: 18
+    quote: The maximum capacitance is 470 µF in any of the compensation settings.
+  cin:
+    page: 5
+    quote: CIN Effective input capacitance(1) 5 10 µF
+  cin_nominal:
+    page: 18
+    quote: For most applications, 22 µF nominal is sufficient and recommended.
+  ilim:
+    page: 7
+    quote: ILIMH dc value, for TPS62810; VIN = 3 V to 6 V 4.8 5.6 6.55 A
+  ss_tr:
+    page: 16
+    quote: A capacitor connected from SS/TR to GND is charged with 2.5 µA by an internal current source during soft
+      start until reaching the reference voltage of 0.6 V.
+  ss_current:
+    page: 7
+    quote: ISS/TR SS/TR Pin Source Current 2.1 2.5 2.8 µA
+  fb_divider:
+    page: 17
+    quote: TI recommends to choose resistor values which allow a current of at least 2 µA, meaning the value of R2
+      must not exceed 400 kΩ.
+  pfm_accuracy:
+    page: 8
+    quote: 1 V ≤ VOUT < 1.5 V Co,eff ≥ 47 µF, -1% 2.5%
+  land:
+    page: 49
+    quote: RWY0009A
+kind: buck
+package: VQFN-HR-9 2x3 mm (RWY0009A)
+in: VIN
+fb: FB
+sw: SW
+vref: 0.6
+vref_tol: 0.01
+vin_min: 2.75
+vin_max: 6.0
+iout_max: 4000
+efficiency: 0.82
+theta_ja: 71.1
+tj_max: 150
+tsd: 170
+notes:
+  cout: 'p.5 effective COUT 27 µF min for the 4 A version; p.18 Table 8-1 sets the minimum per compensation setting
+    (1 V <= VOUT < 3.3 V: 32 / 60 / 120 µF); maximum 470 µF in every setting. All effective (tolerance, aging, DC
+    bias).'
+  pfm_accuracy: PFM mode is up to +2.5 % at 1 V; MODE/SYNC is pulled to VIN here (forced PWM), so the +-1 % PWM row
+    applies
+  ilim: high-side current limit 4.8 A min - a start-up into ~310 µF at a 1 ms SS/TR ramp needs ~0.32 A charge current
+    on top of the load
+  efficiency: unverified - estimate, no curve read for these exact operating points
+  tsd: typical only (170 C rising), no guaranteed minimum
+  package_height: RWY0009A 1.0 mm max - above the front-side height limit of this board, so it goes on the back
+pins:
+  '1':
+    name: MODE/SYNC
+    type: input
+    max: 6.0
+    abs_max: 6.5
+    requires: connected
+    note: p.4 low = PFM/PWM, high = forced PWM; 'Do not leave this pin unconnected.'
+  '2':
+    name: VIN
+    type: supply
+    min: 2.75
+    max: 6.0
+    abs_max: 6.5
+    i_max: 0.03
+    note: p.5 ROC 2.75..6 V, abs 6.5; i_max = IQ max (p.6 30 µA), load current is counted by the budget
+  '3':
+    name: SW
+    type: passive
+    note: switch node, abs -0.3..VIN+0.3 (p.5)
+  '4':
+    name: GND
+    type: ground
+  '5':
+    name: FB
+    type: analog
+    abs_max: 4.0
+    note: p.5 FB -0.3..4 V
+  '6':
+    name: SS/TR
+    type: passive
+    abs_max: VIN+0.3
+    note: p.4 capacitor to GND sets the reference ramp; p.16 2.5 µA into C until 0.6 V
+  '7':
+    name: COMP/FSET
+    type: passive
+    abs_max: VIN+0.3
+    requires: connected
+    note: p.4 resistor to GND sets compensation and frequency; 'Do not leave this pin unconnected.'; p.5 RCF 4.5..100
+      k
+  '8':
+    name: EN
+    type: input
+    max: 6.0
+    abs_max: 6.5
+    requires: connected
+    note: p.4 'Do not leave this pin unconnected.'
+  '9':
+    name: PG
+    type: output
+    abs_max: VIN+0.3
+    note: p.4 open drain; 'This pin can be left open or be tied to GND when not used.'

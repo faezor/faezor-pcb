@@ -1,0 +1,26 @@
+mpn: TPS7A2018PDBVR
+match: [TPS7A2018PDBVR, TPS7A2018, TPS7A20-1.8]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 663a9ff5bca608643e711652cba00e7b8bf955c0993a9b86fa108d24d58b8ddc
+  url: "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+  title: "TI SBVS338H (Mar 2020, rev. Jul 2024): 4 Pin Functions (DBV), 5.1 Abs Max, 5.3 Recommended Operating Conditions, 5.4 Thermal Information (DBV), 5.5 Electrical Characteristics"
+kind: ldo
+package: SOT-23-5
+in: IN
+out: OUT
+vout: 1.8
+vout_tol: 0.0222        # 5.5: DBV, VOUT < 2.8 V -> +/-40 mV (VIN >= VOUT+0.3 V, 1..300 mA); 40 mV / 1.8 V
+iout_max: 300           # 5.3 IOUT max, mA
+iq: 0.015               # mA; 5.5 IGND max 15 uA (IOUT = 0, TJ -40..125 C); 2 mA typ at 300 mA
+dropout: 0.205          # V; 5.5 VDO max, DBV, 1.5 V <= VOUT < 2.5 V, IOUT = 300 mA
+tsd: 165                # degC; 5.5 TSD TJ rising, typical only (no min specified)
+theta_ja: 187.1         # 5.4 RthetaJA, DBV (SOT-23-5)
+tj_max: 125             # 5.3 operating TJ max (abs max 150)
+notes:
+  tsd: "datasheet gives typical only (165 rising / 140 falling); no guaranteed minimum"
+pins:
+  "1": {name: IN,  type: supply, min: 1.6, max: 6.0, abs_max: 6.5, note: "5.3 VIN 1.6..6.0; regulation needs VIN >= VOUT+0.3 V (tol spec) / VOUT+VDO; 5.1 abs max 6.5; UVLO rising 1.17..1.59 V (DBV)"}
+  "2": {name: GND, type: ground}
+  "3": {name: EN,  type: input, min: 0, max: 6.0, abs_max: 6.5, requires: connected, note: "5.3 VEN 0..6.0, 5.1 abs 6.5; VEN(HI) >= 0.9 V, VEN(LOW) <= 0.3 V; internal 500k pulldown (floating = off)"}
+  "4": {name: N/C, type: nc, note: "no internal connection (Pin Functions)"}
+  "5": {name: OUT, type: supply_out, abs_max: 6.5, note: "5.1 abs max lesser of 6.5 V or VIN+0.3 V"}

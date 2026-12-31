@@ -1,0 +1,14 @@
+# 1x5 2.54 mm pin header (XFCN PZ254V-11-05P, LCSC C492404). Pin names match
+# the KiCad Connector_Generic:Conn_01x05 symbol (Pin_1..Pin_5). Board-specific
+# rails entering here are declared in boards/<b>/erc.yaml, not in this spec.
+mpn: PZ254V-11-05P
+match: [PZ254V-11-05P, Conn_01x05]
+source: "Generic 1x5 2.54 mm header; no electrical limits used by ERC"
+kind: connector
+package: PinHeader_1x05_P2.54mm_Vertical
+pins:
+  "1": {name: Pin_1, type: passive}
+  "2": {name: Pin_2, type: passive}
+  "3": {name: Pin_3, type: passive}
+  "4": {name: Pin_4, type: passive}
+  "5": {name: Pin_5, type: passive}

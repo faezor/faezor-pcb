@@ -1,0 +1,17 @@
+chip,signal,fpga_pair,p_port,p_ball,n_port,n_ball,board_net_on_p_ball,inverted
+1,LVDS_CLK,IO_L12_15,r1_lvds_clk_p,J19,r1_lvds_clk_n,H19,R1_LVDS_CLK_N,yes
+1,LVDS_D0,IO_L9_15,r1_lvds_d0_p,K21,r1_lvds_d0_n,K22,R1_LVDS_D0_N,yes
+1,LVDS_D1,IO_L21_15,r1_lvds_d1_p,K17,r1_lvds_d1_n,J17,R1_LVDS_D1_P,no
+1,LVDS_FRCLK,IO_L7_15,r1_lvds_frclk_p,J22,r1_lvds_frclk_n,H22,R1_LVDS_FRCLK_N,yes
+2,LVDS_CLK,IO_L13_15,r2_lvds_clk_p,K18,r2_lvds_clk_n,K19,R2_LVDS_CLK_N,yes
+2,LVDS_D0,IO_L6_15,r2_lvds_d0_p,H17,r2_lvds_d0_n,H18,R2_LVDS_D0_P,no
+2,LVDS_D1,IO_L8_15,r2_lvds_d1_p,H20,r2_lvds_d1_n,G20,R2_LVDS_D1_N,yes
+2,LVDS_FRCLK,IO_L4_15,r2_lvds_frclk_p,G17,r2_lvds_frclk_n,G18,R2_LVDS_FRCLK_N,yes
+3,LVDS_CLK,IO_L11_15,r3_lvds_clk_p,J20,r3_lvds_clk_n,J21,R3_LVDS_CLK_N,yes
+3,LVDS_D0,IO_L15_15,r3_lvds_d0_p,N22,r3_lvds_d0_n,M22,R3_LVDS_D0_P,no
+3,LVDS_D1,IO_L23_15,r3_lvds_d1_p,L16,r3_lvds_d1_n,K16,R3_LVDS_D1_P,no
+3,LVDS_FRCLK,IO_L10_15,r3_lvds_frclk_p,M21,r3_lvds_frclk_n,L21,R3_LVDS_FRCLK_N,yes
+4,LVDS_CLK,IO_L14_15,r4_lvds_clk_p,L19,r4_lvds_clk_n,L20,R4_LVDS_CLK_P,no
+4,LVDS_D0,IO_L17_15,r4_lvds_d0_p,N18,r4_lvds_d0_n,N19,R4_LVDS_D0_N,yes
+4,LVDS_D1,IO_L18_15,r4_lvds_d1_p,N20,r4_lvds_d1_n,M20,R4_LVDS_D1_N,yes
+4,LVDS_FRCLK,IO_L16_15,r4_lvds_frclk_p,M18,r4_lvds_frclk_n,L18,R4_LVDS_FRCLK_P,no

@@ -1,0 +1,47 @@
+(footprint "L_CMC_Murata_DLW43MH"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Murata DLW43MH common-mode choke 4.5 x 3.2 mm, land p.7 of its reference specification")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -2.850 0) (layer "F.SilkS") (uuid "c5abf5da-25b2-5100-8acf-e6d6f02dc016") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "L_CMC_Murata_DLW43MH" (at 0 2.850 0) (layer "F.Fab") (uuid "d2398809-49b1-5f1b-8d7d-8311cb2dd4e6") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -2.250 -1.600) (end 2.250 1.600) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "39024ccf-99a9-5d08-8d91-10c843261f5f"))
+	(fp_rect (start -3.200 -1.850) (end 3.200 1.850) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "4b82fff1-d6f0-5d71-aa48-442c851c996e"))
+	(fp_circle (center -3.250 -1.500) (end -3.150 -1.500) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS") (uuid "f324d54b-a84d-58c4-8172-aafd2adfd803"))
+	(pad "1" smd rect (at -2.3500 -0.7000) (size 1.2000 0.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "aa41a36f-9b2a-590d-aa8f-c3392b1e4c5f"))
+	(pad "2" smd rect (at 2.3500 -0.7000) (size 1.2000 0.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "448e1222-8db7-5bc3-92db-54d6cadd8091"))
+	(pad "3" smd rect (at 2.3500 0.7000) (size 1.2000 0.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "b2359651-90c3-53cd-875f-93e35d515126"))
+	(pad "4" smd rect (at -2.3500 0.7000) (size 1.2000 0.7000) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "69f83951-a343-557f-b5eb-f33b9d38195d"))
+	(zone
+		(layers "F.Cu" "In1.Cu")
+		(uuid "41320011-3149-54d8-9e85-4d5c2a6d679c")
+		(name "CMC keepout (TI p.168 / 169)")
+		(hatch edge 0.508)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.254)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.508)
+			(thermal_bridge_width 0.508)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -2.95 -1.6) (xy 2.95 -1.6) (xy 2.95 1.6) (xy -2.95 1.6)
+			)
+		)
+	)
+)

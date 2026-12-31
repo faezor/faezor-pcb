@@ -1,0 +1,41 @@
+# Hubei KENTO KT-0603G green 0603 LED, spec for approval (LCSC C12624)
+mpn: KT-0603G
+match:
+- KT-0603G
+- C12624
+source:
+  file: research/KT-0603G.pdf
+  sha256: 770831ccd4b3ab793a5d4df9fbf8aeaa80170f904de09f4032b09357595872ad
+  url: https://datasheet.lcsc.com/datasheet/pdf/69e84a3abd84e5ab5856c47a2d0334ce.pdf?productCode=C12624
+  title: Hubei KENTO KT-0603G green 0603 LED, spec for approval (LCSC C12624)
+cite:
+  abs_max:
+    page: 3
+    quote: DC Forward Current IF 30 mA
+  vr:
+    page: 3
+    quote: Backward Voltage VR 5 V
+  vf:
+    page: 3
+    quote: VF 2.6 3.1 V IF = 5mA
+kind: led
+package: 0603 (1.6 x 0.8 x 0.6 mm, p.2 drawing)
+vf_min: 2.6
+vf_max: 3.1
+i_max: 30
+notes:
+  polarity: 'The p.2 drawing (graphic only, no text) numbers the ends the other way round from KiCad: its (1) carries
+    ''+'' (anode) and (2) the cathode, with the green cathode mark on the top view at the (2) end. The pins below
+    are the FOOTPRINT''s pads (KiCad LED_SMD:LED_0603_1608Metric: pad 1 = cathode, with the silkscreen cathode mark),
+    so the anode net lands on the anode end. JLC places LEDs by the cathode mark; check D2..D6 orientation in the
+    CPL preview before an order (unverified until then)'
+  use: status LEDs D2..D6 (3.3 V, series resistor sets about 2..5 mA)
+pins:
+  '1':
+    name: K
+    type: passive
+    note: footprint pad 1 = cathode = data sheet end (2)
+  '2':
+    name: A
+    type: passive
+    note: footprint pad 2 = anode = data sheet end (1) '+'

@@ -1,0 +1,27 @@
+mpn: ME6211A18M3G-N
+match: [ME6211A18M3G-N, ME6211A18M3G, ME6211A18]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 23084e9d0d0fd762c7419509ee656856be36f08ffc39f184e22a2acf7cfae5e6
+  url: "https://datasheet.lcsc.com/datasheet/pdf/2079c21a565bb18f68c1d4daad5e823a.pdf?productCode=C236677"
+  title: "Microne ME6211 datasheet V20 (LCSC C236677): p.4 Pin Assignment ME6211AXXG M3 (SOT23-3), p.5 Absolute Maximum Ratings, p.7 Electrical Characteristics ME6211C18 (A and C variants share the 1.8 V table; A = CE tied high internally)"
+kind: ldo
+package: SOT-23-3
+in: VIN
+out: VOUT
+vout: 1.8
+vout_tol: 0.01          # p.7: VOUT(T) x0.99..x1.01 at IOUT = 30 mA, Ta = 25 C only (no over-temperature limit)
+iout_max: 300           # mA; p.7 ME6211C18 IOUTMAX 300 (typ column). NOT 500: 500 mA applies only to the 3.0/3.3 V versions
+iq: 0.06                # mA; p.7 ISS max 60 uA
+dropout: 0.4            # V; p.7 VDIF2 typ 400 mV at 200 mA (no max; no figure at 300 mA)
+theta_ja: 417           # degC/W, unverified - derived from PD = 300 mW (SOT23-3, p.5) assuming TJ 150 C at Ta 25 C
+tj_max: 125             # unverified - p.5 only gives "operating temperature -40..+150"
+notes:
+  iout_max: "unverified - typ column only, no guaranteed minimum; request's 500 mA is the 3.0/3.3 V figure"
+  dropout: "unverified - typ at 200 mA only; expect > 400 mV at 300 mA"
+  theta_ja: "unverified - no thermal resistance in datasheet"
+  tj_max: "unverified - datasheet 'operating temperature range -40..+150 C' is ambiguous; 125 used conservatively"
+  tsd: "no thermal shutdown in datasheet (ME6211 has foldback current limit only)"
+pins:
+  "1": {name: VSS,  type: ground}
+  "2": {name: VOUT, type: supply_out, abs_max: VIN+0.3, note: "p.5 VOUT abs Vss-0.3..VIN+0.3"}
+  "3": {name: VIN,  type: supply, min: 2.0, max: 6.0, abs_max: 6.5, note: "p.1 operating range 1.2..6.0 V, 6.0 max as requested (verified); p.5 abs 6.5; min 2.0 = VOUT + typ dropout at 200 mA (1.2 V is the family minimum)"}

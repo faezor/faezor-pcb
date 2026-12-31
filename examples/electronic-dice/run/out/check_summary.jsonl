@@ -1,0 +1,15 @@
+{"step": "verc (voltage domains, power, thermal)", "ok": true, "status": "VERC_OK (1 warning(s))"}
+{"step": "datasheets + part rules", "ok": true, "status": "SPECCHECK_OK: 5 rule(s) checked"}
+{"step": "netaudit (graph = schematic = pcb)", "ok": true, "status": "NETAUDIT_OK (0 warning(s))"}
+{"step": "KiCad DRC", "ok": true, "status": "DRC_OK"}
+{"step": "holes by shape (slots, oval holes)", "ok": true, "status": "HOLES_OK 27 holes, 4 oval holes / slots: every pair with one of them >= 0.45 mm apart (JLCPCB: Pad Hole-to-Hole Spacing \"0.45mm\"; two vias 0.25), slot and unplated-hole sizes within the rows of JLCPCB"}
+{"step": "current paths (IPC-2221)", "ok": true, "status": "CURRENT_OK: no current_paths in erc.yaml (the Thermal tab asks the agent for them)"}
+{"step": "power loops + decoupling", "ok": true, "status": "LOOPS_OK: 0 error(s), 0 warning(s)"}
+{"step": "placement rules", "ok": true, "status": "PLACE_OK: 0 of 6 placement rules outside limits, 0 review finding(s) (warnings); anchors: run/out/place_anchors.png"}
+{"step": "assembly spacing (JLC's table)", "ok": true, "status": "ASM_OK: 15 pair(s) of parts within 2.0 mm at JLC's spacing or more (least room C4 / U1: 0.78 mm, 0.4 asked); 2 part(s) without a row in the table"}
+{"step": "parts at their pins (netlist anchors)", "ok": true, "status": "ANCHOR_OK: 15 part(s) at the pin they serve"}
+{"step": "JLC CPL emulation", "ok": true, "status": "CPL_OK"}
+{"step": "JLC stock (3 boards)", "ok": true, "status": "STOCK_OK"}
+{"step": "part values (symbol = ordered part)", "ok": true, "status": "VALUE_OK: 6 of 6 lines read (6 by part number, 6 by order number, online)"}
+{"step": "3D models (warning only)", "ok": true, "status": "MODELS3D_OK: all 27 parts with a body have a 3D model"}
+{"step": "render", "ok": true, "status": ""}

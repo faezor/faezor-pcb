@@ -1,0 +1,1059 @@
+# Board facts for the checks (tools/verc.py, currentcheck.py, loopcheck.py, cpl_check.py; docs/part-spec-format.md):
+# rails, loads, the current of every supply path with its source, and each waived finding with its reason.
+ambient_max: 40
+part_spacing: jlc_table
+rails:
+  12V_IN:
+    min: 9.0
+    max: 24.0
+  VIN_F:
+    min: 8.95
+    max: 24.0
+  VIN_12:
+    min: 8.85
+    max: 24.0
+  PDA_VAUX:
+    min: 3.0
+    max: 16.0
+  FT_VD10:
+    min: 0.9
+    max: 1.1
+connector_loads:
+  J10.1:
+    i: 1
+    why: the debug probe's VTREF sense input, ~7 uA; 1 mA budgeted
+overrides:
+  U28:
+    i_H10: 1200
+    i_H12: 300
+    i_AA7: 150
+    i_G19: 100
+    i_A17: 150
+  U34:
+    i_A1: 250
+field_check: run/field_check.sh
+copper:
+  outer_um: 35
+  inner_um: 30
+  plating_um: 18
+current_paths:
+- net: 12V_IN
+  from:
+  - J1
+  to:
+  - F1
+  amps: 4.44
+  rail_v: 8.85
+  drop_mv: 40
+  src: 'tools/verc.py: VIN_12 4438.7 mA, sum of the load peaks at the lowest input 8.85 V'
+- net: VIN_F
+  from:
+  - F1
+  to:
+  - Q1
+  amps: 4.44
+  rail_v: 8.85
+  drop_mv: 40
+  src: 'tools/verc.py: VIN_12 4438.7 mA, sum of the load peaks at the lowest input 8.85 V'
+- net: VIN_12
+  from:
+  - Q1
+  to:
+  - U2
+  - U3
+  amps: 4.44
+  rail_v: 8.85
+  drop_mv: 97
+  src: 'tools/verc.py: VIN_12 4438.7 mA, sum of the load peaks at the lowest input 8.85 V'
+- net: PDA_VAUX
+  from:
+  - J10
+  to:
+  - D7
+  amps: 1.6
+  rail_v: 11.0
+  drop_mv: 220
+  src: the debug probe's supply on J10, 1.5 A in use (1.6 A with the limit's tolerance; the radar at full load 1.1
+    A at 12 V)
+- net: VIN_12
+  from:
+  - D7
+  to:
+  - U2
+  - U3
+  amps: 1.6
+  rail_v: 9.15
+  drop_mv: 97
+  src: the debug probe's supply on J10, 1.5 A in use (1.6 A with the limit's tolerance; the radar at full load 1.1
+    A at 12 V)
+- net: 5V_RF
+  from:
+  - L1
+  to:
+  - U9
+  - U10
+  - U11
+  - U14
+  - U15
+  - U16
+  - U19
+  - U20
+  - U21
+  - U24
+  - U25
+  - U26
+  amps: 5.29
+  rail_v: 5.0
+  drop_mv: 250
+  src: 'tools/verc.py: 5V_RF 5288.4 mA = the twelve radar converters'' input at IWR6843AOP p.31 Table 7-3 peaks, also
+    taken as continuous (Table 7-4 averages stop at 48 % duty)'
+- net: 5V_RF
+  from:
+  - L1
+  to:
+  - U9
+  - U10
+  - U11
+  amps: 1.32
+  rail_v: 5.0
+  drop_mv: 250
+  src: 'one chip: (1.035 V x 2.5 A + 1.2 V x 1.0 A + 1.8 V x 0.85 A) / 0.85 / 5 V, Table 7-3 peaks (p.31)'
+- net: 5V_RF
+  from:
+  - L1
+  to:
+  - U14
+  - U15
+  - U16
+  amps: 1.32
+  rail_v: 5.0
+  drop_mv: 250
+  src: 'one chip: (1.035 V x 2.5 A + 1.2 V x 1.0 A + 1.8 V x 0.85 A) / 0.85 / 5 V, Table 7-3 peaks (p.31)'
+- net: 5V_RF
+  from:
+  - L1
+  to:
+  - U19
+  - U20
+  - U21
+  amps: 1.32
+  rail_v: 5.0
+  drop_mv: 250
+  src: 'one chip: (1.035 V x 2.5 A + 1.2 V x 1.0 A + 1.8 V x 0.85 A) / 0.85 / 5 V, Table 7-3 peaks (p.31)'
+- net: 5V_RF
+  from:
+  - L1
+  to:
+  - U24
+  - U25
+  - U26
+  amps: 1.32
+  rail_v: 5.0
+  drop_mv: 250
+  src: 'one chip: (1.035 V x 2.5 A + 1.2 V x 1.0 A + 1.8 V x 0.85 A) / 0.85 / 5 V, Table 7-3 peaks (p.31)'
+- net: 3V3
+  from:
+  - L2
+  to:
+  - U28
+  - U29
+  - U30
+  - U31
+  - U32
+  - U33
+  - U35
+  - X2
+  amps: 2.04
+  rail_v: 3.3
+  drop_mv: 66
+  src: 'tools/verc.py: 3V3 2231.4 mA (erc.yaml overrides + the specs'' loads; X2 the memory''s 100 MHz oscillator,
+    10 mA budgeted, specs/SiT8008BI.yaml) less the 0.2 A to the radar VIOs'
+- net: 3V3
+  from:
+  - L2
+  to:
+  - FB1
+  - FB2
+  - FB3
+  - FB4
+  amps: 0.2
+  rail_v: 3.3
+  drop_mv: 66
+  src: 4 x VIOIN 50 mA, IWR6843AOP p.31 Table 7-3
+- net: 1V0_FPGA
+  from:
+  - L27
+  to:
+  - U28
+  amps: 1.2
+  rail_v: 1.0
+  drop_mv: 20
+  src: 'erc.yaml overrides U28 i_H10 1200 mA (estimate: AMD gives VCCINT only through XPE; DS181 p.3 Table 5 ICCINTQ
+    155 mA, p.4 Table 6 power-on ICCINTQ + 170 mA); U29 TPS62810QWRWYRQ1 4 A (specs/TPS62810-Q1.yaml: SLVSDU1 p.3
+    ''TPS62810QWRWYRQ1 4A'')'
+- net: 1V35
+  from:
+  - L29
+  sense:
+  - R206
+  to:
+  - U34
+  - U28
+  amps: 0.4
+  rail_v: 1.35
+  drop_mv: 27
+  src: MT41K128M16JT-125 IT:K (2Gb_DDR3L.pdf Rev. N 07/16) p.50 Table 40 (die rev K) IDD7 x16 DDR3L-1600 195 mA max
+    (+7 % IT derating below 0 C = 209 mA, note 5a), budgeted 250 mA with VDDQ; FPGA bank 150 mA (erc.yaml overrides,
+    estimate)
+- net: R1_1V0_L
+  from:
+  - L3
+  sense:
+  - R20
+  to:
+  - L4
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R1_1V0
+  from:
+  - L4
+  to:
+  - U8
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 11.0
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R1_1V2_L
+  from:
+  - L5
+  sense:
+  - R24
+  to:
+  - L6
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R1_1V2
+  from:
+  - L6
+  to:
+  - R33
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R1_V12
+  from:
+  - R33
+  to:
+  - U8
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 10
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R1_1V8_L
+  from:
+  - L7
+  sense:
+  - R28
+  to:
+  - L8
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R1_1V8
+  from:
+  - L8
+  to:
+  - R34
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R1_V18
+  from:
+  - R34
+  to:
+  - U8
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 15
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R1_VIO
+  from:
+  - FB3
+  to:
+  - U8
+  amps: 0.05
+  rail_v: 3.3
+  drop_mv: 30
+  src: 'IWR6843AOP p.31 Table 7-3: VIOIN (3.3 V) 50 mA'
+- net: R2_1V0_L
+  from:
+  - L9
+  sense:
+  - R64
+  to:
+  - L10
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R2_1V0
+  from:
+  - L10
+  to:
+  - U13
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 11.0
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R2_1V2_L
+  from:
+  - L11
+  sense:
+  - R68
+  to:
+  - L12
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R2_1V2
+  from:
+  - L12
+  to:
+  - R77
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R2_V12
+  from:
+  - R77
+  to:
+  - U13
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 10
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R2_1V8_L
+  from:
+  - L13
+  sense:
+  - R72
+  to:
+  - L14
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R2_1V8
+  from:
+  - L14
+  to:
+  - R78
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R2_V18
+  from:
+  - R78
+  to:
+  - U13
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 15
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R2_VIO
+  from:
+  - FB4
+  to:
+  - U13
+  amps: 0.05
+  rail_v: 3.3
+  drop_mv: 30
+  src: 'IWR6843AOP p.31 Table 7-3: VIOIN (3.3 V) 50 mA'
+- net: R3_1V0_L
+  from:
+  - L15
+  sense:
+  - R108
+  to:
+  - L16
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R3_1V0
+  from:
+  - L16
+  to:
+  - U18
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 11.0
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R3_1V2_L
+  from:
+  - L17
+  sense:
+  - R112
+  to:
+  - L18
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R3_1V2
+  from:
+  - L18
+  to:
+  - R121
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R3_V12
+  from:
+  - R121
+  to:
+  - U18
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 10
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R3_1V8_L
+  from:
+  - L19
+  sense:
+  - R116
+  to:
+  - L20
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R3_1V8
+  from:
+  - L20
+  to:
+  - R122
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R3_V18
+  from:
+  - R122
+  to:
+  - U18
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 15
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R3_VIO
+  from:
+  - FB1
+  to:
+  - U18
+  amps: 0.05
+  rail_v: 3.3
+  drop_mv: 30
+  src: 'IWR6843AOP p.31 Table 7-3: VIOIN (3.3 V) 50 mA'
+- net: R4_1V0_L
+  from:
+  - L21
+  sense:
+  - R152
+  to:
+  - L22
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R4_1V0
+  from:
+  - L22
+  to:
+  - U23
+  amps: 2.5
+  rail_v: 1.0
+  drop_mv: 11.0
+  src: 'IWR6843AOP p.31 Table 7-3 note 2: 1-V supply in LDO bypass, peak 2500 mA with 3 TX'
+- net: R4_1V2_L
+  from:
+  - L23
+  sense:
+  - R156
+  to:
+  - L24
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R4_1V2
+  from:
+  - L24
+  to:
+  - R165
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 1.0
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R4_V12
+  from:
+  - R165
+  to:
+  - U23
+  amps: 1.0
+  rail_v: 1.2
+  drop_mv: 10
+  src: 'IWR6843AOP p.31 Table 7-3: VDDIN, VIN_SRAM, VNWA (1.2 V rail) 1000 mA'
+- net: R4_1V8_L
+  from:
+  - L25
+  sense:
+  - R160
+  to:
+  - L26
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R4_1V8
+  from:
+  - L26
+  to:
+  - R166
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 1.5
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R4_V18
+  from:
+  - R166
+  to:
+  - U23
+  amps: 0.85
+  rail_v: 1.8
+  drop_mv: 15
+  src: 'IWR6843AOP p.31 Table 7-3: 1.8 V rail 850 mA'
+- net: R4_VIO
+  from:
+  - FB2
+  to:
+  - U23
+  amps: 0.05
+  rail_v: 3.3
+  drop_mv: 30
+  src: 'IWR6843AOP p.31 Table 7-3: VIOIN (3.3 V) 50 mA'
+supply_chains:
+  chips:
+  - p: R1
+    load: U8
+  - p: R2
+    load: U13
+  - p: R3
+    load: U18
+  - p: R4
+    load: U23
+  series_ohm:
+    SPH201610UR10MT:
+      ohm: 0.022
+      what: 100 nH, DCR max
+      src: Sunlord SPH201610 series table, DCR 0.022 ohm max
+    0412CDMCCDS-R10MC:
+      ohm: 0.0072
+      what: 100 nH, DCR max
+      src: '0412CDMCCDS-R10MC.pdf (sha256 b80be480..., https://datasheet.lcsc.com/datasheet/pdf/ea1f071746a817c0e0bb3c9535c71ad7.pdf?productCode=C2595939)
+        p.2 Electrical Characteristics: "0412CDMCCDS-R10MC R10 0.10±20% 7.2(6.0) 16.5(19.5) 11.5" (D.C.R mOhm Max.(Typ.)
+        at 25 C)'
+    XGL3515-101MEC:
+      ohm: 0.0028
+      what: 100 nH, DCR max (option)
+      src: 'XGL3515-101MEC.pdf (sha256 22b831a9..., https://www.coilcraft.com/getmedia/9eee6894-71d3-43ae-b76c-6def899d1a2c/xgl3515.pdf)
+        p.1 table: "XGL3515-101ME_ 0.10 2.4 2.8 320" (DCR mOhm nom, max)'
+    APS201612MR10F:
+      ohm: 0.006
+      what: 100 nH, DCR max
+      src: 'APS201612MR10F.pdf (sha256 9a0a234a..., JLC C48783276) p.2 table: "APS201612MR10F 0.1 1MHz/1V 6 12 13"
+        (DC Resistance (mOhm) Max., Irms (A) Typ., Isat (A) Typ.)'
+    PA0805FRL470R001L:
+      ohm: 0.00101
+      what: 1 mOhm +1 %
+      src: Yageo PA0805 1 mOhm +-1 % (C6351850)
+    PA0603FRP7W0R001L:
+      ohm: 0.00101
+      what: 1 mOhm +1 % (1.2 / 1.8 V links)
+      src: 'PA0805FRL470R001L.pdf (sha256 3ce7260c..., Yageo PA series) p.5 Table 2: "0603 1/10W 1/5W..." and "1mΩ
+        ≤ R ≤ 20mΩ" at "± 1%(F)"; JLC C20160265'
+    LRE0603-2FR030F5:
+      ohm: 0.0303
+      what: 30 mOhm +1 %
+      src: 'LRE0603-2FR030F5.pdf (sha256 aabe1c39..., Ralec LRE series, JLC C5141278) p.1 part numbering: "0603 F=1/3W
+        R0025 = 2.5 mΩ F=± 1.0%" (R030 = 30 mOhm, F = +-1 %)'
+  rails:
+  - name: '{p} 1.0 V'
+    first: '{p}_1V0_L'
+    v_min: 0.95
+    v_max: 1.05
+    pass_amps: 2.0
+    pass_src: 'one transmitter on the board sends at a time; IWR6843AOP p.31 Table 7-3: "VIN_13RF1, VIN_13RF2... (or
+      1V rail in LDO Bypass mode), when only 2 transmitters are used. 2000 mA" (the 2500 mA of note 2 is 3 transmitters
+      at once)'
+    window: 'IWR6843AOP p.28 (7.4 Recommended Operating Conditions): "VIN_13RF2 (1-V Internal LDO bypass mode) 0.95
+      1 1.05 V" (same row for VIN_13RF1). VOUT_PA fed from the 1-V supply (p.31 Table 7-3 note 2) is taken to the
+      same window - TI gives no separate row: unverified'
+  - name: '{p} 1.2 V'
+    first: '{p}_1V2_L'
+    v_min: 1.14
+    v_max: 1.32
+    top_gap: 0.02
+    window: 'IWR6843AOP p.28 (7.4): "VDDIN 1.2 V digital power supply 1.14 1.2 1.32 V" (VIN_SRAM, VNWA the same)'
+  - name: '{p} 1.8 V'
+    first: '{p}_1V8_L'
+    v_min: 1.71
+    v_max: 1.9
+    top_gap: 0.02
+    window: 'IWR6843AOP p.28 (7.4): "VIN_18VCO 1.8V RF VCO supply 1.71 1.8 1.9 V" (VIN18BB, VIN_18CLK, VIOIN_18, VIOIN_18DIFF
+      the same)'
+  others:
+  - name: 1V35 at U34
+    first: 1V35
+    load: U34
+    placed: report
+    v_min: 1.283
+    v_max: 1.45
+    pass_amps: 0.4
+    window: 'MT41K128M16JT-125 IT:K (Rev. N 07/16) p.1: "VDD = V DDQ = 1.35V (1.283–1.45V)" (specs/MT41K128M16JT-125K.yaml)'
+  - name: 1V35 at U28 bank 34
+    first: 1V35
+    load: U28
+    placed: report
+    v_min: 1.14
+    v_max: 3.465
+    pass_amps: 0.4
+    window: 'DS181 p.2: "Supply voltage for HR I/O banks 1.14 – 3.465 V" (specs/XC7A100T-2FGG484I.yaml); UG471 gives
+      SSTL135 only as "VCCO = 1.35V", no window of its own - U34''s DDR3L window binds the rail'
+waive:
+- id: PLACE:C498:L3
+  why: 'layout block r1-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L3:U9
+  why: 'layout block r1-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C49:L5
+  why: 'layout block r1-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C50:L5
+  why: 'layout block r1-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L5:U10
+  why: 'layout block r1-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C55:L7
+  why: 'layout block r1-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C56:L7
+  why: 'layout block r1-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L7:U11
+  why: 'layout block r1-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C500:L10
+  why: 'layout block r2-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C500:L9
+  why: 'layout block r2-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L10:R74
+  why: 'layout block r2-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L10:R75
+  why: 'layout block r2-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L9:U14
+  why: 'layout block r2-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C126:L11
+  why: 'layout block r2-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C127:L11
+  why: 'layout block r2-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L11:U15
+  why: 'layout block r2-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C132:L13
+  why: 'layout block r2-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C133:L13
+  why: 'layout block r2-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L13:U16
+  why: 'layout block r2-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C502:L15
+  why: 'layout block r3-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L15:U19
+  why: 'layout block r3-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C203:L17
+  why: 'layout block r3-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C204:L17
+  why: 'layout block r3-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L17:U20
+  why: 'layout block r3-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C209:L19
+  why: 'layout block r3-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C210:L19
+  why: 'layout block r3-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L19:U21
+  why: 'layout block r3-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C504:L21
+  why: 'layout block r4-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L21:U24
+  why: 'layout block r4-1v0: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C280:L23
+  why: 'layout block r4-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C281:L23
+  why: 'layout block r4-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L23:U25
+  why: 'layout block r4-1v2: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C286:L25
+  why: 'layout block r4-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:C287:L25
+  why: 'layout block r4-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: PLACE:L25:U26
+  why: 'layout block r4-1v8: placed inside each other''s courtyard by hand, the pads clear'
+- id: THERMAL:U8
+  why: 'average 1.75 W (DS Table 7-4), not 5.5 W of peak ratings; needs its stick-on heat sink HSB01-080808: Tj about
+    80 C at 25 C, 95 C at 40 C ambient with it, about 145 C at 40 C without'
+- id: THERMAL:U13
+  why: 'average 1.75 W (DS Table 7-4), not 5.5 W of peak ratings; needs its stick-on heat sink HSB01-080808: Tj about
+    80 C at 25 C, 95 C at 40 C ambient with it, about 145 C at 40 C without'
+- id: THERMAL:U18
+  why: 'average 1.75 W (DS Table 7-4), not 5.5 W of peak ratings; needs its stick-on heat sink HSB01-080808: Tj about
+    80 C at 25 C, 95 C at 40 C ambient with it, about 145 C at 40 C without'
+- id: THERMAL:U23
+  why: 'average 1.75 W (DS Table 7-4), not 5.5 W of peak ratings; needs its stick-on heat sink HSB01-080808: Tj about
+    80 C at 25 C, 95 C at 40 C ambient with it, about 145 C at 40 C without'
+- id: THERMAL:U2
+  why: verc uses the sum of peak ratings (5.2 A); average load about 1.7 A -> Tj about 108 C at 40 C ambient
+- id: REG_HEADROOM:U2
+  why: 5.2 A is the sum of all 12 radar bucks' peak input currents at once; the 6 A rating still covers it
+- id: REG_HEADROOM:U9
+  why: 2.5 A = IWR 1.0 V peak with 3 TX (DS p.31 note 2), within the TPS62810-Q1's 4 A rating
+- id: REG_HEADROOM:U14
+  why: 2.5 A = IWR 1.0 V peak with 3 TX (DS p.31 note 2), within the TPS62810-Q1's 4 A rating
+- id: REG_HEADROOM:U19
+  why: 2.5 A = IWR 1.0 V peak with 3 TX (DS p.31 note 2), within the TPS62810-Q1's 4 A rating
+- id: REG_HEADROOM:U24
+  why: 2.5 A = IWR 1.0 V peak with 3 TX (DS p.31 note 2), within the TPS62810-Q1's 4 A rating
+- id: OUTPUT_CONFLICT:U9
+  why: open-drain PG outputs wired-AND on R1_NRESET (one pull-up)
+- id: OUTPUT_CONFLICT:U10
+  why: open-drain PG outputs wired-AND on R1_NRESET (one pull-up)
+- id: OUTPUT_CONFLICT:U14
+  why: open-drain PG outputs wired-AND on R2_NRESET (one pull-up)
+- id: OUTPUT_CONFLICT:U19
+  why: open-drain PG outputs wired-AND on R3_NRESET (one pull-up)
+- id: OUTPUT_CONFLICT:U24
+  why: open-drain PG outputs wired-AND on R4_NRESET (one pull-up)
+- id: INPUT_MAX:U34.H1
+  why: 'ratiometric 1k/1k divider: VREFDQ = 0.495..0.505 x VDD, limit 0.51 x VDD'
+- id: INPUT_MAX:U34.M8
+  why: 'ratiometric 1k/1k divider: VREFCA = 0.495..0.505 x VDD, limit 0.51 x VDD'
+- id: STRAP:U8
+  why: FPGA balls are high-Z without pull-ups during configuration (PUDC_B high); gateware keeps them inputs; flashing
+    mode is set by the gateware (J10's channels)
+- id: STRAP:U13
+  why: FPGA balls are high-Z without pull-ups during configuration (PUDC_B high); gateware keeps them inputs; flashing
+    mode is set by the gateware (J10's channels)
+- id: STRAP:U18
+  why: FPGA balls are high-Z without pull-ups during configuration (PUDC_B high); gateware keeps them inputs; flashing
+    mode is set by the gateware (J10's channels)
+- id: STRAP:U23
+  why: FPGA balls are high-Z without pull-ups during configuration (PUDC_B high); gateware keeps them inputs; flashing
+    mode is set by the gateware (J10's channels)
+- id: STRAP:U35
+  why: GPIO0/1 pulled low for 245 sync FIFO mode; the FPGA balls are high-Z without pull-ups during configuration
+    (PUDC_B high) and the gateware keeps them inputs
+- id: SUPPLY_RANGE:U8.J16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.J17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.J18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.H16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.H17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.H18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.G16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.G17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U8.G18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.J16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.J17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.J18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.H16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.H17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.H18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.G16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.G17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U13.G18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.J16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.J17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.J18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.H16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.H17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.H18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.G16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.G17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U18.G18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.J16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.J17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.J18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.H16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.H17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.H18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.G16
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.G17
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: SUPPLY_RANGE:U23.G18
+  why: '1V0 set 1.0286 V with 0.1 % divider (21.5k / 30.1k): 1.0175..1.0397 V at no load, >= 0.965 V at the balls
+    at 2.0 A after the feed'
+- id: ANCHOR:C368
+  why: '1V0_FPGA bulk 220u 7343, 20.6 mm: AMD UG483 p.24 ''Bulk capacitors can be placed almost anywhere on the PCB,
+    but the best placement is as close as possible to the FPGA.'' Nearest free spot on the U29 -> FPGA path (above
+    U28''s upper-left corner); the BGA field and its back (ball decoupling) leave no closer room'
+- id: ANCHOR:C383
+  why: '1V0_FPGA bulk 47u 1210, 14.7 mm: UG483 p.24 as C368; beside C368 on the U29 -> FPGA path'
+- id: ANCHOR:C177
+  why: R2_V18 10u rail cap, 5.66 mm from ball V11 (limit 10 mm); anchor A12 is across the 180-deg-turned BGA
+- id: ANCHOR:C180
+  why: R2_V18 10u rail cap, 8.26 mm from ball V11 (limit 10 mm); anchor C15 is across the 180-deg-turned BGA
+- id: ANCHOR:C331
+  why: R4_V18 10u rail cap, 5.63 mm from ball V11 (limit 10 mm); anchor A12 is across the 180-deg-turned BGA
+- id: LOOPS:DECOUPLING:U23.B1
+  why: 'VIOIN_18 (R4_V18): nearest cap C332 (220n) 7.61 mm, the group''s 10u C328 farther (9.35 mm from F1) - TI''s
+    EVM: its 10u C59 7.40 mm from B1 (PROC091F). No legal place nearer: under chip 4''s field the back stays free
+    over every ball via, the leaf''s edge, the pedestal.'
+- id: ANCHOR:C308
+  why: '10u R4_1V0 of U23.H16''s ball group, 19.8 mm from H16 on chip 4''s wing top. No free place nearer: under chip
+    4''s field the back stays free over every ball via'
+- id: LOOPS:DECOUPLING:U23.F1
+  why: 'VIOIN_18 (R4_V18): nearest cap C332 (220n) 7.87 mm, the 10u C328 9.35 mm (reach 8.4) - TI''s EVM: C59 4.55
+    mm from F1. No legal place nearer, as U23.B1 (the ball keep, the leaf''s edge, the pedestal).'
+- id: ANCHOR:C334
+  why: R4_V18 10u rail cap, 5.89 mm from ball V11 (limit 10 mm); anchor C15 is across the 180-deg-turned BGA
+- id: DECOUPLING:U28.VCCINT
+  why: C368 is 220 uF 10 V polymer (T520D227M010ATE025, C116743, ESR 25 mOhm max inside UG483 Table 2-5's 5-40 mOhm)
+    instead of UG483's 330 uF so 1V0_FPGA stays below TPS62810-Q1's 470 uF max (SLVSDU1K p.5/12/18) at every tolerance
+    corner (343.9 uF nominal, 412.2 uF raw +tol, 388-398 uF eff +20 %, 247-266 uF min >> 32 uF comp-1 floor); shared
+    VCCINT + VCCBRAM rail holds 311 uF bulk (220 + 47 + 2x22 uF) + 32.9 uF ceramic for a 1.2 A budgeted load behind
+    a 2.23 MHz converter
+- id: DECOUPLING:U28.VCCBRAM
+  why: VCCBRAM shares 1V0_FPGA with VCCINT (DS181 p.3 note 3); UG483's 100 uF is a 47u 1210 (C383, 10 V X5R) alongside
+    C368 220 uF polymer so the rail stays inside TPS62810-Q1's 470 uF at every corner (343.9 uF nominal, 412.2 uF
+    raw +tol, 388-398 uF eff +20 %)
+- id: ANCHOR:C392
+  why: 'U28 back, 2.19 mm (limit 1.85): the 4.7u C387 of the same balls sits nearer between the 1.0 mm-pitch ball
+    vias'
+- id: ANCHOR:C393
+  why: 'U28 back, 2.19 mm (limit 1.85): the 4.7u C387 of the same balls sits nearer between the ball vias'
+- id: ANCHOR:C394
+  why: 'U28 back, 2.19 mm (limit 1.85): the 4.7u C388 of the same balls sits nearer between the ball vias'
+- id: ANCHOR:C395
+  why: 'U28 back, 3.4 mm (limit 0.85): C371 / C369 of the same rail take the ball-via spots nearer K10 (one 0402 per
+    via pair at 1.0 mm pitch)'
+- id: ANCHOR:C412
+  why: 'U28 back, 1.94 mm (limit 1.85, 0.09 over): C391 sits nearer between the ball vias'
+- id: ANCHOR:C459
+  why: 'U35 (FT601Q, 0.4 mm-pitch QFN) keeps a 0.6 mm escape lane round its courtyard: 1.26 mm is the nearest any
+    cap gets'
+- id: ANCHOR:C467
+  why: 'U35 escape lane 0.6 mm: 1.26 mm is the nearest any cap gets'
+- id: ANCHOR:C470
+  why: 'U35 escape lane 0.6 mm: 1.26 mm is the nearest any cap gets'
+- id: ANCHOR:C477
+  why: 'U35 escape lane 0.6 mm: 1.26 mm is the nearest any cap gets'
+- id: ANCHOR:C460
+  why: 'U35.2, 2.45 mm: second cap of the pin, behind C459 (1.26 mm, escape lane)'
+- id: ANCHOR:C466
+  why: 'U35.3 FT_VD10, 2.77 mm: escape lane (1.26 mm minimum); the rest is the build''s nearest free spot after the
+    edge''s other U35 caps (not traced cap by cap)'
+- id: ANCHOR:C476
+  why: 'U35.68, 2.23 mm: escape lane (1.26 mm minimum); the rest is the build''s nearest free spot after the edge''s
+    other U35 caps (not traced cap by cap)'
+- id: ANCHOR:C478
+  why: 'U35.24, 2.26 mm: escape lane (1.26 mm minimum); the rest is the build''s nearest free spot after the edge''s
+    other U35 caps (not traced cap by cap)'
+- id: ANCHOR:C481
+  why: 'U35.20, 2.51 mm: second cap of the pin, behind C477 (1.26 mm)'
+- id: ANCHOR:C482
+  why: 'U35.24, 2.97 mm: second cap of the pin, behind C478; C477 lies between'
+- id: ANCHOR:C483
+  why: '27p load cap of crystal Y1 on FT_XI: its place is set by the crystal loop (at Y1), not a decoupling distance;
+    C478 lies between it and the pin'
+- id: ANCHOR:C484
+  why: '27p load cap of crystal Y1 on FT_XO: placed at Y1 (crystal loop), not a decoupling distance'
+- id: ANCHOR:C347
+  why: 'U29 pin 1 (SOT-583), 1.04 mm (limit 0.85): abut'
+- id: ANCHOR:C353
+  why: 'U30 pin 1 (SOT-583), 1.04 mm: abut'
+- id: ANCHOR:C358
+  why: 'U31 pin 1 (SOT-583), 1.04 mm: abut'
+- id: ANCHOR:C363
+  why: 'U32 pin 1 (SOT-583), 1.04 mm: abut'
+- id: ANCHOR:C129
+  why: 'U16 pin 1 (SOT-583), 1.04 mm: abut'
+- id: ANCHOR:C3
+  why: 'U1.4, 1.14 mm (limit 0.85): abut'
+- id: ANCHOR:C38
+  why: 'U7.5, 1.14 mm: abut'
+- id: ANCHOR:C114
+  why: 'U12.8, 1.14 mm: abut'
+- id: ANCHOR:C31
+  why: 'X1.4, 0.94 mm (0.09 over): abut'
+- id: ANCHOR:C12
+  why: 'U2.1 (LM61460 VIN), 2.0 mm (limit 1.85, 0.15 over): the pin''s other input caps sit nearer'
+- id: ANCHOR:C22
+  why: 'U3.1 (LM61460 VIN), 2.0 mm (0.15 over): the pin''s other input caps sit nearer'
+- id: ANCHOR:C40
+  why: 'U9.1 VIN, 2.54 mm (limit 1.85): the 10u C41 of the same pin sits nearer (1.45 mm)'
+- id: ANCHOR:C124
+  why: 'U15.1 VIN, 2.54 mm: the 10u C125 of the same pin sits nearer (1.26 mm)'
+- id: CPL:U2
+  why: our pads follow TI's land pattern, JLC draws the four L-shaped pads as rectangles, the ten plain pads agree
+    within 0.03 mm
+- id: CPL:U3
+  why: our pads follow TI's land pattern, JLC draws the four L-shaped pads as rectangles, the ten plain pads agree
+    within 0.03 mm
+- id: CPL:R30
+  why: both JLC centres on our pads
+- id: CPL:R31
+  why: as R30
+- id: CPL:R74
+  why: as R30
+- id: CPL:R75
+  why: as R30
+- id: CPL:R76
+  why: as R30
+- id: CPL:R118
+  why: as R30
+- id: CPL:R119
+  why: as R30
+- id: CPL:R162
+  why: as R30
+- id: CPL:R163
+  why: as R30
+- id: CPL:R33
+  why: as R30 (1.2 V / 1.8 V link shunt, same PA0805 part and footprint, at 90 deg)
+- id: CPL:R34
+  why: as R33
+- id: CPL:R77
+  why: as R33
+- id: CPL:R78
+  why: as R33
+- id: CPL:R121
+  why: as R33
+- id: CPL:R122
+  why: as R33
+- id: CPL:R165
+  why: as R33
+- id: CPL:R166
+  why: as R33
+- id: CPL:R20
+  why: 'RT0402BRD0721K8L C852637 (21.8k 0.1 %, 1V0 divider): EasyEDA has no footprint for this code; a plain 0402
+    resistor on the board''s R_0402_1005Metric, the land pattern every other 0402 here passes with'
+- id: CPL:R64
+  why: as R20
+- id: CPL:R108
+  why: as R20
+- id: CPL:R152
+  why: as R20
+- id: CPL:J10
+  why: 'FTSH-112-01-L-DV-K-P-TR C21081339: EasyEDA has no footprint (API 404 ''Component not found'', 2026-12-09)
+    - no JLC geometry to compare; J10''s turn (key slot on the odd-pin row, west; pin 1 north) to be checked in JLC''s
+    preview'
+- id: CPL:R32
+  why: 'as R76 (PA shunt PA0805FRL470R001L, same part and footprint): offset (0.00, 0.00), JLC''s pad rows 0.15 mm
+    further in, both JLC centres on our pads; R164 (same part at 180 deg) passes as LANDPATTERN, at 90 / 270 deg the
+    0.150 mm lands on the 0.15 mm tolerance'
+- id: CPL:R120
+  why: as R32
+- id: CPL:L4
+  why: 'APS201612MR10F C48783276 (1V0 second-stage coil): EasyEDA has no footprint for this code; our land is the
+    datasheet''s (APS201612MR10F.pdf p.1: a 0.5, b 2.1, c 1.7), two-pad and not polarised. Check the part in JLC''s
+    placement preview at order time'
+- id: CPL:L10
+  why: as L4
+- id: CPL:L16
+  why: as L4
+- id: CPL:L22
+  why: as L4
+- id: CPL:L31
+  why: 'DLW43MH201XK2L C123086: our land is Murata''s (dlw43mh201xk2l.pdf p.7: 3.5 / 5.9, 0.7 / 2.1 -> pads 1.2 x
+    0.7 at +-2.35, +-0.70); JLC FILTER-SMD_4P-L4.5-W3.2-BL_DLW43MH201XK2L has pads 1.2 x 1.5 at +-1.95, +-1.05 (2.7
+    inner, 3.6 outer: both outside p.7) numbered as our y-mirror. Same long axis (X) at rot 0, windings along X on
+    both (1-2, 4-3); the part is unmarked and symmetric (p.1 ''No Marking''), so 0 / 180 / mirror all give windings
+    1-2 and 4-3 with both dots on one end - only a 90 deg turn (p.5 11.1) is wrong and nothing gives one. Check the
+    long axis in JLC''s preview'
+- id: CPL:Y2
+  why: 'K3A250001810 C18209076: EasyEDA has no footprint for this code (easyeda2kicad 1.0.1, 2026-12-10: ''Failed
+    to fetch data from EasyEDA API for part C18209076'') - no JLC geometry to compare. Same maker, package and KiCad
+    footprint as Y1 (K3A300001810 C19076765), whose JLC CRYSTAL-SMD_4P-L3.2-W2.5-BL_1 has KiCad''s numbering and passes
+    at 90 deg. Crystal diagonal: k3a250001810.pdf p.2 top view numbers #1 TL clockwise with the crystal on #2 (TR)
+    / #4 (BL) = KiCad pads 3 / 1 (PHY_XO / PHY_XTAL1); 180 deg keeps the diagonal. Check Y2''s long axis along board
+    Y (rot 90) in JLC''s preview'

@@ -1,0 +1,2 @@
+- {match: "SOT-23-[56]$", deg: 270, why: "JLC's SOT-23-5 footprint is rotated against KiCad's (usb-uart: cpl_check)"}
+- {match: "TSSOP-20_4.4x6.5mm", deg: 270, why: "cpl_check ROTATED U1: JLC's TSSOP-20 fits at +270 deg"}

@@ -1,0 +1,33 @@
+# Workbench-wide 3D-model stand-ins (tools/models3d.py apply; release.sh runs it before the renders and the GLB).
+# KiCad's footprint library names models that KiCad never shipped: in 10.0.6, 7,324 of the 14,838 footprints that name
+# a model (49 %) point to a missing file (upstream kicad-packages3D 10.0.6 lacks them too). For common JLC parts this
+# maps the footprint to an existing KiCad model of the same body at zero offset / rotation. It is set only where the
+# footprint's own model file is missing, and a board's own run/models3d.yaml wins. Visual stand-ins only - the order
+# files never depend on them.
+# Checked 2026-10-09 in the KiCad 10.0.6 job image with tools/model_fit.py <Lib:Footprint> <model> (re-run it for a
+# new entry): the footprint alone on a scratch board with the stand-in, exported to GLB by kicad-cli, terminals found
+# by colour and matched to pads / drills, body outline against F.Fab. "lat" = worst terminal offset across its pad
+# (holes: from the drill centre; model_fit's "off"), "past" = how far a terminal reaches beyond its pad ("over").
+# Every native model on its own footprint measured lat 0.000.
+# Not mapped, because no KiCad model fits or looks right: SOT-523 (SOT-323 is 25 % too big), SOT-223-5 / -6 /
+# -6_TabPin3 (KiCad has only 3-lead SOT-223 and SOT-223-8), SOT-89-5 (SOT-89-3 leaves pads empty), JST PH SMD (no
+# model; the through-hole PH would put pins where there are no holes), WS2812B-2020 (no 2020 LED model). For those,
+# tools/jlc3d.py fetches JLC's own model per part (EasyEDA, by LCSC code), places it by the JLC-to-KiCad pad match and
+# checks it with model_fit.py (release.sh runs it after this map; checked 2026-10-09: SOT-523, SOT-223-5 / -6,
+# SOT-89-5, WS2812B-2020, JST PH S2B / B4B SMD all set, see docs/release.md).
+# LICENCE: JLC's models are not shipped in this map. Inside board files they are approved by the owner for prototypes
+# only - ask JLC before production use (docs/release.md).
+# Format: <footprint name>: <model path> [offset=x,y,z] [rotate=x,y,z]  # evidence   (tools/set_models.py)
+
+# USB-C receptacles: the GCT USB4105 (16 pins) / USB4125 (6 pins) bodies
+USB_C_Receptacle_HRO_TYPE-C-31-M-12: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step  # JLC C165948; 16 SMD feet lat 0.050 (power pins +-3.20 vs pads +-3.25), past 0.013; shell legs 0.025 from slot centres, pegs 0.005; rear shell root 0.065 past the 1.6 mm SH pad; body 8.94x7.78 vs fab 9.04x7.40
+USB_C_Receptacle_HRO_TYPE-C-31-M-17: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal.step  # 6 SMD feet lat 0.000 past 0.000; 4 shell legs centred in their slots; body 8.94x6.90 vs fab 9.04x6.90
+USB_C_Receptacle_XKB_U262-16XN-4BVC11: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step  # 16 SMD feet lat 0.000 past 0.000; shell legs / pegs 0.000 in their holes; rear shell root 0.09 past the 1.6 mm SH pad; body 8.94x7.78 vs fab 9.04x7.45
+USB_C_Receptacle_HCTL_HC-TYPE-C-16P-01A: ${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step  # same pads / holes as the XKB U262: lat 0.000 past 0.000, holes 0.000; body 8.94x7.78 vs fab 9.04x7.45
+
+# tactile switch: Alps SKQG 5.2x5.2x1.5 for the XKB TS-1187A 5.1x5.1x1.5 (JLC C318884)
+SW_Push_1P1T_XKB_TS-1187A: ${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_SKQG_WithStem.step  # 4 feet lat 0.025 past 0.000; 6.00x5.20 over the legs vs fab 6.60x5.20; symmetric part
+
+# 3.2 x 2.5 mm ceramic-lid oscillator: the 3225 crystal body (0.64 mm tall; the ASE is up to 1.2 mm)
+Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm: ${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step  # body 3.20x2.50 centred vs fab 3.30x2.60; terminals under the body
+Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm_HandSoldering: ${KICAD10_3DMODEL_DIR}/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step  # same body position; only the pads are longer

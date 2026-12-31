@@ -1,0 +1,14 @@
+mpn: PZ254V-11-08P
+match: [PZ254V-11-08P, C492407]
+source: "Generic 1x8 2.54 mm pin header (XFCN PZ254V-11-08P, LCSC C492407); no electrical limits used by ERC"
+kind: connector
+package: PinHeader_1x08_P2.54mm_Vertical
+pins:
+  "1": {name: GND, type: passive}
+  "2": {name: 5V, type: passive}
+  "3": {name: 3V3, type: passive}
+  "4": {name: TXD, type: passive}
+  "5": {name: RXD, type: passive}
+  "6": {name: DTR, type: passive}
+  "7": {name: RTS, type: passive}
+  "8": {name: CTS, type: passive}

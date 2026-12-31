@@ -1,0 +1,119 @@
+# Shenzhen Jushuo AFC01-S**FCA-00 specification for approval (2024-05-18, 10 pages): p.1 cover, p.2 customer drawi...
+mpn: AFC01-S24FCA-00
+match:
+- AFC01-S24FCA-00
+source:
+  file: research/AFC01-S24FCA-00.pdf
+  sha256: 3941136ecac7f22b981fc01aa13d3faeb2935dae478be864ec5c934ae18154a3
+  url: https://datasheet.lcsc.com/datasheet/pdf/97e3ba016a78286ffa6cfbc591e2beb6.pdf?productCode=C262669
+  title: 'Shenzhen Jushuo AFC01-S**FCA-00 specification for approval (2024-05-18, 10 pages): p.1 cover, p.2 customer
+    drawing (an image), p.4 - 7 product specification'
+cite:
+  description:
+    page: 1
+    quote: FPC连接器 0.5mm间距翻盖下接H2.0
+  part_no:
+    page: 1
+    quote: AFC01-S**FCA-00 （批货推荐卷装）
+  scope:
+    page: 4
+    quote: This specification covers the 0.5mm pitch FPC/FFC connectors（series
+  current:
+    page: 4
+    quote: 0.5A Rated Current(MAX)
+  temp:
+    page: 4
+    quote: -45℃ ～ +85℃
+kind: connector
+package: 24 pos 0.5 mm FPC, 0.3 mm flex, bottom contact, flip lock, SMD right angle, H 2.0
+notes:
+  contact_side: 'BOTTOM contact. p.1''s description "翻盖下接" = flip cover, lower contact; p.2''s part number key: "CONTACTS
+    TYPE F:Lower H:Double Lower" - AFC01-S24 F CA-00 is F, Lower. The flex goes in with its contacts towards the board.'
+  pin1_end: 'p.2 top view and land pattern, drawn with the solder tails UP: "Circuit 1" is the LEFT-most terminal
+    / pad.'
+  pin_order: '''s rule: on the top side, standing at the connector and looking along the flex towards the camera,
+    module pin 1 is on the LEFT. Looking along +y (out of the slot) the left is +x - Circuit 24''s end. So module
+    pin k sits on Circuit 25 - k for this part in any turn on the top side (AI-Thinker''s connector counts the same
+    way). J11 at the bottom edge, slot south - module pin 1 the east-most pad. The build checks it on the placed board
+    (CAM_PINORDER_OK).'
+  current: '0.5 A per contact (p.4): the camera''s supplies are tens of mA (DOVDD / AVDD) and up to 125 mA (DVDD,
+    OV5640 table 8-3) on one contact each.'
+pins:
+  '1':
+    name: '1'
+    type: passive
+  '2':
+    name: '2'
+    type: passive
+  '3':
+    name: '3'
+    type: passive
+  '4':
+    name: '4'
+    type: passive
+  '5':
+    name: '5'
+    type: passive
+  '6':
+    name: '6'
+    type: passive
+  '7':
+    name: '7'
+    type: passive
+  '8':
+    name: '8'
+    type: passive
+  '9':
+    name: '9'
+    type: passive
+  '10':
+    name: '10'
+    type: passive
+  '11':
+    name: '11'
+    type: passive
+  '12':
+    name: '12'
+    type: passive
+  '13':
+    name: '13'
+    type: passive
+  '14':
+    name: '14'
+    type: passive
+  '15':
+    name: '15'
+    type: passive
+  '16':
+    name: '16'
+    type: passive
+  '17':
+    name: '17'
+    type: passive
+  '18':
+    name: '18'
+    type: passive
+  '19':
+    name: '19'
+    type: passive
+  '20':
+    name: '20'
+    type: passive
+  '21':
+    name: '21'
+    type: passive
+  '22':
+    name: '22'
+    type: passive
+  '23':
+    name: '23'
+    type: passive
+  '24':
+    name: '24'
+    type: passive
+  MP1:
+    name: MP
+    type: passive
+  MP2:
+    name: MP
+    type: passive

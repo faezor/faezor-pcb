@@ -1,0 +1,91 @@
+# TI TPDxE05U06 1/4/6-channel ESD protection for SuperSpeed (SLVSBO7O, Aug 2024): DQA pin-out (p.4), recommended o...
+mpn: TPD4E05U06DQAR
+match:
+- TPD4E05U06DQAR
+- TPD4E05U06
+source:
+  file: research/tpd4e05u06.pdf
+  sha256: 798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8
+  url: https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf
+  title: 'TI TPDxE05U06 1/4/6-channel ESD protection for SuperSpeed (SLVSBO7O, Aug 2024): DQA pin-out (p.4), recommended
+    operating conditions (p.6), electrical characteristics (p.7)'
+cite:
+  pins:
+    page: 4
+    quote: Figure 4-3. DQA Package 10-Pin USON (Top View)
+  vio:
+    page: 6
+    quote: VIO Input pin voltage 0 5.5 V
+  vrwm:
+    page: 7
+    quote: VRWM Reverse stand-off voltage IIO < 10 µA 5.5 V
+  vbr:
+    page: 7
+    quote: VBR Break-down voltage IIO = 1 mA 6.5 8.5 V
+  cap:
+    page: 1
+    quote: IO capacitance 0.42pF to 0.5pF (typical)
+  place:
+    page: 4
+    quote: Place as close to the connector as possible.
+  straight:
+    page: 4
+    quote: Not connected; Used for optional straight-through routing. Can be left floating or grounded
+kind: tvs
+package: USON-10 (DQA) 2.5 x 1.0 mm, 0.5 mm pitch
+vrwm: 5.5
+vbr:
+- 6.5
+- 8.5
+notes:
+  use: 'ESD on the USB-C receptacle: two parts for the 4 SuperSpeed pairs (TX1, RX1, TX2, RX2), a third for D+/D-
+    and CC1/CC2, each next to the receptacle (p.4)'
+  routing: 'the D lines pass under the part (pins 6, 7, 9, 10 are "Not connected; Used for optional straight-through
+    routing. Can be left floating or grounded", p.4): the pair runs pad to pad without a stub. on U38 / U39 the lane''s
+    net is on the protected pin and on the pin opposite it (1 <-> 10, 2 <-> 9, 4 <-> 7, 5 <-> 6 - the DQA pin-out
+    p.4), joined under the body by the build; U40 leaves them open. Named *_T after the pin they face (they are not
+    connected inside, p.4), type passive so a net on them is no ERC finding.'
+  cc: 'CC1/CC2 stay below 5.5 V: this board is a UFP (sink) and never sources VCONN'
+pins:
+  '1':
+    name: D1+
+    type: bus
+    note: protected line, 0-5.5 V (p.6)
+  '2':
+    name: D1-
+    type: bus
+    note: protected line, 0-5.5 V (p.6)
+  '3':
+    name: GND
+    type: ground
+  '4':
+    name: D2+
+    type: bus
+    note: protected line, 0-5.5 V (p.6)
+  '5':
+    name: D2-
+    type: bus
+    note: protected line, 0-5.5 V (p.6)
+  '6':
+    name: D2-_T
+    type: passive
+    nc_ok: true
+    note: 'NC, opposite pin 5: straight-through routing (p.4)'
+  '7':
+    name: D2+_T
+    type: passive
+    nc_ok: true
+    note: 'NC, opposite pin 4: straight-through routing (p.4)'
+  '8':
+    name: GND
+    type: ground
+  '9':
+    name: D1-_T
+    type: passive
+    nc_ok: true
+    note: 'NC, opposite pin 2: straight-through routing (p.4)'
+  '10':
+    name: D1+_T
+    type: passive
+    nc_ok: true
+    note: 'NC, opposite pin 1: straight-through routing (p.4)'

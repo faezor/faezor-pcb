@@ -1,0 +1,666 @@
+# Micron 2Gb x4, x8, x16 DDR3L SDRAM (2Gb_DDR3L.pdf Rev. N 07/16), LCSC C115792
+mpn: MT41K128M16JT-125 IT:K
+match:
+- MT41K128M16JT-125 IT:K
+- MT41K128M16JT-125:K
+- MT41K128M16JT-125
+- MT41K128M16
+- C115792
+- C36513
+source:
+  file: research/MT41K128M16JT-125_IT_K.pdf
+  sha256: b64ef4d705c216074f6a3961b11da10e314c136223b1bca00c3120c9d38a3899
+  url: https://datasheet.lcsc.com/datasheet/pdf/d4b6b46197674eb68f7ca57207c4c28c.pdf?productCode=C115792
+  title: Micron 2Gb x4, x8, x16 DDR3L SDRAM (2Gb_DDR3L.pdf Rev. N 07/16), LCSC C115792
+docs:
+  ddr3l4g:
+    file: research/mt41k256m16.pdf
+    sha256: 3b0a5ce422db7f8edaa2a44e389c03fc175b28a253acd2eed799016cbdd622e8
+    url: https://datasheet.lcsc.com/datasheet/pdf/087aaa645ee65877864bf6a18cb1247b.pdf?productCode=C253882
+    title: 'Micron 4Gb DDR3L SDRAM (4Gb_DDR3L.pdf Rev. Q 12/17): same 1.35 V family, cited for the absolute maximum
+      ratings and the VREF window the 2Gb addendum does not list'
+  arty:
+    file: research/arty/arty_sch_revC1.pdf
+    sha256: 08d5d0a780f8e851d1925070e94e14eca480ecef747c16e1d39afea12ce3bc87
+    url: https://media.githubusercontent.com/media/d-hawkins/digilent_arty/main/references/digilent/arty_sch.pdf
+    title: Digilent Arty Rev C.1 schematic (500-319), sheet 9 DDR3 (GitHub LFS copy, research/arty/SOURCES.md)
+cite:
+  vdd:
+    page: 1
+    quote: VDD = V DDQ = 1.35V (1.283–1.45V)
+  temp:
+    page: 1
+    quote: Industrial (–40°C ≤ T C ≤ +95°C)
+  abs_max:
+    doc: ddr3l4g
+    page: 28
+    quote: VDD VDD supply voltage relative to VSS –0.4 1.975 V
+  vin_abs:
+    doc: ddr3l4g
+    page: 28
+    quote: VIN, VOUT Voltage on any pin relative to VSS –0.4 1.975 V
+  balls:
+    page: 18
+    quote: 'Figure 7: 96-Ball FBGA – x16 Ball Assignments (Top View)'
+  vref:
+    page: 52
+    quote: VREFCA(DC) 0.49 × VDD 0.5 × VDD 0.51 × VDD
+kind: ic
+package: FBGA-96 (JT) 8 x 14 mm, 0.8 mm pitch, 9 x 16 grid (columns 4-6 empty)
+notes:
+- 'Pin assignment to the FPGA: research/ddr_map.csv re-ordered by run/ddr_balls.yaml; no VTT termination, as on the
+  Arty (fly-by with one chip).'
+- T7 (A14 on the 4Gb part) is NC here and stays unconnected, as on the Arty.
+- 'Industrial temperature: TC -40..+95 C (p.1 ordering options, IT suffix; swapped from commercial C36513 in, same
+  96-ball JT package and die rev K). IDD7 is 195 mA max at 0..85 C and derated +7 % below 0 C to 209 mA (p.50 Table
+  40 note 5a), inside erc.yaml''s 1V35 0.4 A budget.'
+- 'Absolute maximum ratings come from Micron''s 4Gb DDR3L sheet (same family): the 2Gb sheet lists operating conditions
+  and VREF (p.51-52) without an absolute maximum table.'
+pins:
+  A1:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  A2:
+    name: DQ13
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  A3:
+    name: DQ15
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  A7:
+    name: DQ12
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  A8:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  A9:
+    name: VSS
+    type: ground
+  B1:
+    name: VSSQ
+    type: ground
+  B2:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  B3:
+    name: VSS
+    type: ground
+  B7:
+    name: UDQS#
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  B8:
+    name: DQ14
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  B9:
+    name: VSSQ
+    type: ground
+  C1:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  C2:
+    name: DQ11
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  C3:
+    name: DQ9
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  C7:
+    name: UDQS
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  C8:
+    name: DQ10
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  C9:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  D1:
+    name: VSSQ
+    type: ground
+  D2:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  D3:
+    name: UDM
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  D7:
+    name: DQ8
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  D8:
+    name: VSSQ
+    type: ground
+  D9:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  E1:
+    name: VSS
+    type: ground
+  E2:
+    name: VSSQ
+    type: ground
+  E3:
+    name: DQ0
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  E7:
+    name: LDM
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  E8:
+    name: VSSQ
+    type: ground
+  E9:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  F1:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  F2:
+    name: DQ2
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  F3:
+    name: LDQS
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  F7:
+    name: DQ1
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  F8:
+    name: DQ3
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  F9:
+    name: VSSQ
+    type: ground
+  G1:
+    name: VSSQ
+    type: ground
+  G2:
+    name: DQ6
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  G3:
+    name: LDQS#
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  G7:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  G8:
+    name: VSS
+    type: ground
+  G9:
+    name: VSSQ
+    type: ground
+  H1:
+    name: VREFDQ
+    type: analog
+    ref: VDD
+    max: 0.51*VDD
+    abs_max: 1.975
+    requires: connected
+    note: '0.49..0.51 x VDD (p.52 Table 42): the 1k/1k divider from the 1.35 V rail'
+  H2:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  H3:
+    name: DQ4
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  H7:
+    name: DQ7
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  H8:
+    name: DQ5
+    type: io
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  H9:
+    name: VDDQ
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  J1:
+    name: NC_J1
+    type: nc
+  J2:
+    name: VSS
+    type: ground
+  J3:
+    name: RAS#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  J7:
+    name: CK
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  J8:
+    name: VSS
+    type: ground
+  J9:
+    name: NC_J9
+    type: nc
+  K1:
+    name: ODT
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  K2:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  K3:
+    name: CAS#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  K7:
+    name: CK#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  K8:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  K9:
+    name: CKE
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  L1:
+    name: NC_L1
+    type: nc
+  L2:
+    name: CS#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  L3:
+    name: WE#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  L7:
+    name: A10/AP
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  L8:
+    name: ZQ
+    type: passive
+    requires: connected
+  L9:
+    name: NC_L9
+    type: nc
+  M1:
+    name: VSS
+    type: ground
+  M2:
+    name: BA0
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  M3:
+    name: BA2
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  M7:
+    name: NC_M7
+    type: nc
+  M8:
+    name: VREFCA
+    type: analog
+    ref: VDD
+    max: 0.51*VDD
+    abs_max: 1.975
+    requires: connected
+    note: '0.49..0.51 x VDD (p.52 Table 42): the 1k/1k divider from the 1.35 V rail'
+  M9:
+    name: VSS
+    type: ground
+  N1:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  N2:
+    name: A3
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  N3:
+    name: A0
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  N7:
+    name: A12/BC#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  N8:
+    name: BA1
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  N9:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  P1:
+    name: VSS
+    type: ground
+  P2:
+    name: A5
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  P3:
+    name: A2
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  P7:
+    name: A1
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  P8:
+    name: A4
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  P9:
+    name: VSS
+    type: ground
+  R1:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  R2:
+    name: A7
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  R3:
+    name: A9
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  R7:
+    name: A11
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  R8:
+    name: A6
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  R9:
+    name: VDD
+    type: supply
+    min: 1.283
+    max: 1.45
+    abs_max: 1.975
+  T1:
+    name: VSS
+    type: ground
+  T2:
+    name: RESET#
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+    note: CMOS input referenced to VSS (p.21 Table 4); 4.7k pull-down as on the Arty
+  T3:
+    name: A13
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  T7:
+    name: NC_T7
+    type: nc
+  T8:
+    name: A8
+    type: input
+    ref: VDDQ
+    max: VDDQ
+    abs_max: 1.975
+    requires: connected
+  T9:
+    name: VSS
+    type: ground
+rules:
+- type: pull
+  pin: L8
+  to: down
+  min: 237
+  max: 243
+  why: 'ZQ calibration: 240 ohm 1 % to VSSQ'
+  cite:
+    page: 22
+    quote: resistor (RZQ), which is tied to VSSQ
+- type: pull
+  pin: T2
+  to: down
+  min: 1k
+  max: 10k
+  why: 'RESET# held low while the FPGA''s pins float (power-up, configuration): 4.7k to GND as on the Arty; the 1k-10k
+    range is our choice'
+  unverified: true
+  cite:
+    doc: arty
+    page: 9
+    quote: DDR3_RESET
+- type: decoupling
+  pins:
+  - A1
+  - A8
+  - B2
+  - C1
+  - C9
+  - D2
+  - D9
+  - E9
+  - F1
+  - G7
+  - H2
+  - H9
+  - K2
+  - K8
+  - N1
+  - N9
+  - R1
+  - R9
+  caps:
+  - value: 47n
+    count: 16
+  - value: 470n
+    count: 2
+  - value: 4.7u
+    count: 1
+  why: 'VDD/VDDQ (one 1.35 V rail) as on the Arty Rev C.1 sheet 9 (read from a text dump of the schematic: C105-C120
+    47 nF, C121/C122 470 nF, C123 4.7 uF); Micron gives no count'
+  unverified: true
+- type: decoupling
+  pins:
+  - M8
+  - H1
+  caps:
+  - value: 10n
+    count: 2
+  why: 'VREF: 10 nF at each reference ball, as on the Arty (C102, C104); the divider''s 1 uF sits at the divider'
+  unverified: true

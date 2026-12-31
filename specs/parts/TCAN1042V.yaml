@@ -1,0 +1,17 @@
+mpn: TCAN1042VDRQ1
+match: [TCAN1042VDRQ1, TCAN1042V]
+source: "TI SLLSES9D TCAN1042-Q1 family (Feb 2016, rev. Oct 2021): Table 6-1 Pin Functions (D SOIC-8, V devices), 7.1 Abs Max, 7.4 Recommended Operating Conditions, 7.5 Thermal Information, 7.7 Electrical Characteristics"
+kind: ic
+package: SOIC-8
+theta_ja: 105.8         # 7.5 RthetaJA, D (SOIC), high-K board
+tj_max: 150             # 7.1 virtual junction temperature max
+tsd: 170                # 7.5 typ
+pins:
+  "1": {name: TXD,  type: input,  ref: VIO, max: VIO+0.3, abs_max: VIO+0.3, note: "7.1 logic input abs max: 7 V AND VI <= VIO+0.3; VIH >= 0.7 VIO"}
+  "2": {name: GND,  type: ground}
+  "3": {name: VCC,  type: supply, min: 4.5, max: 5.5, abs_max: 7.0, i_max: 70, note: "7.7 ICC dominant max 70 mA (RL 60 ohm); 80 mA at RL 50 ohm, 110 mA with bus fault"}
+  "4": {name: RXD,  type: output, ref: VIO, abs_max: VIO+0.3, note: "7.1 abs 7 V and <= VIO+0.3"}
+  "5": {name: VIO,  type: supply, min: 3.0, max: 5.5, abs_max: 7.0, i_max: 0.3, note: "7.4 VIO 3.0..5.5 (verified) - NOT 1.8 V capable; UVVIO up to 2.75 V max (7.7); IIO normal max 300 uA"}
+  "6": {name: CANL, type: bus, abs_max: 58}
+  "7": {name: CANH, type: bus, abs_max: 58}
+  "8": {name: STB,  type: input,  ref: VIO, max: VIO+0.3, abs_max: VIO+0.3, note: "7.1 abs 7 V and <= VIO+0.3; active high standby"}

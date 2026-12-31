@@ -1,0 +1,39 @@
+# Murata JEFL243C-9118C-01 DLW43MH reference specification (AEC-Q200): rating p.1, land p.7 (LCSC C123086)
+mpn: DLW43MH201XK2L
+match:
+- DLW43MH201XK2L
+source:
+  file: research/dlw43mh201xk2l.pdf
+  sha256: d5caed494bd62cf28771d9e07a72461a2878678d2550f629e1d855763193922a
+  url: https://datasheet.lcsc.com/datasheet/pdf/eb5ffc1bedf740c391fcb3abdcfc8772.pdf?productCode=C123086
+  title: 'Murata JEFL243C-9118C-01 DLW43MH reference specification (AEC-Q200): rating p.1, land p.7 (LCSC C123086)'
+cite:
+  rating:
+    page: 1
+    quote: DLW43MH201XK2L 200uH (-25% +50%)
+  temp:
+    page: 1
+    quote: 'Operating Temperature : -40 to +105°C'
+  land:
+    page: 7
+    quote: 12.7 Standard Land Dimensions (Reflow)
+kind: connector
+package: 4.5 x 3.2 mm, 4 pads
+notes:
+  rating: 200 uH common mode at 0.1 MHz, rated 20 V DC, withstanding 50 V DC, 110 mA, 4.5 ohm max per line (p.1 table,
+    read off the table's columns)
+  pins: 'p.1 equivalent circuit: 1 - 2 one winding, 4 - 3 the other, dots at 1 and 4: PHY side 1 / 4, connector side
+    2 / 3'
+pins:
+  '1':
+    name: '1'
+    type: passive
+  '2':
+    name: '2'
+    type: passive
+  '3':
+    name: '3'
+    type: passive
+  '4':
+    name: '4'
+    type: passive

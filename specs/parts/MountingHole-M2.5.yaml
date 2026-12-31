@@ -1,0 +1,10 @@
+mpn: MountingHole_2.7mm_M2.5_Pad
+match:
+- MountingHole
+kind: connector
+source: plated M2.5 mounting hole (no part); CM5 standoff pattern (CM5 datasheet Fig. 4)
+package: hole
+pins:
+  '1':
+    name: '1'
+    type: passive

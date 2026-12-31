@@ -1,0 +1,63 @@
+# TI SNOSD17G LM74700-Q1 ideal diode controller (Oct 2017, revised Dec 2020): Table 5-1 DBV pins (p.3), 6.1 abs ma...
+mpn: LM74700QDBVRQ1
+match:
+- LM74700QDBVRQ1
+- LM74700-Q1
+source:
+  file: research/lm74700_q1.pdf
+  sha256: e16b3a8c0023201fafa5825436f5f2dd6f885b92b84e65602b3f50d741c58b6f
+  url: https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf
+  title: 'TI SNOSD17G LM74700-Q1 ideal diode controller (Oct 2017, revised Dec 2020): Table 5-1 DBV pins (p.3), 6.1
+    abs max + 6.3 ROC (p.5), 6.4 thermal + 6.5 EC (p.6)'
+cite:
+  pins:
+    page: 3
+    quote: Figure 5-1. DBV Package 6-Pin SOT-23 Top View
+  abs_max:
+    page: 5
+    quote: ANODE to GND –65 65 V
+  roc:
+    page: 6
+    quote: V(ANODE) Operating input voltage 4 60 V
+  thermal:
+    page: 6
+    quote: Junction-to-ambient thermal resistance 189.8 133.8
+kind: ic
+package: SOT-23-6 (DBV)
+theta_ja: 189.8
+tj_max: 150
+notes:
+  function: 'reverse-polarity protection: drives an external N-FET (CSD18532Q5B) as an ideal diode from the 12 V input
+    (ANODE = FET source, CATHODE = FET drain)'
+  vcap: 'p.5 ROC: VCAP to ANODE 0.1 uF; CATHODE capacitance 0.1 uF min; ANODE 22 nF min'
+pins:
+  '1':
+    name: VCAP
+    type: passive
+    note: 'charge pump output: 0.1 uF to ANODE (p.5 ROC); abs VCAP-ANODE -0.3..15 V'
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: EN
+    type: input
+    max: 60
+    abs_max: 65
+    requires: connected
+    note: p.3 'Enable pin. Can be connected to ANODE for always ON operation'
+  '4':
+    name: CATHODE
+    type: passive
+    note: to the FET drain = protected input rail; abs CATHODE-ANODE -5..75 V, ROC CATHODE to GND 60 V max
+  '5':
+    name: GATE
+    type: passive
+    note: to the FET gate; abs GATE-ANODE -0.3..15 V
+  '6':
+    name: ANODE
+    type: supply
+    min: 4
+    max: 60
+    abs_max: 65
+    i_max: 0.13
+    note: input (FET source); p.6 IQ 130 uA max

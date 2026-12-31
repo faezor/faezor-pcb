@@ -1,0 +1,20 @@
+mpn: TCAN1044VDRQ1
+match: [TCAN1044VDRQ1, TCAN1044V]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 380f6b3a37fc859c5c889fc93acd2d14f5c0e320b33f5eb61b400c59c322cd6d
+  url: "https://www.ti.com/lit/ds/symlink/tcan1044-q1.pdf"
+  title: "TI SLLSF17D TCAN1044-Q1 family (Aug 2019, rev. Mar 2025): Table 5-1 Pin Functions (D SOIC-8), 6.1 Abs Max, 6.4 Recommended Operating Conditions, 6.5 Thermal Characteristics, 6.6 Supply Characteristics, 6.7 Electrical Characteristics"
+kind: ic
+package: SOIC-8
+theta_ja: 128.1         # 6.5 RthetaJA, D (SOIC)
+tj_max: 150             # 6.1 operating virtual junction temperature max (ROC gives TA -40..125)
+tsd: 192                # typ
+pins:
+  "1": {name: TXD,  type: input,  ref: VIO, max: VIO+0.3, abs_max: 6.0, note: "VIH >= 0.7 VIO, VIL <= 0.3 VIO; 6.1 abs 6 V; no explicit VIO+x limit in datasheet, 0.3 V margin by convention; integrated pull-up"}
+  "2": {name: GND,  type: ground}
+  "3": {name: VCC,  type: supply, min: 4.5, max: 5.5, abs_max: 6.0, i_max: 70, note: "6.6 ICC dominant max 70 mA (RL 60 ohm); 80 mA at RL 50 ohm, 130 mA dominant with bus fault; recessive 7.5 mA"}
+  "4": {name: RXD,  type: output, ref: VIO, abs_max: 6.0, note: "VOH >= 0.8 VIO at -2 mA"}
+  "5": {name: VIO,  type: supply, min: 1.7, max: 5.5, abs_max: 6.0, i_max: 0.3, note: "6.4 VIO 1.7..5.5 (verified); 6.6 IIO dominant max 300 uA; symbol names this pin NC/VIO"}
+  "6": {name: CANL, type: bus, abs_max: 58}
+  "7": {name: CANH, type: bus, abs_max: 58}
+  "8": {name: STB,  type: input,  ref: VIO, max: VIO+0.3, abs_max: 6.0, note: "VIH >= 0.7 VIO; integrated pull-up (floating = standby)"}

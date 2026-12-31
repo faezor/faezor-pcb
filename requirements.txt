@@ -1,0 +1,16 @@
+# host python for the tools (python3 -m venv .venv && .venv/bin/pip install -r requirements.txt); KiCad's own python
+# (pcbnew) runs the board scripts: the Docker image (bin/kicad) or the KiCad app on a Mac (docs/setup.md)
+pyyaml
+numpy
+scipy
+shapely
+pillow
+openpyxl
+xlrd
+matplotlib           # currentcheck's picture of a failing path (its verdict stands without it)
+easyeda2kicad        # JLC/EasyEDA footprints for cpl_check where the Docker image is not available
+mcp>=2,<3            # the MCP server for agents (tools/pcbw_mcp.py, docs/agents.md)
+playwright           # tools/cse.py: real headless Chromium; after installing: .venv/bin/playwright install chromium
+# optional:
+#   cadquery-ocp     3D models pulled out of vendor STEP assemblies (tools/step_parts.py; own venv: cache/occ-venv)
+#   highspy          the old router's concurrent mode (router-rs, cache/venv)

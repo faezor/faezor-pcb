@@ -1,0 +1,17 @@
+# Board facts for the checks (tools/verc.py, derive_rules.py, loopcheck.py, cpl_check.py; docs/part-spec-format.md)
+ambient_max: 50          # degC: a desk / lab adapter
+rails:
+  VBUS: {min: 4.75, max: 5.5}   # USB 2.0 port 4.75..5.25 V; Type-C vSafe5V up to 5.5 V
+levels:
+  RXD: {rail: +3V3}      # driven by the target's TX: the target must use 3.3 V logic (README)
+  CTS: {rail: +3V3}
+overrides:
+  D1: {i: 2.2}           # (5 V - 2.8 V) / 1 kOhm
+  D2: {i: 1.5}           # (3.3 V - 1.8 V) / 1 kOhm, only while TXD is low
+  D3: {i: 1.5}
+connector_loads:         # mA drawn out of the board through the header (README: what the target may draw)
+  J2.3: {i: 80, why: "3V3 pin: the RT9013 (SOT-23-5, 250 degC/W) sheds 0.3 W at 50 degC ambient, ~130 mA in total at
+    5.5 V in, the board uses ~15 mA; 80 mA keeps its junction near 100 degC"}
+  J2.2: {i: 350, why: "5V pin: what a USB 2.0 port's 500 mA leaves after the 3V3 budget and the board"}
+waive:
+  - {id: "RAIL_ABS_MAX:U3.5", why: "U3 is the surge clamp itself: the 6 V is its lowest breakdown voltage (datasheet Table 2), the point where it starts to clamp, not a limit it must stay under"}

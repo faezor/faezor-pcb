@@ -1,0 +1,105 @@
+# Winbond W25Q128JV 3 V 128 Mbit serial flash, Revision J, LCSC C97521: pins (p.6), QE bit (p.17), abs max and ope...
+mpn: W25Q128JVSIQ
+match:
+- W25Q128JVSIQ
+- W25Q128JVSIQTR
+- W25Q128JV
+source:
+  file: research/w25q128jv.pdf
+  sha256: 867d8910a15dec02d84642074affe6cd66cd969582ae71117d7cc24b0f51899d
+  url: https://datasheet.lcsc.com/datasheet/pdf/d009d960f1daec6149edaa35b7dae856.pdf?productCode=C97521
+  title: 'Winbond W25Q128JV 3 V 128 Mbit serial flash, Revision J, LCSC C97521: pins (p.6), QE bit (p.17), abs max
+    and operating range (p.61), ordering (p.76)'
+cite:
+  pins:
+    page: 6
+    quote: Figure 1a. W25Q128JV Pin Assignments, 8-pin SOIC 208-mil (Package Code S)
+  abs_max:
+    page: 61
+    quote: Supply Voltage VCC –0.6 to 4.6 V
+  abs_io:
+    page: 61
+    quote: Voltage Applied to Any Pin VIO Relative to Ground –0.6 to VCC+0.4 V
+  vcc:
+    page: 61
+    quote: FR = 133MHz, fR = 50MHz 3.0 3.6 V
+  qe:
+    page: 17
+    quote: a 1 (factory fixed default for part numbers with ordering options “IQ/IN” & “JQ”), the Quad IO2 and IO3
+  part:
+    page: 76
+    quote: 128M-bit W25Q128JVSIQ 25Q128JVSQ
+  icc:
+    page: 63
+    quote: Current Chip Erase ICC7 /CS = VCC 20 25 mA
+kind: ic
+package: SOIC-8 208 mil (S)
+notes:
+  use: 'FPGA configuration flash, master SPI x4 (M[2:0] = 001) on bank 14 (3.3 V): /CS = FCS_B, DI = D00, DO = D01,
+    /WP = D02, /HOLD = D03, CLK = CCLK'
+  qe: 'IQ ordering option: QE fixed at 1, so pins 3 and 7 are IO2 / IO3 and /WP, /HOLD are off (p.17) - the x4 read
+    the FPGA''s bitstream option selects works out of the box'
+  vcc: 3.3 V rail; 133 MHz reads need 3.0-3.6 V (p.61); the FPGA's master SPI runs far below that
+pins:
+  '1':
+    name: /CS
+    type: input
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+    note: the FPGA's FCS_B (UG470); a pull-up keeps the flash deselected while the FPGA's pins float
+  '2':
+    name: DO/IO1
+    type: io
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+  '3':
+    name: /WP/IO2
+    type: io
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+  '4':
+    name: GND
+    type: ground
+  '5':
+    name: DI/IO0
+    type: io
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+  '6':
+    name: CLK
+    type: input
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+  '7':
+    name: /HOLD/IO3
+    type: io
+    ref: VCC
+    max: VCC+0.4
+    abs_max: VCC+0.4
+    requires: connected
+  '8':
+    name: VCC
+    type: supply
+    min: 3.0
+    max: 3.6
+    abs_max: 4.6
+    i_max: 25
+rules:
+- type: decoupling
+  pins:
+  - VCC
+  caps:
+  - value: 100n
+    count: 1
+  why: '100 nF at VCC: the data sheet gives no value; the usual one for a serial flash'
+  unverified: true

@@ -1,0 +1,83 @@
+# Turns between KiCad's footprints and JLCPCB's for the placement file, one per part, each with its reason.
+- match: SOT-23-6$
+  deg: 90
+  face: back
+  why: LM74700QDBVRQ1 C2941042 JLC SOT-23-6 ... -BL fits at +90 (U1)
+- match: CSD18532Q5B_VSONP-8
+  deg: 90
+  face: back
+  why: CSD18532Q5B C882766 JLC SON-8 5x6 ... -BL-1 fits at +90 (Q1)
+- match: TG2520SMN
+  deg: 270
+  face: top
+  why: SG2520 40 MHz oscillator C256001 JLC OSC-SMD_4P 2.5x2.0 ... -BL fits at +270 (X1)
+- match: ^U(4|5|7|37|43|46)$
+  deg: 180
+  why: JLC SOT-23-5...-BR (C100024 U7/U46, C92498 U4/U5, C80670 U37, C133570 U43) fits at +180
+- match: ^U42$
+  deg: 270
+  face: top
+  why: LP5907MFX-2.8 C186700 JLC TSOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL fits at +270 (U42)
+- match: SOT-583-8
+  deg: 180
+  why: JLC SOT-583-8...-BR (TPS628503 C3193215 and TPS628502 C3193209, U9-U11... U29-U32) fits at +180
+- match: Winbond_USON-8-1EP_3x2mm
+  deg: 90
+  face: back
+  why: MX25R1635FZUIH0 C5687033 JLC USON-8 ... -BL fits at +90 (U12, U17, U22, U27); pad rows 0.175 mm further in,
+    every JLC pad centre on its board pad
+- match: USON-10_2.5x1.0mm_P0.5mm
+  deg: 270
+  face: top
+  why: TPD4E05U06DQAR C138714 JLC USON-10 ... -BL fits at +270 (U38, U39, U40)
+- match: IWR6843AOP_ALP0180A
+  deg: 270
+  face: top
+  why: IWR6843ARQGALPR C2871887 JLC FCBGA-180 ... -BL_TI_ALP fits at +270 (U8, U13, U18, U23; the chips' places are
+    unchanged, only the CPL angle)
+- match: TSSOP-14_4.4x5mm
+  deg: 270
+  face: top
+  why: LMK1C1106PWR C2868240 JLC TSSOP-14 ... -BL fits at +270 (U6)
+- match: SOIC-8_5.3x5.3mm
+  deg: 270
+  face: top
+  why: W25Q128JVSIQ C97521 JLC SOIC-8 5.3x5.3 ... -BL fits at +270 (U33)
+- match: Texas_RNH0030A
+  deg: 270
+  face: top
+  why: HD3SS3220IRNHR C701817 JLC WQFN-30 ... -BL-EP fits at +270 (U36)
+- match: CP_EIA-7343-31
+  deg: 180
+  why: T520D227M010ATE025 C116743 JLC CASE-D_7343 fits at +180 with pad numbers matched (C368; pin 1 = + on both,
+    JLC pads at +-3.00 mm vs ours +-3.12 mm)
+- match: ^L1$
+  deg: 180
+  why: FXL0530-1R5-M C475514 JLC IND-SMD_L5.4-W5.2 fits at +180 (L1; L2, C475517 on the same footprint, fits as is)
+- match: ^L(4|6|8|10|12|14|16|18|20|22|24|26)$
+  deg: 180
+  why: 'SPH201610UR10MT C98367 JLC IND-SMD_L2.0-W1.6 fits at +180 (the even L4-L26; L3 etc., TFM201610 C89446 on the
+    same footprint, fit as is); L4 / L10 / L16 / L22 are APS201612MR10F C48783276 - no JLC footprint (NO_JLC_FP, erc.yaml
+    CPL:L4), two pads, not polarised: the turn changes nothing for them'
+- match: TI_RWY0009A_VQFN-HR-9
+  deg: 90
+  face: back
+  why: 'TPS62810QWRWYRQ1 C1355751 JLC VQFN-HR-9_L3.0-W2.0-P0.50-BL_TI_TPS6281XXXXX fits at +90 (U9, U14, U19, U24,
+    U29: the 1.0 V converters)'
+- match: ^D1$
+  deg: 180
+  why: SMCJ24CA C78430 (bidirectional) JLC SMC_L7.1-W6.2-LS8.1-BI fits at +180 (D1)
+- match: USB_C_Receptacle_Molex_105450-0101
+  dy: 0.33
+  why: 'C134092 JLC USB-C-SMD_TYPE-C-USB-18: cpl_check SHIFTED (+0.33, +0.00) at -90 deg (J7)'
+- match: ^D(9|10)$
+  deg: 180
+  why: 'PESD2ETH1G C29779768 (D9) and PESD2CANFD24V-T C552486 (D10): JLC SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR fits at
+    +180 (pin 3 = common / GND on both, PESD2ETH1G p.1, PESD2CANFD24V-T p.2 Table 2)'
+- match: ^U45$
+  deg: 270
+  face: top
+  why: TCAN3414DR C22396693 JLC SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL fits at +270 (U45, on the top)
+- match: ^U(47|48|49|50)$
+  deg: 180
+  why: SN74LVC1G34DCKR C353880 JLC SC-70-5_L2.0-W1.3-P0.65-LS2.1-BR fits at +180 (U47-U50, exact 0.000 mm pad match)

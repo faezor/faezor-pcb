@@ -1,0 +1,20 @@
+# faezor-pcb: docker compose up -d --build, then connect your agent to http://127.0.0.1:8470/mcp
+# (docs/install.md). The boards are in ./boards on this machine (plain KiCad projects); their
+# history and state in the volume faezor-data.
+services:
+  faezor:
+    image: faezor-pcb:local
+    build: .
+    container_name: faezor
+    restart: unless-stopped
+    ports:
+      # this machine only: there is no sign-in (docs/hosting.md for a server)
+      - "127.0.0.1:8470:8470"
+    environment:
+      PUBLIC_URL: http://127.0.0.1:8470
+      # ALLOWED_HOSTS: faezor.example.com     # behind a reverse proxy: the name it serves
+    volumes:
+      - ./boards:/opt/pcbw/boards
+      - faezor-data:/data
+volumes:
+  faezor-data:

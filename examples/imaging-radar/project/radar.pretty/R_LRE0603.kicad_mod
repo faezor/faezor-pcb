@@ -1,0 +1,13 @@
+(footprint "R_LRE0603"
+	(version 20241229)
+	(generator "pcb-workbench-fpgen")
+	(layer "F.Cu")
+	(descr "Ralec LRE0603 low-ohm shunt: body p.4 (1.60 x 0.80), land p.13 (a 1.00, b 1.27, i 0.50) of research/LRE0603-2FR030F5.pdf")
+	(attr smd)
+	(property "Reference" "REF**" (at 0 -1.885 0) (layer "F.SilkS") (uuid "13913c67-aac4-56dd-915d-a534ba28a8e1") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "R_LRE0603" (at 0 1.885 0) (layer "F.Fab") (uuid "63aa4b50-a6b8-53dd-bb83-7df49c6585df") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_rect (start -0.800 -0.400) (end 0.800 0.400) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "16b295e6-1d45-5450-bab4-b023c31dfb7a"))
+	(fp_rect (start -1.500 -0.885) (end 1.500 0.885) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "9c97fbb8-daff-51af-ad57-e1e641393790"))
+	(pad "1" smd rect (at -0.7500 0.0000) (size 1.0000 1.2700) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "b0478979-ff50-53e9-969e-0119158bdc8c"))
+	(pad "2" smd rect (at 0.7500 0.0000) (size 1.0000 1.2700) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "a406cd6d-7e2c-53b8-a945-81d6d8024d69"))
+)

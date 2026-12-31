@@ -1,0 +1,16 @@
+mpn: KT-0603R
+match: [KT-0603R]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: a3bac1cc9c59cb306ad03512945cce12c87bb54252abc223b796e1d20d41d4a1
+  url: "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286"
+  title: "Hubei KENTO KT-0603R spec for approval rev A.0 (2018-12-06): 4. Absolute Maximum Ratings, 5. Electrical Optical Characteristics, 6.2 Vf bins"
+kind: led
+package: "0603"
+vf_min: 1.8             # V at IF = 20 mA (bin VE lower edge); lower at small currents
+vf_max: 2.4             # V at IF = 20 mA
+i_max: 25               # mA DC forward current, abs max (60 mA pulse 1/10 duty)
+notes:
+  vf_typ: "no typical Vf given; bins 1.8..2.4 V in 0.1 V steps at 20 mA; at 1-5 mA Vf is typically ~1.7-1.8 V (not specified)"
+pins:
+  "1": {name: K, type: passive, note: "Device:LED pin 1 = K"}
+  "2": {name: A, type: passive, note: "Device:LED pin 2 = A"}

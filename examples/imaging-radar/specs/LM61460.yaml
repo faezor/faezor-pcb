@@ -1,0 +1,160 @@
+# TI SNVSBD5D LM61460 (May 2019, revised July 2022): Table 6-1 pins (p.3), 7.1 abs max + 7.2 ROC (p.4), 7.3 therma...
+mpn: LM61460AANRJRR
+match:
+- LM61460AANRJRR
+- LM61460
+source:
+  file: research/lm61460.pdf
+  sha256: 2c8a0bf340c70aa3ac29e586146804d7651822e14bee0897f6415ee9e56be84d
+  url: https://www.ti.com/lit/ds/symlink/lm61460.pdf
+  title: 'TI SNVSBD5D LM61460 (May 2019, revised July 2022): Table 6-1 pins (p.3), 7.1 abs max + 7.2 ROC (p.4), 7.3
+    thermal (p.5), EC (p.5-7), FB reference (p.19)'
+cite:
+  pins:
+    page: 3
+    quote: Table 6-1. Pin Functions
+  abs_max:
+    page: 4
+    quote: VIN1, VIN2 to AGND, PGND –0.3 42 V
+  roc:
+    page: 4
+    quote: Input voltage range after start-up 3 36 V
+  iout:
+    page: 4
+    quote: Output DC current range (3) 0 6 A
+  vref:
+    page: 19
+    quote: The LM61460 uses a 1-V reference voltage for the feedback (FB) pin.
+  vref_tol:
+    page: 6
+    quote: Initial reference voltage VIN = 3.3 V to 36 V, FPWM
+  thermal:
+    page: 5
+    quote: Junction-to-ambient thermal resistance (JESD 51-7) 58.7
+  tsd:
+    page: 7
+    quote: TSD_R 158 168 180
+  ven:
+    page: 5
+    quote: VEN 1.263 V
+  ven_rows:
+    page: 5
+    quote: Enable input threshold voltage
+  ven_acc:
+    page: 5
+    quote: VEN-ACC –5% 5%
+  ven_hyst:
+    page: 5
+    quote: VEN-HYST 24% 28% 32%
+  ven_hyst_ref:
+    page: 5
+    quote: as percentage of VEN (typical)
+kind: buck
+package: VQFN-HR-14 (RJR)
+in: VIN1
+fb: FB
+sw: SW
+vref: 1.0
+vref_tol: 0.01
+vin_min: 3.95
+vin_max: 36
+iout_max: 6000
+efficiency: 0.88
+theta_ja: 58.7
+tj_max: 150
+tsd: 158
+notes:
+  en_uvlo: '- U2''s under-voltage lock-out: EN/SYNC (pin 7) on BUCK5_EN = VIN_12 x 20.0k / (100k + 20.0k), both 1
+    %. Rising VIN = VEN x (1 + 100 / 20.0): VEN 1.263 V typical (p.5, rising) -> 7.58 V nominal; VEN-ACC +-5 % (p.5)
+    and the resistors 1 % the wrong way -> 8.09 V worst high (1.326 x (1 + 5 x 1.01 / 0.99)), 7.08 V worst low. Falling:
+    VEN-HYST 24 - 32 % "as percentage of VEN" (p.5) -> 5.2 - 5.8 V (5.46 V typical). J1''s lowest input is 9 V, the
+    aux rule''s lowest 11 V (VIN_12 >= 9.7 V); without it U2 starts at VIN_OPERATE 3.95 V and the board - a constant-power
+    load - can hang on a slow current-limited source at the lowest voltage. U3''s EN is on BUCK5_PGOOD, the other
+    converters sit behind U2: only U2.EN sat on VIN_12.'
+  efficiency: unverified - estimate; at 2.08 MHz the switching loss is higher than at the 400 kHz curves
+  iout_max: 'p.4 note (3): ''Maximum continuous DC current may be derated when operating with high switching frequency,
+    high ambient temperature, or both.'' Check section 9 curves against the 5 V rail''s load.'
+pins:
+  '1':
+    name: BIAS
+    type: supply
+    max: 12
+    abs_max: 16
+    note: 'p.3: input to the internal LDO, connect to VOUT (5 V / 3.3 V here); ''If output voltage is above 12 V,
+      connect this pin to ground.'' Optional 0.1-1 uF'
+  '2':
+    name: VCC
+    type: passive
+    note: 'p.3 internal LDO output: ''Connect a high-quality 1-µF capacitor from this pin to AGND'', no external loads;
+      abs 5.5 V'
+  '3':
+    name: AGND
+    type: ground
+  '4':
+    name: FB
+    type: analog
+    abs_max: 16
+    requires: connected
+    note: p.3 'Do not float or connect to ground.'
+  '5':
+    name: PGOOD
+    type: output
+    abs_max: 20
+    note: open drain, p.4 abs 0..20 V, sink 10 mA max
+  '6':
+    name: RT
+    type: passive
+    requires: connected
+    note: p.3 resistor 5.76 k..66.5 k to GND sets 2200..200 kHz; 'Do not float or connect to ground.'
+  '7':
+    name: EN/SYNC
+    type: input
+    max: 36
+    abs_max: 42
+    requires: connected
+    note: p.3 'Can be connected to VIN.' 'Do not float.' VEN 1.263 V typ rising
+  '8':
+    name: VIN1
+    type: supply
+    min: 3.0
+    max: 36
+    abs_max: 42
+    i_max: 0.018
+    note: p.4 ROC 3..36 V after start-up (3.95 V to start), abs 42; i_max = IQ max (not switching), load counted by
+      the budget
+  '9':
+    name: PGND1
+    type: ground
+  '10':
+    name: SW
+    type: passive
+    note: switch node, abs -0.3..VIN+0.3
+  '11':
+    name: PGND2
+    type: ground
+  '12':
+    name: VIN2
+    type: supply
+    min: 3.0
+    max: 36
+    abs_max: 42
+    note: p.3 'Low impedance connection must be provided to VIN1.'
+  '13':
+    name: RBOOT
+    type: passive
+    note: p.3 resistor to CBOOT (0 ohm.. open) sets SW rise time
+  '14':
+    name: CBOOT
+    type: passive
+    note: p.3 'Connect a 100-nF capacitor between SW and CBOOT.'
+rules:
+- type: decoupling
+  pins:
+  - VCC
+  caps:
+  - value: 1u
+    count: 1
+  why: internal LDO output needs its 1 uF to AGND
+  cite:
+    page: 3
+    quote: Connect a high-quality 1-µF capacitor from this pin to AGND.

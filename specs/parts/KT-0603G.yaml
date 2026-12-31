@@ -1,0 +1,11 @@
+mpn: KT-0603G
+match: [KT-0603G]
+source: "Hubei KENTO KT-0603G spec for approval rev A.0 (LCSC C12624): Absolute Maximum Ratings, Electrical Optical Characteristics"
+kind: led
+package: "0603"
+vf_min: 2.6             # V at IF = 5 mA
+vf_max: 3.1             # V at IF = 5 mA
+i_max: 30               # mA DC forward current
+pins:
+  "1": {name: K, type: passive}
+  "2": {name: A, type: passive}

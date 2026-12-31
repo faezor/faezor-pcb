@@ -1,0 +1,85 @@
+# TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4), 5.4 ther...
+mpn: LP5907MFX-2.8/NOPB
+match:
+- LP5907MFX-2.8/NOPB
+- LP5907MFX-2.8
+source:
+  file: research/lp5907.pdf
+  sha256: f5deda2f0cd6f251622fa0fbb57fd0ddff831b797f96b9a0a53ed35059e1c4ba
+  url: https://www.ti.com/lit/ds/symlink/lp5907.pdf
+  title: 'TI SNVS798Q LP5907 (Apr 2012, rev. Jul 2025): Table 4-2 pins SOT-23 (p.3), 5.1 abs max + 5.3 ROC (p.4),
+    5.4 thermal + 5.5 EC (p.5 / 6), orderable table (p.21)'
+cite:
+  pins:
+    page: 3
+    quote: 'Table 4-2. Pin Functions: X2SON, SOT-23'
+  abs_max:
+    page: 4
+    quote: VIN Input voltage –0.3 6 V
+  roc:
+    page: 4
+    quote: IOUT Output current 0 250 mA
+  ec:
+    page: 5
+    quote: VIN Input voltage TA = 25°C 2.2 5.5 V
+  thermal:
+    page: 5
+    quote: RθJA Junction-to-ambient thermal resistance 193.4
+  dropout:
+    page: 5
+    quote: IOUT = 250mA (SOT-23, X2SON packages) 250
+  en_high:
+    page: 6
+    quote: VIH High input threshold 1.2 V
+  cout:
+    page: 6
+    quote: COUT Output capacitance(2) 0.7 1 10 µF
+  orderable:
+    page: 21
+    quote: LP5907MFX-2.8/NOPB Active Production SOT-23 (DBV) | 5
+kind: ldo
+package: SOT-23-5
+in: IN
+out: OUT
+vout: 2.8
+vout_tol: 0.02
+iout_max: 250
+iq: 0.025
+dropout: 0.25
+tsd: 160
+theta_ja: 193.4
+tj_max: 125
+notes:
+  use: 'CAM_2V8 for the camera connector J11 - DOVDD (module pin 11) direct and AVDD (pin 4) behind the bead; IN 3V3,
+    EN = CAM_PWR_EN (an FPGA ball, 10 k to GND: off until the gateware switches it on). OV5640 data sheet (ov5640_a.pdf
+    table 8-3): VDD-A 2.6 / 2.8 / 3.0, VDD-IO 1.71 / 1.8 / 3.0 V - 2.8 V +-2 % (2.744 - 2.856) inside both.'
+  headroom: IN 3V3 is 0.5 V over the output - under the table's VIN = VOUT + 1 V test condition, over its dropout
+    (250 mV max at 250 mA, p.5); the camera draws tens of mA on this rail (OV5640 IDDA / IDDIO), far under 250 mA.
+  cout: 'Sum on CAM_2V8: 1 u at OUT + 2.2 u + 100 n at pin 11 + 2.2 u + 100 n behind the bead at pin 4 = 5.6 uF, inside
+    p.6''s 0.7 - 10 uF.'
+pins:
+  '1':
+    name: IN
+    type: supply
+    min: 2.2
+    max: 5.5
+    abs_max: 6.0
+    note: p.5 VIN 2.2..5.5; p.4 abs 6
+  '2':
+    name: GND
+    type: ground
+  '3':
+    name: EN
+    type: input
+    min: 0
+    max: 5.5
+    abs_max: 6.0
+    requires: connected
+    note: p.4 VEN 0..5.5, abs 6; p.6 VIH 1.2 V
+  '4':
+    name: N/C
+    type: nc
+  '5':
+    name: OUT
+    type: supply_out
+    abs_max: 6.0

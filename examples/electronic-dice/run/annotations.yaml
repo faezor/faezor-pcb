@@ -1,0 +1,31 @@
+# The board's parts in plain words: the numbered markers of the web site's 3D view (tools/parts3d.py) and the
+# blocks of the schematic (tools/schgen.py: one framed block per group, its heading the name, the `what` and `notes`
+# below it). Schema: tools/annotations.py. Every note is a fact of this design (README, erc.yaml, the datasheets).
+- refs: [J1, R1, R2, C1]
+  name: USB-C input
+  what: The USB-C socket. It only takes 5 V; the data lines are not connected.
+  notes:
+    - 5.1 kOhm pull-downs on CC1 / CC2 make the board a USB-C sink, so any USB-C charger or cable gives 5 V.
+- refs: [U2, C2, C3]
+  name: 3.3 V regulator
+  what: Makes the 3.3 V supply for the microcontroller and the LEDs from the USB 5 V.
+- refs: [U1, C4, C5, C6]
+  name: Microcontroller
+  what: The STM32G030 rolls the dice and drives the LEDs. It runs from its internal oscillator.
+  notes:
+    - 100 nF and 4.7 uF at the supply pin and 100 nF at NRST, as ST's datasheet asks (Figures 9 and 19).
+    - The chip comes blank - flash a firmware through the SWD header.
+- refs: [SW1]
+  name: Roll button
+  what: Press it to roll. It connects PB3 to GND; the firmware switches the pin's pull-up on.
+- refs: [D1, D2, D3, D4, D5, D6, D7, R3, R4, R5, R6, R7, R8, R9]
+  name: Dice face
+  what: Seven red LEDs in the pattern of a dice face, each with its own 330 Ohm resistor.
+  notes:
+    - Four pins drive all seven - PA0 the centre, PA1 and PA2 one diagonal each, PA3 the two middle ones.
+    - About 4 mA per LED.
+- refs: [J2]
+  name: Programming header
+  what: The 4-pin SWD header for an ST-Link or another SWD probe.
+  notes:
+    - "Pinout: 1 GND, 2 SWCLK, 3 SWDIO, 4 NRST."

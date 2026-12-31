@@ -1,0 +1,102 @@
+# Macronix MX25R1635F 16 Mbit wide-range serial NOR flash, PM2161 rev. 1.6 (Dec 2018), LCSC C5687033: pins (p.8), ...
+mpn: MX25R1635FZUIH0
+match:
+- MX25R1635FZUIH0
+- MX25R1635F
+source:
+  file: research/mx25r1635f.pdf
+  sha256: c460d612ac50864b44a56642af6c7d51184e1fc968ae49fd7482e22533f543dd
+  url: https://datasheet.lcsc.com/datasheet/pdf/15fff3e16344f4fcdc121af09cc426bd.pdf?productCode=C5687033
+  title: 'Macronix MX25R1635F 16 Mbit wide-range serial NOR flash, PM2161 rev. 1.6 (Dec 2018), LCSC C5687033: pins
+    (p.8), abs max (p.64), DC characteristics (p.66-67), ordering (p.77)'
+docs:
+  evm_sch:
+    file: research/aopevm_sch.pdf
+    sha256: e34457f2c608182811d694db704a6caab1e9b2b4be587ce4c4da7a7db2cd32d6
+    url: https://www.ti.com/lit/zip/swrr166
+    title: TI xWR6843AOPEVM Rev G schematic (PROC091G, in SWRR166.zip), sheet 6 "QSPI FLASH" (U9)
+cite:
+  pins:
+    page: 8
+    quote: 8-LAND USON (2x3mm), WSON (6x5mm)
+  abs_max:
+    page: 64
+    quote: VCC to Ground Potential MX25R (1.65V-3.6V) -0.5V to 4.0V
+  abs_io:
+    page: 64
+    quote: Applied Input Voltage -0.5V to VCC+0.5V
+  part:
+    page: 77
+    quote: MX25R1635FZUIH0 1.65V-3.6V 8-USON (2x3mm) -40°C to 85°C RESET# High Performance Mode
+  icc:
+    page: 67
+    quote: High Performance Mode (Configuration Register-2 bit1= 1)
+kind: ic
+package: USON-8 2 x 3 mm (ZU)
+notes:
+  use: QSPI boot flash of each IWR6843AOP (one per radar chip), on the chip's 3.3 V VIO rail, as U9 on TI's AOP EVM
+    (sheet 6)
+  variant: ZUIH0 = USON-8, pin 7 RESET#/SIO3 (p.77); the IWR drives it as QSPI D3
+  icc: ICC1 9 mA max at 80 MHz 4 x I/O in High Performance Mode, program/erase 10 mA max (p.67)
+  evm_circuit: 'EVM sheet 6: 33.2 ohm series resistors in CLK and data lines at the IWR side, 10k pull-ups to 3V3
+    (R43-R45), 1 uF + 100 nF at the 3V3 rail - which cap sits at U9 is read from a text dump of the schematic, unverified'
+pins:
+  '1':
+    name: CS#
+    type: input
+    ref: VCC
+    max: VCC+0.5
+    abs_max: VCC+0.5
+    requires: connected
+    note: 10k pull-up to VCC as on the EVM, so the flash stays deselected while the IWR is in reset
+  '2':
+    name: SO/SIO1
+    type: io
+    ref: VCC
+  '3':
+    name: WP#/SIO2
+    type: io
+    ref: VCC
+    note: internal pull-up only while unconnected (p.8 note 1); 10k pull-up on the EVM
+  '4':
+    name: GND
+    type: ground
+  '5':
+    name: SI/SIO0
+    type: io
+    ref: VCC
+  '6':
+    name: SCLK
+    type: input
+    ref: VCC
+    requires: connected
+  '7':
+    name: RESET#/SIO3
+    type: io
+    ref: VCC
+    note: internal pull-up only while unconnected (p.8 note 1); 10k pull-up on the EVM
+  '8':
+    name: VCC
+    type: supply
+    min: 1.65
+    max: 3.6
+    abs_max: 4.0
+    i_max: 10
+  '9':
+    name: EP
+    type: ground
+    note: 'exposed pad D1 1.6 x E1 0.2 mm nominal (p.81 drawing). The p.81 note (not in the PDF''s text layer, read
+      from the rendered page): leave it floating or connect it to the same ground as the GND pin, no other voltage
+      or signal; avoid vias and traces underneath. This board: GND'
+rules:
+- type: decoupling
+  pins:
+  - VCC
+  caps:
+  - value: 100n
+    count: 1
+  why: 100 nF at the flash's 3V3 pin as on TI's AOP EVM sheet 6 (the data sheet gives no decoupling value)
+  cite:
+    doc: evm_sch
+    page: 6
+    quote: QSPI FLASH

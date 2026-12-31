@@ -1,0 +1,36 @@
+mpn: RT9013-33GB
+match: [RT9013-33GB, RT9013-33]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 779688f55e44aca57c9d9032fdb396be04d07edb6f96c0867d3cb9599b4b88a3
+  url: "https://datasheet.lcsc.com/datasheet/pdf/3e4c0e97f96a4457b99f132edf047652.pdf?productCode=C47773"
+  title: "Richtek DS9013-10 (Apr 2011, LCSC C47773): Functional Pin Description (SOT-23-5), Absolute Maximum Ratings, Recommended Operating Conditions, Electrical Characteristics"
+cite:
+  pins: {page: 2, quote: "VIN Supply Input."}
+  abs_max: {page: 3, quote: "Supply Input Voltage 6V"}
+  recommended: {page: 3, quote: "Supply Input Voltage 2.2V to 5.5V"}
+  theta_ja: {page: 3, quote: "SOT-23-5, θJA 250°C/W"}
+  tj_max: {page: 3, quote: "Junction Temperature Range −40°C to 125°C"}
+  dropout: {page: 3, quote: "IOUT = 500mA, 2.7V ≤ VIN ≤ 5.5V -- 250 400"}
+  iq: {page: 3, quote: "VEN = 5V, IOUT = 0mA -- 25 50 μA"}
+  iout_max: {page: 3, quote: "RLOAD = 0Ω, 2.7V ≤ VIN ≤ 5.5V 0.5 0.6 0.85 A"}
+kind: ldo
+package: SOT-23-5
+in: VIN
+out: VOUT
+vout: 3.3
+vout_tol: 0.02          # EC output voltage accuracy +/-2 % at IOUT = 10 mA; load regulation adds up to 1 % (1..500 mA)
+iout_max: 500           # mA; title / current limit min 0.5 A (VIN >= 2.7 V)
+iq: 0.05                # mA; EC IQ max 50 uA
+dropout: 0.4            # V; EC VDROP max 400 mV at 500 mA (2.7 V <= VIN <= 5.5 V)
+tsd: 170                # typical only
+theta_ja: 250           # Abs Max table, SOT-23-5, JEDEC 51-3 low-K board (Note 2)
+tj_max: 125             # Recommended Operating Conditions TJ max (abs 150)
+notes:
+  tsd: "typical only (170, hysteresis 30)"
+  theta_ja: "low effective thermal conductivity (1s) board - pessimistic vs 2s2p"
+pins:
+  "1": {name: VIN,  type: supply, min: 2.2, max: 5.5, abs_max: 6.0, note: "ROC 2.2..5.5; abs 6"}
+  "2": {name: GND,  type: ground}
+  "3": {name: EN,   type: input, min: 0, max: 5.5, abs_max: 6.0, requires: connected, note: "EC VIH 1.6..5.5, VIL 0..0.6; abs 6; datasheet specifies no internal pull-down -> must not float"}
+  "4": {name: NC,   type: nc}
+  "5": {name: VOUT, type: supply_out}

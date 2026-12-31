@@ -1,0 +1,59 @@
+# The board's parts in plain words: the numbered markers of the web site's 3D view (tools/parts3d.py).
+# Schema: tools/annotations.py. Every note is a fact of this design (README, erc.yaml, the datasheets).
+- refs: [U8, U13, U18, U23]
+  name: Radar chips
+  what: Four 60 GHz radar chips with their antennas in the package, each at the edge of its own wing.
+  notes:
+    - Chips 2 and 3 are turned by 180 degrees, so the four antenna groups do not repeat each other.
+    - Each needs a stick-on heat sink on the back; the front is the antenna.
+- refs: [U28]
+  name: FPGA
+  what: AMD Artix-7 XC7A100T. It triggers the four radar chips, collects their raw data and sends it on.
+  notes:
+    - 16 LVDS pairs come in from the radar chips on bank 15. There is no FPGA design in this repository.
+- refs: [U34]
+  name: Memory
+  what: 256 MB of DDR3L memory for the radar data, up to 800 Mb/s per line.
+- refs: [U35]
+  name: USB 3 chip
+  what: The FT601Q moves the data from the FPGA to USB 3.
+- refs: [J7, U36, U38, U39, U40]
+  name: USB-C port
+  what: USB 3 to the PC. A switch chip picks the lanes for either way round the plug goes in.
+  notes:
+    - The board takes no power from USB.
+- refs: [J1, F1]
+  name: Supply, CAN and Ethernet terminals
+  what: Lever terminals for 9 to 24 V, CAN and 100BASE-T1 Ethernet, with the 6 A fuse next to them.
+  notes:
+    - "Poles: 1 supply +, 2 GND, 3 CAN L, 4 CAN H, 5 T1 N, 6 T1 P."
+- refs: [D1, Q1, U1]
+  name: Input protection
+  what: A surge clamp and a transistor that blocks a supply connected the wrong way round.
+- refs: [U2, U3]
+  name: Main converters
+  what: They make 5 V for the radar chips' converters and 3.3 V for the rest of the board.
+- refs: [U9, U14, U19, U24]
+  name: 1.0 V converters
+  what: One per radar chip, right behind it on its wing. They supply the chip's radio part.
+- refs: [U6, U47, U48, U49, U50]
+  name: Clock distribution
+  what: Copies the one 40 MHz clock to all four radar chips, so they run in step.
+- refs: [U12]
+  name: Radar firmware memory
+  what: Each radar chip has a flash chip on its wing (U12, U17, U22, U27). It holds the program the radar chip starts from.
+- refs: [U44, L31, Y2]
+  name: Vehicle Ethernet
+  what: 100BASE-T1, the two-wire Ethernet used in vehicles.
+- refs: [U45]
+  name: CAN
+  what: Connects the FPGA to a CAN bus.
+- refs: [J11]
+  name: Camera connector
+  what: A flex connector for small camera modules with 2.8 V I/O.
+- refs: [U41]
+  name: Motion sensor
+  what: Measures acceleration and rotation of the board.
+- refs: [J10]
+  name: Debug connector
+  what: JTAG for the FPGA, a reset line and six spare FPGA pins.

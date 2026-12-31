@@ -1,0 +1,60 @@
+# Panjit SK54L ~ SK56L, 5 A low-VF Schottky in SMC, March 21 2018 REV.07: ratings p.1, curves p.2; LCSC C294834
+mpn: SK56L_R1_00001
+match:
+- SK56L_R1_00001
+- SK56L
+source:
+  file: research/SK56L_R1_00001.pdf
+  sha256: 5166b9154d351ffbc628c447e102c272203e7b933c7f51925d5ed3f71842d38e
+  url: https://datasheet.lcsc.com/datasheet/pdf/e8b0a9f0f681bdffe54a3fee019138e0.pdf?productCode=C294834
+  title: 'Panjit SK54L ~ SK56L, 5 A low-VF Schottky in SMC, March 21 2018 REV.07: ratings p.1, curves p.2; LCSC C294834'
+cite:
+  vrrm:
+    page: 1
+    quote: Maximum Recurrent Peak Reverse Voltage VRRM 40 60 V
+  io:
+    page: 1
+    quote: Maximum Average Forward Rectified Current at TC = 120 OC IF(AV) 5 A
+  vf:
+    page: 1
+    quote: Maximum Forward Voltage at 5A (Note 1) VF 0.44 0.5 V
+  ir:
+    page: 1
+    quote: Maximum DC Reverse Current at Rated DC
+  rjl:
+    page: 1
+    quote: Typical Thermal Resistance (Note 2) RθJL 17
+  rjl_note:
+    page: 1
+    quote: Mounted on P.C. Board with 14mm 2 (.013mm thick) copper pad areas.
+  tj:
+    page: 1
+    quote: Operating Junction Temperature Range TJ -55 to +150
+  fig1:
+    page: 2
+    quote: Fig.1 Typical Forward Characteristics
+  fig5:
+    page: 2
+    quote: Fig.5 Typical Reverse Characteristics
+  fig6:
+    page: 2
+    quote: Fig.6 Operating Temperature Derating Curve
+kind: diode
+package: SMC (DO-214AB)
+vr_max: 60
+if_max: 5.0
+vf_max: 0.5
+tj_max: 150
+notes:
+  vf_1_5_a: 'The table bounds it: VF <= 0.5 V at 5 A (p.1, pulse test) - at 1.5 A lower (the curve is monotonic).
+    Fig.1 (60 V, p.2; read off the figure, unverified): the 25 C curve (the right-most - the warmer curves lie left)
+    ~0.38 V at 1 A, ~0.40 V at 1.5 A; the 75 C curve ~0.33 V.'
+pins:
+  '1':
+    name: K
+    type: passive
+    note: the band; to VIN_12 (behind Q1)
+  '2':
+    name: A
+    type: passive
+    note: to PDA_VAUX (J10.23 / 24)

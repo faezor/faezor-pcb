@@ -1,0 +1,32 @@
+mpn: MT2492
+match: [MT2492]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: e0911b977bb50a63487a4d876ddfdbee56e1c864ca3e33acb85fa0e67cefed8d
+  url: "https://datasheet.lcsc.com/datasheet/pdf/9fd100435d2385fd4d717149b36f71d5.pdf?productCode=C89358"
+  title: "Xi'an Aerosemi MT2492 datasheet V1.0 (LCSC C89358): p.2 Abs Max + Pin Description, p.3 Electrical Characteristics (VIN 12 V, TA 25 C), p.4 Typical Performance Characteristics"
+kind: buck
+package: SOT-23-6
+in: IN
+fb: FB
+sw: SW
+vref: 0.6               # p.3 regulated FB voltage 0.588 / 0.600 / 0.612 V (TA 25 C)
+vref_tol: 0.02          # (0.612-0.6)/0.6
+vin_min: 4.5            # p.3 input voltage range; UVLO threshold max 4.4 V
+vin_max: 16
+iout_max: 2000          # mA; p.1 "2A output current" (no guaranteed rating; HS current limit 3 A typ)
+efficiency: 0.85        # unverified estimate for 2.5 V / 0.25 A
+theta_ja: 220           # unverified - not in datasheet; typical SOT-23-6 buck value
+tj_max: 125             # unverified - datasheet gives only TA -40..+85 C
+tsd: 160                # p.3 thermal shutdown, typical only
+notes:
+  efficiency: "unverified - only curve (p.4) is 12 V -> 5 V: ~93 % at 200 mA, ~95 % at 400 mA. 0.85 for 2.5 V out is an engineering estimate (lower VOUT/duty and fixed switching losses); no 2.5 V curve in datasheet"
+  theta_ja: "unverified - no thermal data in datasheet"
+  tj_max: "unverified - only operating ambient -40..85 C specified"
+  iout_max: "headline feature spec only"
+pins:
+  "1": {name: BS,  type: passive, note: "bootstrap cap to SW; p.2 abs max VSW-0.3..VSW+5 V (not checkable as a ground-referenced limit)"}
+  "2": {name: GND, type: ground}
+  "3": {name: FB,  type: analog, abs_max: 6.0, note: "p.2 EN,FB abs -0.3..6 V"}
+  "4": {name: EN,  type: input, max: 6.0, abs_max: 6.0, requires: connected, note: "p.2 abs max 6 V -> must NOT be tied directly to VIN above 6 V; no VIH/VIL or pull-down spec in datasheet (supply current test uses VEN = 2.0 V)"}
+  "5": {name: IN,  type: supply, min: 4.5, max: 16, abs_max: 17, i_max: 0.6, note: "p.3 VIN 4.5..16; p.2 abs 17; i_max = operating supply current (switching, 0.6 mA max) excl. load; Pin table calls it VIN, pinout figure IN"}
+  "6": {name: SW,  type: passive, note: "switch node; p.2 abs -0.3..VIN+0.5 V"}

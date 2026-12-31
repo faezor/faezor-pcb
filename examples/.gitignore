@@ -1,0 +1,28 @@
+# Vendor assets downloaded while working with examples
+*/project/3d/jlc_*
+*/run/out/ds/
+*/run/out/jlc3d*
+# What a rebuild, a routing run and the checks write besides the order files, pictures and reports
+*/project/*.kicad_prl
+*/run/drc.json
+*/run/drc.rpt
+*/run/live/
+*/run/state/*
+!*/run/state/circuit_graph.json
+*/run/out/.*
+*/run/out/*.log
+*/run/out/anchor_check.md
+*/run/out/asm_spacing.md
+*/run/out/check_model.json
+*/run/out/cpl_check*
+*/run/out/cpl_overlay.json
+*/run/out/cpl_parts.json
+*/run/out/holes_check.md
+*/run/out/loops*
+*/run/out/place_*
+*/run/out/preview.png
+*/run/out/sch.net
+*/run/out/simcoverage.json
+*/run/out/speccheck_report.md
+*/run/out/thermal_grid.bin
+*/run/out/value_check.txt

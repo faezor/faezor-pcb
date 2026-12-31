@@ -1,0 +1,11 @@
+mpn: BLM18KG601SN1D
+match: [BLM18KG601SN1D, BLM18KG601SN1, BLM18KG601]
+source: "Murata reference spec JENF243A-0003AC-01, 3. Rating (BLM18KG601SN1D row)"
+kind: bead
+package: "0603"
+dcr: 0.150              # ohm max, initial value (0.165 max after testing)
+i_rated: 1300           # mA at 85 C; derated linearly to 1000 mA at 125 C
+z_100mhz: 600           # ohm +/-25 %
+pins:
+  "1": {name: "1", type: passive}
+  "2": {name: "2", type: passive}

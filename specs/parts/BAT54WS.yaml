@@ -1,0 +1,16 @@
+# Schottky diode, SOD-323 (board-a D2). KiCad Device:D numbering: 1 = K, 2 = A.
+mpn: BAT54WS-7-F
+match: [BAT54WS-7-F, BAT54WS]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: a910241faa214991993fa171bd226bdbb8730c0f453c18993c738d96226f26d6
+  url: "https://datasheet.lcsc.com/datasheet/pdf/ae1de730e539e7c2ce35366c970d58e6.pdf?productCode=C124205"
+  title: "Diodes BAT54WS surface mount Schottky barrier diode"
+cite:
+  vrwm: {page: 2, quote: "Working Peak Reverse Voltage VRWM 30 V"}
+  vf: {page: 2, quote: "Forward Voltage 400 mV IF = 10mA"}
+kind: diode
+package: SOD-323
+vr_max: 30              # V, VRWM
+pins:
+  "1": {name: K, type: passive}
+  "2": {name: A, type: passive}

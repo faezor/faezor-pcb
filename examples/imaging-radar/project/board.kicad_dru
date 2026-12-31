@@ -1,0 +1,29 @@
+(version 1)
+(rule "JLC Pad Hole-to-Hole Spacing 0.45mm"
+  (constraint hole_to_hole (min 0.45mm))
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'"))
+(rule "JLC PTH to Track 0.28mm"
+  (layer outer)
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && !(B.Type == 'Pad' && B.Pad_Type == 'NPTH, mechanical')"))
+(rule "JLC Inner layer PTH pad hole to copper clearance 0.3mm"
+  (layer inner)
+  (constraint hole_clearance (min 0.3mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && !(B.Type == 'Pad' && B.Pad_Type == 'NPTH, mechanical')"))
+(rule "JLC Pad to track clearance (1oz) 0.1mm, BGA pads 0.09mm"
+  (severity error)
+  (constraint clearance (min 0.1mm))
+  (condition "A.Type == 'Pad' && (B.Type == 'Track' || B.Type == 'Arc') && !(A.memberOfFootprint('U8') || A.memberOfFootprint('U13') || A.memberOfFootprint('U18') || A.memberOfFootprint('U23') || A.memberOfFootprint('U28') || A.memberOfFootprint('U34'))"))
+(rule "JLC SMD pad to pad clearance (different nets) 0.15mm"
+  (severity error)
+  (constraint clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'"))
+(rule "JLC Pad To Silkscreen 0.15mm"
+  (severity error)
+  (constraint silk_clearance (min 0.15mm))
+  (condition "B.Type == 'Pad'"))
+(rule "JLC Minimum text height 1.0mm, Minimum Line Width 0.15mm"
+  (severity error)
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm))
+  (condition "A.existsOnLayer('F.SilkS') || A.existsOnLayer('B.SilkS')"))

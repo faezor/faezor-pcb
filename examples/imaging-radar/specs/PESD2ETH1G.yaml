@@ -1,0 +1,44 @@
+# Dowo PESD2ETH1G Rev.M1.00 (2020-03-01), two-line bidirectional ESD for 100/1000BASE-T1, SOT-23 (LCSC C29779768)
+mpn: PESD2ETH1G
+match:
+- PESD2ETH1G
+source:
+  file: research/pesd2eth1g.pdf
+  sha256: 2cb6dbb29fefa5044d4f9d771f3613d23ba902a77a3f3103624beb4a14639387
+  url: https://datasheet.lcsc.com/datasheet/pdf/74f6d0b3a6bf6537155cee7ea28b1dc4.pdf?productCode=C29779768
+  title: Dowo PESD2ETH1G Rev.M1.00 (2020-03-01), two-line bidirectional ESD for 100/1000BASE-T1, SOT-23 (LCSC C29779768)
+cite:
+  wv:
+    page: 1
+    quote: 'Working voltage: 24V'
+  vrwm:
+    page: 2
+    quote: Reverse Working Voltage VRWM 24 V
+  cj:
+    page: 2
+    quote: Between I/O; VR=0V; f=1MHz 0.95 1.2 pF
+  vc:
+    page: 2
+    quote: ITLP=16A,tp=0.2/100ns 32.5 V
+  tj:
+    page: 2
+    quote: Junction Temperature TJ −55 to +125
+kind: tvs
+package: SOT-23
+vrwm: 24
+notes:
+  pins: 'p.1 ''Schematic & PIN Configuration'': pins 1 and 2 the two lines, pin 3 the common one -> GND (read off
+    the drawing; unverified)'
+  short: 'A 24 V short of a neighbour pole (CAN_H next to T1_N) puts at most the 24 V input class on the pair: VRWM
+    24 V (leakage 0.1 uA) - at the limit, not over. Behind it the CM termination''s 100 k holds both lines; the DC
+    blocking caps (100 n 50 V) keep it off the PHY.'
+pins:
+  '1':
+    name: IO1
+    type: passive
+  '2':
+    name: IO2
+    type: passive
+  '3':
+    name: GND
+    type: ground

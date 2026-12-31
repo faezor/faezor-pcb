@@ -1,0 +1,29 @@
+mpn: DMG1012T-7
+match:
+- DMG1012T
+- DMG1012T-7
+source:
+  url: https://datasheet.lcsc.com/datasheet/pdf/a707a38c574c20e676a885816cc500c5.pdf?productCode=C20512
+  sha256: 2f226aaee67a900773753a79c93d565820d01a300a4b1b7409fd07072da8aa40
+  title: 'Diodes DMG1012T datasheet: Absolute Maximum Ratings VGSS +-6 V, VDSS 20 V'
+cite:
+  abs_max_vgs:
+    page: 2
+    quote: Gate-Source Voltage VGSS ±6 V
+  abs_max_vds:
+    page: 2
+    quote: Drain-Source Voltage VDSS 20 V
+kind: ic
+package: SOT-523
+pins:
+  '1':
+    name: G
+    type: input
+    max: 6
+    abs_max: 6
+  '2':
+    name: S
+    type: passive
+  '3':
+    name: D
+    type: passive

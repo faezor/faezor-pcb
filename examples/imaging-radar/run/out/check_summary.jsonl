@@ -1,0 +1,17 @@
+{"step": "verc (voltage domains, power, thermal)", "ok": true, "status": "VERC_OK (3 warning(s))"}
+{"step": "datasheets + part rules", "ok": true, "status": "SPECCHECK_WARN: 22 warning(s), 345 rule(s) checked", "warn": true}
+{"step": "netaudit (graph = schematic = pcb)", "ok": true, "status": "NETAUDIT_OK (0 warning(s))"}
+{"step": "KiCad DRC", "ok": true, "status": "DRC_OK"}
+{"step": "lengths + pair skew + impedance widths", "ok": true, "status": "LENCHECK_OK"}
+{"step": "same-net track spacing", "ok": true, "status": "SAMENET_OK 546 routed nets: no gap under 0.25 mm between copper of one net"}
+{"step": "holes by shape (slots, oval holes)", "ok": true, "status": "HOLES_OK 3217 holes, 4 oval holes / slots: every pair with one of them >= 0.45 mm apart (run/routes.yaml pad_hole_to_hole; two vias 0.2), slot and unplated-hole sizes within the rows of JLCPCB"}
+{"step": "supply paths by the board's field solve", "ok": true, "status": "FIELD_CHECK_OK: 50 supply paths, solved on this board file (run/field_check.json)"}
+{"step": "current paths (IPC-2221)", "ok": true, "status": "CURRENT_OK: 50 path(s), 18 of them by the board's field solve (erc.yaml field_check)"}
+{"step": "power loops + decoupling", "ok": true, "status": "LOOPS_OK: 0 error(s), 41 warning(s), 2 waived in erc.yaml"}
+{"step": "placement rules", "ok": true, "status": "PLACE_OK: 181 of 669 placement rules outside limits, 25 more inside their part's spec, 78 courtyard overlap(s) at JLC's spacing or more (least room C310 / C315: 0.16 mm, 0.15 asked), 80 review finding(s) (warnings); anchors: run/out/place_anchors.png"}
+{"step": "assembly spacing (JLC's table)", "ok": true, "status": "ASM_OK: 2013 pair(s) of parts within 2.0 mm at JLC's spacing or more (least room C79 / C84: 0.16 mm, 0.15 asked); 58 part(s) without a row in the table"}
+{"step": "parts at their pins (netlist anchors)", "ok": true, "status": "ANCHOR_WARN: 87 of 541 part(s) over their limit (run/out/anchor_check.md)", "warn": true}
+{"step": "JLC CPL emulation", "ok": true, "status": "CPL_OK (9 land-pattern warnings: D7,U4,U5,U12,U17,U22,U27,U37,U43)"}
+{"step": "part values (symbol = ordered part)", "ok": true, "status": "VALUE_WARN: 9 line(s) not compared (C4, C383, L1, L2, L3 +15, L4 +3, L6 +7, L31, R33 +7) - compare them by hand; 69 of 78 lines read (69 by part number, 0 by order number, offline)", "warn": true}
+{"step": "3D models (warning only)", "ok": true, "status": "MODELS3D_OK: all 917 parts with a body have a 3D model (22 without one by design: H9, H7, TP12, TP9, H12, H11, H8, TP7 ...)"}
+{"step": "render", "ok": true, "status": ""}

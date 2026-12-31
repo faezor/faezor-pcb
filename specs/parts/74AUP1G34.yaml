@@ -1,0 +1,47 @@
+mpn: 74AUP1G34GW,125
+match:
+- 74AUP1G34
+- 74AUP1G34GW
+- 74AUP1G34GW,125
+source:
+  url: https://datasheet.lcsc.com/datasheet/pdf/5b364bebe90c81dd404af2f1b204f57f.pdf?productCode=C545843
+  sha256: f3eac0fa017acdb2e3cbabc23f8fafdb01661b39b45ba477c057dec4c419c895
+  title: 'Nexperia 74AUP1G34 datasheet: limiting values (VCC/VI -0.5..4.6), recommended operating (VCC 0.8-3.6, VI 0-3.6)'
+cite:
+  abs_max:
+    page: 4
+    quote: VCC supply voltage -0.5 +4.6 V
+  abs_max_vi:
+    page: 4
+    quote: VI input voltage [1] -0.5 +4.6 V
+  recommended:
+    page: 4
+    quote: VCC supply voltage 0.8 3.6 V
+  recommended_vi:
+    page: 4
+    quote: VI input voltage 0 3.6 V
+kind: ic
+package: TSSOP-5
+pins:
+  '1':
+    name: NC
+    type: nc
+  '2':
+    name: A
+    type: input
+    max: 3.6
+    abs_max: 4.6
+    note: VI 0-3.6 V independent of VCC (Ioff)
+  '3':
+    name: GND
+    type: ground
+  '4':
+    name: Y
+    type: output
+    ref: VCC
+  '5':
+    name: VCC
+    type: supply
+    min: 0.8
+    max: 3.6
+    abs_max: 4.6

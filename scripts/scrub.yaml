@@ -1,0 +1,13 @@
+# The scrub check's patterns (scripts/scrub.py, run in CI): no attribution lines, no secrets in the tree.
+patterns:
+  - "generated with"
+  - "co-authored-by"
+  - "noreply@anthropic"
+  - "\U0001F916"
+  - "BEGIN [A-Z ]*PRIVATE KEY"
+  - "ghp_[A-Za-z0-9]{20,}"
+  - "github_pat_[A-Za-z0-9_]{20,}"
+  - "sk-ant-"
+  - "AKIA[0-9A-Z]{16}"
+names:
+  - ".env"

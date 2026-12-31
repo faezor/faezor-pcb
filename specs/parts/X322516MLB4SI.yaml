@@ -1,0 +1,20 @@
+mpn: X322516MLB4SI
+match: [X322516MLB4SI]
+source:                 # the datasheet PDF: the git-ignored cache by sha256 (tools/fetch_datasheet.py --fill)
+  sha256: 7bc18549e407d8e381075b0f5fc696e48cf0fa060aeee67971925f43cfdfbb8b
+  url: "https://datasheet.lcsc.com/datasheet/pdf/a84bd8d530dd46e4b0f6d0ee59d8a89c.pdf?productCode=C13738"
+  title: "YXC YSX321SL Crystal Unit datasheet (1 page, LCSC C13738): Specifications table + ESR table; CL from LCSC listing"
+kind: crystal
+package: SMD3225-4P
+freq_mhz: 16
+cl_pf: 9                # unverified - LCSC listing '9pF'; datasheet only says '10pF, 20pF, or specify'
+esr_max: 50             # ohm; ESR table, 16..31 MHz: 50 ohm max
+c0_pf: 3                # shunt capacitance max
+drive_uw_max: 200       # drive level 10..200 uW max (100 uW typ)
+notes:
+  cl_pf: "unverified - no ordering-code decode in datasheet; 9 pF per LCSC C13738 description"
+pins:
+  "1": {name: OSC1, type: passive, note: "crystal terminal #1"}
+  "2": {name: GND,  type: ground,  note: "lid/case pad #2"}
+  "3": {name: OSC2, type: passive, note: "crystal terminal #3"}
+  "4": {name: GND,  type: ground,  note: "lid/case pad #4"}

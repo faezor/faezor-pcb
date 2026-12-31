@@ -1,0 +1,70 @@
+# TI SCLS743E SN74LV1T34 single buffer with level translation (Dec 2013, revised Feb 2024): Table 5-1 pins (p.4), ...
+mpn: SN74LV1T34DBVR
+match:
+- SN74LV1T34DBVR
+- SN74LV1T34
+source:
+  file: research/sn74lv1t34.pdf
+  sha256: 04b2e1f1ef7a388ae91499ca7b97122d7f7801a05f1d962d90cbba362c1d0d52
+  url: https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf
+  title: 'TI SCLS743E SN74LV1T34 single buffer with level translation (Dec 2013, revised Feb 2024): Table 5-1 pins
+    (p.4), 6.1 abs max + 6.3 ROC (p.5), thermal + EC (p.6-7)'
+cite:
+  pins:
+    page: 4
+    quote: Figure 5-1. DCK or DBV Package, 5-Pin SC70 or SOT-23 (Top View)
+  abs_max:
+    page: 5
+    quote: VCC Supply voltage range –0.5 7.0 V
+  roc:
+    page: 5
+    quote: VCC Supply voltage 1.6 5.5 V
+  vih:
+    page: 6
+    quote: input voltage VCC = 3 V to 3.3 V 1.37 1.39
+  speed:
+    page: 1
+    quote: Characterized up to 50MHz at 3.3V VCC
+  updown:
+    page: 10
+    quote: match 1.8 V input logic at VCC = 3.3 V and can be used in 1.8 V to 3.3 V level-up translation
+  thermal:
+    page: 6
+    quote: RθJA Junction-to-ambient thermal resistance 278 289.2
+kind: ic
+package: SOT-23-5 (DBV)
+theta_ja: 278
+tj_max: 150
+notes:
+  use: 'level translator for the FPGA''s copy of the 40 MHz radar clock: input from an LMK1C1106 output at 1.8 V,
+    VCC 3.3 V, output to an FPGA bank-14 clock-capable pin at 3.3 V'
+  vih_margin: VIH max 1.39 V at VCC 3.0-3.3 V (p.6) vs the LMK1C1106 VOH min 0.8 x VDD at IOH 1 mA (= 1.41 V at VDD
+    1.764 V, LP5907-1.8 -2 %); the CMOS input draws < 1 uA, so the real VOH is close to VDD
+  i_max: unverified - dynamic current estimate (Cpd + 15 pF) x 3.3 V x 40 MHz = about 3.3 mA, taken as 5 mA; static
+    ICC 10 uA max (p.6)
+pins:
+  '1':
+    name: NC
+    type: nc
+  '2':
+    name: A
+    type: input
+    min: 0
+    max: 5.5
+    abs_max: 7.0
+    note: p.5 VI 0..5.5 V regardless of VCC (5 V tolerant)
+  '3':
+    name: GND
+    type: ground
+  '4':
+    name: Y
+    type: output
+    ref: VCC
+  '5':
+    name: VCC
+    type: supply
+    min: 1.6
+    max: 5.5
+    abs_max: 7.0
+    i_max: 5
+    unverified: true

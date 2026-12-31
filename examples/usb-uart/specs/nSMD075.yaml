@@ -1,0 +1,19 @@
+mpn: nSMD075
+match: [nSMD075]
+source:                 # the PDF in the board (git keeps no PDFs: tools/fetch_datasheet.py --fill restores it from url)
+  file: research/nSMD075.pdf
+  sha256: 986063e150e610391436a6d903fd7fd7acad2d0b0aeb4e52c29c5a43314cb00f
+  url: "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C70078"
+  title: "PTC resettable fuse nSMD series (LCSC C70078): electrical characteristics table (nSMD075 row), Ihold vs temperature table"
+cite:                   # where the numbers below come from: page of the PDF + a short quote of its text
+  electrical: {page: 1, quote: "nSMD075 αG 6.0 100 0.75 1.50 0.6 8.00 0.20 0.090 0.500"}
+  i_rated: {page: 1, quote: "Ihold = Hold Current. Maximum current device will not trip in 25°C still air."}
+kind: bead               # modelled as a series resistance with a current rating (power budget, drop)
+package: "1206"
+dcr: 0.5                 # ohm, R1max one hour after reflow (Rimin 0.09)
+i_rated: 750             # mA, Ihold at 25 degC (0.54 A at 60 degC, 0.49 A at 70 degC)
+notes:
+  vmax: "Vmax 6 V, Imax 100 A, Itrip 1.5 A at 25 degC"
+pins:
+  "1": {name: "1", type: passive}
+  "2": {name: "2", type: passive}

@@ -1,0 +1,361 @@
+{
+ "board": "usb-uart",
+ "components": [
+  {
+   "ref": "J1",
+   "lib_id": "usbuart:TYPE-C-31-M-12",
+   "value": "USB-C",
+   "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "lcsc": "C165948",
+   "mpn": "TYPE-C-31-M-12",
+   "manufacturer": "Korean Hroparts Elec"
+  },
+  {
+   "ref": "F1",
+   "lib_id": "usbuart:Fuse",
+   "value": "0.75A PTC",
+   "footprint": "Fuse:Fuse_1206_3216Metric",
+   "lcsc": "C70078",
+   "mpn": "nSMD075",
+   "manufacturer": "BHFUSE"
+  },
+  {
+   "ref": "U3",
+   "lib_id": "usbuart:USBLC6-2SC6",
+   "value": "USBLC6-2SC6",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "lcsc": "C7519",
+   "mpn": "USBLC6-2SC6",
+   "manufacturer": "STMicroelectronics"
+  },
+  {
+   "ref": "U1",
+   "lib_id": "usbuart:CH340C",
+   "value": "CH340C",
+   "footprint": "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+   "lcsc": "C84681",
+   "mpn": "CH340C",
+   "manufacturer": "WCH"
+  },
+  {
+   "ref": "U2",
+   "lib_id": "usbuart:RT9013-33GB",
+   "value": "RT9013-33GB",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "lcsc": "C47773",
+   "mpn": "RT9013-33GB",
+   "manufacturer": "Richtek"
+  },
+  {
+   "ref": "J2",
+   "lib_id": "usbuart:Conn_01x08",
+   "value": "UART 1x8",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",
+   "lcsc": "C492407",
+   "mpn": "PZ254V-11-08P",
+   "manufacturer": "XFCN"
+  },
+  {
+   "ref": "R1",
+   "lib_id": "usbuart:R",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C23186",
+   "mpn": "0603WAF5101T5E",
+   "manufacturer": "UNI-ROYAL"
+  },
+  {
+   "ref": "R2",
+   "lib_id": "usbuart:R",
+   "value": "5.1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C23186",
+   "mpn": "0603WAF5101T5E",
+   "manufacturer": "UNI-ROYAL"
+  },
+  {
+   "ref": "R3",
+   "lib_id": "usbuart:R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C21190",
+   "mpn": "0603WAF1001T5E",
+   "manufacturer": "UNI-ROYAL"
+  },
+  {
+   "ref": "R4",
+   "lib_id": "usbuart:R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C21190",
+   "mpn": "0603WAF1001T5E",
+   "manufacturer": "UNI-ROYAL"
+  },
+  {
+   "ref": "R5",
+   "lib_id": "usbuart:R",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "lcsc": "C21190",
+   "mpn": "0603WAF1001T5E",
+   "manufacturer": "UNI-ROYAL"
+  },
+  {
+   "ref": "C1",
+   "lib_id": "usbuart:C",
+   "value": "4.7uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C19666",
+   "mpn": "CL10A475KO8NNNC",
+   "manufacturer": "Samsung"
+  },
+  {
+   "ref": "C2",
+   "lib_id": "usbuart:C",
+   "value": "1uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C15849",
+   "mpn": "CL10A105KB8NNNC",
+   "manufacturer": "Samsung"
+  },
+  {
+   "ref": "C3",
+   "lib_id": "usbuart:C",
+   "value": "10uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C19702",
+   "mpn": "CL10A106KP8NNNC",
+   "manufacturer": "Samsung"
+  },
+  {
+   "ref": "C4",
+   "lib_id": "usbuart:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO"
+  },
+  {
+   "ref": "C5",
+   "lib_id": "usbuart:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO"
+  },
+  {
+   "ref": "C6",
+   "lib_id": "usbuart:C",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "lcsc": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO"
+  },
+  {
+   "ref": "D1",
+   "lib_id": "usbuart:LED",
+   "value": "green",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "lcsc": "C12624",
+   "mpn": "KT-0603G",
+   "manufacturer": "Hubei KENTO"
+  },
+  {
+   "ref": "D2",
+   "lib_id": "usbuart:LED",
+   "value": "red",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "lcsc": "C2286",
+   "mpn": "KT-0603R",
+   "manufacturer": "Hubei KENTO"
+  },
+  {
+   "ref": "D3",
+   "lib_id": "usbuart:LED",
+   "value": "red",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "lcsc": "C2286",
+   "mpn": "KT-0603R",
+   "manufacturer": "Hubei KENTO"
+  }
+ ],
+ "nets": [
+  {
+   "name": "GND",
+   "pins": [
+    "J1.A1",
+    "J1.A12",
+    "J1.B1",
+    "J1.B12",
+    "J1.SH",
+    "U3.2",
+    "U1.1",
+    "U2.2",
+    "J2.1",
+    "C1.2",
+    "C2.2",
+    "C3.2",
+    "C4.2",
+    "C5.2",
+    "C6.2",
+    "R1.2",
+    "R2.2",
+    "D1.1"
+   ]
+  },
+  {
+   "name": "VBUS",
+   "pins": [
+    "J1.A4",
+    "J1.A9",
+    "J1.B4",
+    "J1.B9",
+    "F1.1",
+    "U3.5",
+    "C4.1"
+   ]
+  },
+  {
+   "name": "+5V",
+   "pins": [
+    "F1.2",
+    "U2.1",
+    "U2.3",
+    "C1.1",
+    "C2.1",
+    "J2.2",
+    "R5.1"
+   ]
+  },
+  {
+   "name": "+3V3",
+   "pins": [
+    "U2.5",
+    "C3.1",
+    "U1.16",
+    "U1.4",
+    "C5.1",
+    "C6.1",
+    "J2.3",
+    "R3.1",
+    "R4.1"
+   ]
+  },
+  {
+   "name": "CC1",
+   "pins": [
+    "J1.A5",
+    "R1.1"
+   ]
+  },
+  {
+   "name": "CC2",
+   "pins": [
+    "J1.B5",
+    "R2.1"
+   ]
+  },
+  {
+   "name": "USB_DP",
+   "pins": [
+    "J1.A6",
+    "J1.B6",
+    "U3.1",
+    "U3.6",
+    "U1.5"
+   ]
+  },
+  {
+   "name": "USB_DN",
+   "pins": [
+    "J1.A7",
+    "J1.B7",
+    "U3.3",
+    "U3.4",
+    "U1.6"
+   ]
+  },
+  {
+   "name": "TXD",
+   "pins": [
+    "U1.2",
+    "J2.4",
+    "D2.1"
+   ]
+  },
+  {
+   "name": "RXD",
+   "pins": [
+    "U1.3",
+    "J2.5",
+    "D3.1"
+   ]
+  },
+  {
+   "name": "DTR",
+   "pins": [
+    "U1.13",
+    "J2.6"
+   ]
+  },
+  {
+   "name": "RTS",
+   "pins": [
+    "U1.14",
+    "J2.7"
+   ]
+  },
+  {
+   "name": "CTS",
+   "pins": [
+    "U1.9",
+    "J2.8"
+   ]
+  },
+  {
+   "name": "LED_PWR",
+   "pins": [
+    "R5.2",
+    "D1.2"
+   ]
+  },
+  {
+   "name": "LED_TX",
+   "pins": [
+    "R3.2",
+    "D2.2"
+   ]
+  },
+  {
+   "name": "LED_RX",
+   "pins": [
+    "R4.2",
+    "D3.2"
+   ]
+  }
+ ],
+ "no_connects": [
+  "J1.A8",
+  "J1.B8",
+  "U1.7",
+  "U1.8",
+  "U1.10",
+  "U1.11",
+  "U1.12",
+  "U1.15",
+  "U2.4"
+ ],
+ "anchors": {
+  "C5": "U1.16",
+  "C6": "U1.4",
+  "C4": "U3.5",
+  "C2": "U2.1",
+  "C3": "U2.5",
+  "C1": "F1.2",
+  "R1": "J1.A5",
+  "R2": "J1.B5"
+ }
+}
